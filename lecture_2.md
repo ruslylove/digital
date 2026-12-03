@@ -130,29 +130,29 @@ These multi-variable properties are fundamental for manipulating and simplifying
 ::left::
 
 ### Commutative
-$x · y = y · x$
+$x · y = y · x$<br>
 $x + y = y + x$
 
 ### Associative
-$x · (y · z) = (x · y) · z$
+$x · (y · z) = (x · y) · z$<br>
 $x + (y + z) = (x + y) + z$
 
 ### Absorption
-$x + x · y = x$
+$x + x · y = x$<br>
 $x · (x + y) = x$
 
 ::right::
 
 ### Distributive
-$x · (y + z) = x · y + x · z$
+$x · (y + z) = x · y + x · z$<br>
 $x + y · z = (x + y) · (x + z)$
 
 ### Combining
-$x · y + x · y' = x$
+$x · y + x · y' = x$<br>
 $(x + y) · (x + y') = x$
 
 ### Consensus
-$x·y + y·z + x'·z = x·y + x'·z$
+$x·y + y·z + x'·z = x·y + x'·z$<br>
 $(x+y)·(y+z)·(x'+z) = (x+y)·(x'+z)$
 
 ---
