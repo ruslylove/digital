@@ -87,6 +87,7 @@ In a **serial transfer**, information is moved one bit at a time.
 
 
 <div class="mt-4 text-sm">
+
 $$
 \begin{array}{|c|c|c|c|}
 \hline
@@ -423,6 +424,7 @@ Counters used in digital systems often require both counting and parallel loadin
 ### Function Table
 
 <div class="flex justify-center my-4">
+
 $$
 \begin{array}{|c|c|c|c|l|}
 \hline
@@ -532,6 +534,7 @@ Two common approaches to implement a BCD counter using a 4-bit binary counter wi
 </div>
 
 <div class="text-xl">
+
 $$
 \begin{array}{|ccc|ccc|}
 \hline
