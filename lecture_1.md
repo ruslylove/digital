@@ -138,6 +138,7 @@ The evolution from analog to digital sensors has been a cornerstone of modern au
 *   **Noise Susceptibility:** The signal can be degraded by electrical noise, affecting accuracy.
 *   **Limited Information:** Only provides a single data point—the measurement itself.
 </div>
+
 ::right::
 
 ### Digital Sensor (e.g., Smart Sensor)
@@ -236,6 +237,7 @@ layout: two-cols
 *   1930's Relays
 <img src="/lect_1_understanding-relay-pinouts-and-contacts.jpg" class="w-90"/>
 <p class="text-sm text-center">Figure 1-12. Electrical Relay.</p>
+
 :: right ::
 *   1940's VacuumTube – No moving part, Faster than Relays
 <div class="grid grid-cols-2 gap-4 items-center">

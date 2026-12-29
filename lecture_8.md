@@ -1005,6 +1005,7 @@ $$
 \end{array}
 $$
 </div>
+
 :: right ::
 
 **Next State K-Maps**

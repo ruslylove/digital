@@ -466,18 +466,12 @@ $$
 
 ---
 
-<div class="grid grid-cols-2 gap-4">
+## Logic Diagram of the 3-to-8 Decoder
 
-<div>
+<img src="/lect_5_decoder_3to8_circuit.svg" class="rounded-lg bg-white mx-auto h-105" alt="Logic Diagram of 3-to-8 Decoder">
+<div class="text-center text-sm opacity-50">Figure 5-9: Logic Diagram of 3-to-8 Decoder.</div>
 
-### Logic Diagram
-
-<img src="/lect_5_decoder_3to8_circuit.svg" class="rounded-lg bg-white p-3 w-80 mx-auto" alt="Logic Diagram of 3-to-8 Decoder">
-<div class="text-center text-sm opacity-50 mt-2">Figure 5-9: Logic Diagram of 3-to-8 Decoder.</div>
-
-</div>
-
-<div>
+---
 
 ### VHDL Implementation
 
@@ -503,11 +497,6 @@ begin
     D(7) <=     I(2) and     I(1) and     I(0);
 end dataflow;
 ```
-
-</div>
-
-</div>
-
 
 ---
 
@@ -735,28 +724,16 @@ end dataflow;
 
 ## Demultiplexers
 
-A **demultiplexer** (DEMUX) is a circuit that takes information from a single input line and directs it to one of $2^n$ output lines.
+A **demultiplexer** (DEMUX) takes information from a single input line and directs it to one of $2^n$ output lines. It has **1** data input, **n** selection lines and **2ⁿ** outputs, the inverse of a multiplexer.
 
-*   It has **1** data input, **n** selection lines, and **2ⁿ** outputs.
-*   It performs the inverse operation of a multiplexer.
+A decoder with an enable input works as a demultiplexer: use *Enable* as the data input.
 
-### Relation to Decoders
-<div class="grid grid-cols-2 gap-4 mt-4">
-<div>
-
-**A decoder with an enable input can function as a demultiplexer.**
-
-*   **Decoder:** Enable input controls activation; Select inputs choose output.
-*   **Demultiplexer:** The *Enable* input becomes the **Data Input**. The *Select* inputs steer this data to the selected output line.
-
-</div>
-
-<div>
+<div class="grid grid-cols-5 gap-4 mt-1 items-center">
+<div class="col-span-2 text-sm">
 
 **1-to-4 Demultiplexer Truth Table**
 
 $$
-\small
 \begin{array}{|c|cc|cccc|}
 \hline
 \text{Data} & S_1 & S_0 & Y_0 & Y_1 & Y_2 & Y_3 \\
@@ -770,14 +747,12 @@ D & 1 & 1 & 0 & 0 & 0 & D \\
 $$
 
 </div>
+<div class="col-span-3">
+
+<img src="/lect_5_demux_1to4.svg" class="rounded-lg bg-white h-70 mx-auto" alt="1-to-4 Demultiplexer Logic Diagram">
+<div class="text-center text-sm opacity-50">Figure 5-16: 1-to-4 Demultiplexer Logic Diagram.</div>
 
 </div>
-
----
-
-<div>
-<img src="/lect_5_demux_1to4.svg" class="rounded-lg bg-white p-4 w-100 mx-auto" alt="1-to-4 Demultiplexer Logic Diagram">
-<div class="text-center text-sm opacity-50 mt-2">Figure 5-16: 1-to-4 Demultiplexer Logic Diagram.</div>
 </div>
 
 ---
@@ -904,14 +879,15 @@ $$
 
 ---
 
-### VHDL Implementation
+## VHDL Implementation of the 4-to-1 MUX
 
 <div class="grid grid-cols-2 gap-8">
-
 <div>
 
-**mux_4to1.vhd (structural)**
-<div class="text-xs text-gray-500 mb-2">Describing the circuit using logic gates and their connections.</div>
+**mux_4to1.vhd (dataflow)**
+
+<div class="text-xs text-gray-500 mb-2">The Boolean equation of the gate circuit.</div>
+
 ```vhdl{*}{lines:true}
 library ieee;
 use ieee.std_logic_1164.all;
@@ -922,13 +898,13 @@ entity mux_4to1 is
            Y : out std_logic );
 end mux_4to1;
 
-architecture structural of mux_4to1 is
+architecture dataflow of mux_4to1 is
 begin
     Y <= (I(0) and not S(1) and not S(0)) or
          (I(1) and not S(1) and     S(0)) or
          (I(2) and     S(1) and not S(0)) or
          (I(3) and     S(1) and     S(0));
-end structural;
+end dataflow;
 ```
 
 </div>
@@ -936,7 +912,9 @@ end structural;
 <div>
 
 **mux_4to1.vhd (behavioral)**
-<div class="text-xs text-gray-500 mb-2">Describing the circuit's function/algorithm without specifying the internal structure.</div>
+
+<div class="text-xs text-gray-500 mb-2">What the circuit does, not how it is built.</div>
+
 ```vhdl{*}{lines:true}
 library ieee;
 use ieee.std_logic_1164.all;
@@ -972,66 +950,59 @@ A multiplexer is essentially a **universal logic circuit**. Any Boolean function
 
 ---
 
-### Example: $F(A, B, C, D) = \Sigma(1, 3, 4, 11, 12, 13, 14, 15)$
+## Example: Function with an 8-to-1 MUX
 
-<div class="grid grid-cols-3 gap-8">
-<div class="col-span-2">
+$F(A,B,C,D) = \Sigma(1,3,4,11,12,13,14,15)$. Group the truth table by the select variables $A, B, C$, then give $F$ in terms of $D$.
 
-**Implementation Table:**
-Group the truth table by the selection variables ($A, B, C$).
-Determine the output $F$ in terms of the data variable ($D$) for each group.
+<div class="grid grid-cols-2 gap-6 items-center">
+<div class="onetable">
 
 $$
-\scriptsize
-\begin{array}{cc}
+\def\arraystretch{0.85}
+\footnotesize
 \begin{array}{|cccc|c|c|}
 \hline
 S_2 & S_1 & S_0 & D & F & \text{MUX Input} \\
 \hline
-0 & 0 & 0 & 0 & 0 & I_0 = D \\
+0 & 0 & 0 & 0 & 0 & \smash{\raisebox{-0.6em}{$I_0 = \color{#1F6FB2}{D}$}} \\
 0 & 0 & 0 & 1 & 1 & \\
 \hline
-0 & 0 & 1 & 0 & 0 & I_1 = D \\
+0 & 0 & 1 & 0 & 0 & \smash{\raisebox{-0.6em}{$I_1 = \color{#1F6FB2}{D}$}} \\
 0 & 0 & 1 & 1 & 1 & \\
 \hline
-0 & 1 & 0 & 0 & 1 & I_2 = D' \\
+0 & 1 & 0 & 0 & 1 & \smash{\raisebox{-0.6em}{$I_2 = \color{#8E44AD}{D'}$}} \\
 0 & 1 & 0 & 1 & 0 & \\
 \hline
-0 & 1 & 1 & 0 & 0 & I_3 = 0 \\
+0 & 1 & 1 & 0 & 0 & \smash{\raisebox{-0.6em}{$I_3 = \color{#6B7280}{0}$}} \\
 0 & 1 & 1 & 1 & 0 & \\
 \hline
-\end{array}
-&
-\begin{array}{|cccc|c|c|}
-\hline
-S_2 & S_1 & S_0 & D & F & \text{MUX Input} \\
-\hline
-1 & 0 & 0 & 0 & 0 & I_4 = 0 \\
+1 & 0 & 0 & 0 & 0 & \smash{\raisebox{-0.6em}{$I_4 = \color{#6B7280}{0}$}} \\
 1 & 0 & 0 & 1 & 0 & \\
 \hline
-1 & 0 & 1 & 0 & 0 & I_5 = D \\
+1 & 0 & 1 & 0 & 0 & \smash{\raisebox{-0.6em}{$I_5 = \color{#1F6FB2}{D}$}} \\
 1 & 0 & 1 & 1 & 1 & \\
 \hline
-1 & 1 & 0 & 0 & 1 & I_6 = 1 \\
+1 & 1 & 0 & 0 & 1 & \smash{\raisebox{-0.6em}{$I_6 = \color{#1E8449}{1}$}} \\
 1 & 1 & 0 & 1 & 1 & \\
 \hline
-1 & 1 & 1 & 0 & 1 & I_7 = 1 \\
+1 & 1 & 1 & 0 & 1 & \smash{\raisebox{-0.6em}{$I_7 = \color{#1E8449}{1}$}} \\
 1 & 1 & 1 & 1 & 1 & \\
 \hline
-\end{array}
 \end{array}
 $$
 
 </div>
 <div>
 
-**Logic Diagram using 8-to-1 MUX**
-
-<img src="/lect_5_mux_8to1_func.svg" class="rounded-lg bg-white p-4 w-59 mx-auto" alt="8-to-1 MUX Function Implementation">
-<div class="text-center text-sm opacity-50 mt-2">Figure 5-20: Boolean Function Implementation with 8-to-1 MUX.</div>
+<img src="/lect_5_mux_8to1_func.svg" class="h-72 mx-auto" alt="8-to-1 MUX Function Implementation">
+<div class="text-center text-sm opacity-50">Figure 5-20: Boolean Function Implementation with 8-to-1 MUX.</div>
 
 </div>
 </div>
+
+<style>
+.onetable .katex-display { margin: 0; }
+</style>
 
 ---
 layout: default
@@ -1140,75 +1111,6 @@ end dataflow;
 layout: two-cols-header
 ---
 
-## Arithmetic Logic Unit (ALU)
-
-The **Arithmetic Logic Unit (ALU)** is a combinational circuit that performs arithmetic and logic operations on binary numbers. A classic example is the **74381** 4-bit ALU.
-
-:: left ::
-
-*   It performs 8 different operations on two 4-bit operands ($A$ and $B$).
-*   The operation is selected by a 3-bit input ($S_{2..0}$).
-*   It generates **Group Propagate ($\bar{P}$)** and **Group Generate ($\bar{G}$)** signals.
-*   These signals are critical for high-speed addition using **Carry Lookahead Generators** (like the 74182).
-
-:: right ::
-
-<img src="/lect_5_alu_74381_block.svg" class="w-100 mx-auto p-4" alt="74381 ALU Symbol"/>
-<div class="text-center text-sm opacity-50 mt-2">Figure 5-23: 74381 ALU Block Diagram.</div>
-
----
-layout: default
----
-
-### 74381 Function Table
-
-The 74381 provides the following functions based on the selection inputs:
-
-$$
-\begin{array}{ccc|l|l}
-\textbf{S}_2 & \textbf{S}_1 & \textbf{S}_0 & \textbf{Function} & \textbf{Operation} \\
-\hline
-0 & 0 & 0 & \text{Clear} & F = 0000 \\
-0 & 0 & 1 & \text{Subtract} & F = B - A \\
-0 & 1 & 0 & \text{Subtract} & F = A - B \\
-0 & 1 & 1 & \text{Add} & F = A + B \\
-1 & 0 & 0 & \text{XOR} & F = A \oplus B \\
-1 & 0 & 1 & \text{OR} & F = A + B \text{ (Logical)} \\
-1 & 1 & 0 & \text{AND} & F = A \cdot B \\
-1 & 1 & 1 & \text{Preset} & F = 1111 \\
-\end{array}
-$$
-
-*   Note that subtraction is usually performed using 2's complement logic (e.g., $A + \bar{B} + 1$).
-*   The P and G outputs allow for expansion to wider ALUs (e.g., 16-bit or 64-bit) without significant delay penalties.
-
----
-
-
-### 1-Bit ALU Slice Logic
-
-Each bit of the ALU contains logic to perform the selected operation and generate the local propagate/generate signals.
-
-<div class="grid grid-cols-3 gap-8">
-<div>
-
-*   **Logic Unit:** Performs AND, OR, XOR.
-*   **Arithmetic Unit:** A Full Adder simplifies to $P_i = A_i \oplus B_i$ and $G_i = A_i \cdot B_i$ for CLA.
-*   **Multiplexer:** Selects the result based on $S$.
-
-</div>
-<div class="col-span-2">
-
-<img src="/lect_5_alu_74381_logic.svg" class="w-120 mx-auto" alt="1-Bit ALU Slice Logic"/>
-<div class="text-center text-sm opacity-50 mt-2">Figure 5-24: Simplified 1-Bit ALU Slice.</div>
-
-</div>
-</div>
-
----
-layout: two-cols-header
----
-
 ## Three-State Gates
 
 :: left ::
@@ -1219,7 +1121,7 @@ A **three-state gate** (or tri-state buffer) exhibits three possible output stat
 3.  **High-Impedance (Hi-Z)**
 
 <img src="/lect_5_tri_state_buffer.svg" class="rounded-lg bg-white p-4 w-80 mt-8 mx-auto" alt="Three-State Buffer">
-<div class="text-center text-sm opacity-50 mt-2">Figure 5-25: Three-State Buffer.</div>
+<div class="text-center text-sm opacity-50 mt-2">Figure 5-23: Three-State Buffer.</div>
 
 :: right ::
 
@@ -1287,7 +1189,7 @@ $$
 
 ### Logic Diagram of 4-bit Magnitude Comparator
 <img src="/lect_5_magnitude_comparator.svg" class="rounded-lg bg-white p-4 w-150 mx-auto" alt="4-bit Magnitude Comparator Logic Diagram">
-<div class="text-center text-sm opacity-50 mt-2">Figure 5-26: 4-bit Magnitude Comparator.</div>
+<div class="text-center text-sm opacity-50 mt-2">Figure 5-24: 4-bit Magnitude Comparator.</div>
 
 ---
 
@@ -1374,7 +1276,7 @@ end structural;
 A building has **4 zones**, each with a smoke detector $Z_i$ and a 4-bit temperature sensor $T_i$. The siren in a zone sounds when its detector is active **and** its temperature is above the limit $L$. Zone 3 has the highest priority.
 
 <img src="/lect_5_fire_alarm_panel.svg" class="rounded-lg bg-white p-2 w-180 mx-auto" alt="Fire Alarm Panel Block Diagram">
-<div class="text-center text-sm opacity-50">Figure 5-27: Fire Alarm Panel Block Diagram.</div>
+<div class="text-center text-sm opacity-50">Figure 5-25: Fire Alarm Panel Block Diagram.</div>
 
 ---
 

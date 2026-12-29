@@ -1,57 +1,52 @@
-\documentclass[tikz,border=5pt]{standalone}
+\documentclass[border=8pt]{standalone}
 \usepackage{amsmath, amssymb}
 \usepackage{tikz}
-\usetikzlibrary{shapes.geometric, positioning}
+\usetikzlibrary{calc, arrows.meta, positioning}
+
+% Figure 2-12: the relationship between the Entity (UUT) and its Testbench.
+% The testbench is an entity WITHOUT ports; inside it the stimulus process drives
+% signals, the signals are connected to the UUT by a port map, and the UUT's
+% output signal is observed (waveform / assert).
 
 \begin{document}
+\begin{tikzpicture}[font=\sffamily\normalsize, >=Stealth, line cap=round, line join=round]
 
-    \begin{tikzpicture}[
-        TB/.style={rectangle, draw=black, fill=yellow!30, minimum width=6cm, minimum height=3.5cm, align=center, thick},
-        UUT/.style={rectangle, draw=black, fill=blue!20, minimum width=4cm, minimum height=3cm, align=center, thick},
-        Process/.style={rectangle, draw=black, fill=gray!30, align=center, minimum height=0.7cm},
-        Signal/.style={coordinate},
-        Port/.style={rectangle, draw=black, fill=white, inner sep=3pt}
-    ]
+  \definecolor{tbfill}{HTML}{FFF6D6}
+  \definecolor{tbline}{HTML}{E0A458}
+  \definecolor{stimfill}{HTML}{E9ECEF}
+  \definecolor{uutfill}{HTML}{D8E6FB}
+  \definecolor{uutline}{HTML}{2F5FD0}
+  \definecolor{monfill}{HTML}{DDF2E3}
+  \definecolor{monline}{HTML}{2E9E5B}
 
-    % Draw the Testbench (three_way_light_tb)
-    \node (TB) [TB] {\textbf{Testbench} ($\text{three\_way\_light\_tb}$)};
-    
-    % Draw the Stimulus Process within the Testbench
-    \node (Stim) [Process, above=0.3cm of TB.south, anchor=south, xshift=0cm] {Stimulus Process};
-    
-    % Draw the UUT (three_way_light)
-    \node (UUT) [UUT, below=1.5cm of TB] {};
-    \node[align=center, yshift=0.5cm] at (UUT.north) {\textbf{UUT} ($\text{three\_way\_light}$)};
-    
-    % Define the I/O Ports of the UUT
-    \node (UUT_IN) [Port, left=1.2cm of UUT.west, anchor=center, yshift=0.5cm] {$x_1, x_2, x_3$};
-    \node (UUT_OUT) [Port, right=1.2cm of UUT.east, anchor=center, yshift=0.5cm] {f};
+  % ---------------------------------------------------------------- testbench container
+  \draw[tbline, fill=tbfill, rounded corners=6pt, line width=1.6pt] (0,0) rectangle (9.8,7.1);
+  \node[anchor=north west, font=\sffamily\large\bfseries] at (0.3,6.9) {Testbench};
+  \node[anchor=north west, font=\sffamily\small] at (0.3,6.35) {\texttt{three\_way\_light\_tb}};
+  \node[anchor=north west, font=\sffamily\small, text=black!60] at (0.3,5.9) {an entity \emph{without ports}};
 
-    % Define the Signals in the Testbench
-    \node (SIG_IN) [Signal, above right=0.3cm and 0.5cm of Stim.east] {};
-    \node (SIG_OUT) [Signal, right=0.3cm of UUT_OUT.east, yshift=0.5cm] {};
-    
-    \node (SIG_IN_L) [Port, left=2.5cm of Stim.west, yshift=0cm] {Signals $x_1, x_2, x_3$};
-    \node (SIG_OUT_L) [Port, right=2.5cm of Stim.east, yshift=0cm] {Signal $f$};
-    
-    % Draw Internal Testbench Signals/Connections
-    \draw[->, thick] (Stim) -- (SIG_IN_L);
-    \draw[->, thick, dashed] (SIG_OUT_L) -- (Stim); % Assuming a monitor process in Stim
-    
-    % Draw connections from Testbench Signals to UUT Ports (Port Map)
-    \draw[->, thick, red] (SIG_IN_L.south) -- node[above, sloped, near start, xshift=0.3cm, yshift=-0.5cm] {Port Map} (UUT_IN);
-    \draw[->, thick, blue] (UUT_OUT) -- node[above, sloped, near end, xshift=-0.3cm, yshift=-0.5cm] {Port Map} (SIG_OUT_L.south);
-    
-    % Draw internal UUT connection
-    \draw[->, thick, dashed] (UUT_IN) -- (UUT.west |- UUT_IN.center);
-    \draw[->, thick, dashed] (UUT.east |- UUT_OUT.center) -- (UUT_OUT);
+  % ---------------------------------------------------------------- stimulus process
+  \node[draw=black!70, fill=stimfill, rounded corners=3pt, thick, minimum width=3.0cm, minimum height=2.3cm,
+        align=center, inner sep=4pt] (stim) at (1.9,4.0)
+       {\textbf{Stimulus}\\\textbf{process}\\[3pt]{\small\texttt{x1 <= '1';}}\\{\small\texttt{wait 10 ns;}}};
 
-    % Add labels for the Testbench area
-    \node[anchor=south west] at (TB.south west) {};
-    
-    % Add the logic block inside UUT
-    \node[align=center, text width=3cm] at (UUT.center) {Architecture Logic \\ ($x_1$ xor $x_2$ xor $x_3$)};
+  % ---------------------------------------------------------------- UUT
+  \node[draw=uutline, fill=uutfill, rounded corners=3pt, line width=1.4pt, minimum width=3.6cm, minimum height=2.8cm,
+        align=center, inner sep=4pt] (uut) at (7.7,4.0) {};
+  \node[anchor=north, align=center] at ($(uut.north)+(0,-0.1)$) {\textbf{UUT}\\{\small\texttt{three\_way\_light}}};
+  \node[align=center, font=\sffamily\small] at ($(uut.center)+(0,-0.6)$) {$f=x_1\oplus x_2\oplus x_3$};
 
-    \end{tikzpicture}
+  % ---------------------------------------------------------------- observer
+  \node[draw=monline, fill=monfill, rounded corners=3pt, line width=1.4pt, minimum width=3.6cm, minimum height=1.3cm,
+        align=center, inner sep=4pt] (mon) at (7.7,0.95) {\textbf{Observe}\\{\small waveform, \texttt{assert}}};
 
+  % ---------------------------------------------------------------- connections
+  \draw[->, line width=1.8pt, red!70!black] (stim.east) -- node[above=2pt] {$x_1,x_2,x_3$} node[below=2pt, font=\sffamily\small] {port map} (uut.west);
+  \draw[->, line width=1.8pt, blue!70!black] (uut.south) -- node[left=4pt] {$f$} node[right=4pt, font=\sffamily\small] {port map} (mon.north);
+
+  % remark
+  \node[anchor=south west, text width=5.3cm, font=\sffamily\small, text=black!65] at (0.3,0.35)
+       {The simulator draws the waveforms;\\ \texttt{assert} reports a mismatch.};
+
+\end{tikzpicture}
 \end{document}

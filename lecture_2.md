@@ -240,6 +240,7 @@ $L(x1, x2) = x1 · x2$
 
 <img src="/lect_2_switching_circuit_and.svg" class="rounded-lg bg-white p-2 mt-10 w-90 mx-auto " alt="AND function with series switches">
 <p class="text-sm text-center">Figure 2-3. Switching circuit as AND function.</p>
+
 ::right::
 
 ### OR Function (Parallel)
@@ -776,7 +777,7 @@ layout: two-cols-header
 *   Light is OFF if **two** switches are closed.
 *   Light is ON if **three** switches are closed.
 
-<img src="/lect_2_doors.svg" class="w-60 mx-auto pt-5"/>
+<img src="/lect_2_doors.svg" class="w-80 mx-auto pt-3"/>
 
 <p class="text-sm text-center">Figure 2-10. Three-way light control logic circuit.</p>
 
@@ -988,7 +989,7 @@ A **testbench** is a VHDL entity used to simulate and verify the correctness of 
 4.  **Verify Correctness:** You check the waveforms to ensure the outputs are correct. For automated checking, VHDL's `assert` statement can be used to report errors if an output does not match its expected value.
 </div>
 <div>
-<img src="/lect_2_test_bench.svg" class="w-100 mx-auto bg-white p-4 rounded-lg"/>
+<img src="/lect_2_test_bench.svg" class="w-82 mx-auto bg-white p-2 rounded-lg"/>
 <p class="text-sm text-center">Figure 2-12. The relationship between the Entity and its Testbench.</p>
 
 </div>
@@ -1104,41 +1105,58 @@ layout: two-cols
 
 ## Design Example: Car Safety Alarm
 
-<div class="grid grid-cols-2 gap-5">
+<div class="grid grid-cols-5 gap-6">
 
-<div>
+<div class="col-span-2 text-base">
 
 **Problem:** Design a car safety alarm $A$ that sounds if:
 1.  The key is in ($K=1$) and the door is not closed ($D=0$), OR
 2.  The door is closed ($D=1$), the key is in ($K=1$), the driver is in the seat ($S=1$), and the seat belt is not closed ($B=0$).
-<img src="/lect_2_car_alarm_sketch.svg" class="w-55 mx-auto p-4 bg-white rounded-lg"/>
-<p class="text-sm text-center">Figure 2-16. A Car Alarm System.</p>
-
 
 </div>
 
+<div class="col-span-3">
+
+<img src="/lect_2_car_alarm_sketch.svg" class="w-full mx-auto p-2 bg-white rounded-lg"/>
+<p class="text-sm text-center">Figure 2-16. A Car Alarm System.</p>
+
+</div>
+</div>
+
+---
+
+## Car Safety Alarm: Boolean Expression
+
+<div class="grid grid-cols-2 gap-8">
 <div>
 
-### Boolean Expression
-
-Translating the conditions into a Boolean expression:
+Translating the two conditions into a Boolean expression:
 
 *   Condition 1: $K · D'$
 *   Condition 2: $D · K · S · B'$
 
 The final alarm function $A$ is the OR of these two conditions:
+
 $A = K·D' + D·K·S·B'$
 
 This can be simplified slightly by factoring out $K$:
+
 $A = K · (D' + D·S·B')$
 
-Using the property $X + X'Y = X + Y$:
-Let $X = D'$, then $X' = D$.
+</div>
+<div>
+
+Using the property $X + X'Y = X + Y$ with $X = D'$ (so $X' = D$):
+
 $D' + D·S·B' = D' + S·B'$
 
 So, the final simplified expression is:
 
+<div class="text-2xl mt-4">
+
 $A = K · (D' + S·B')$
+
+</div>
 
 </div>
 </div>

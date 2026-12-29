@@ -70,7 +70,7 @@ Answers are given for most numerical and design exercises. For design exercises 
 \ans{5.11} Seven.
 \ans{5.12} (a)~$\bin{1100}$, $>9$, add $\bin{0110}$: $\bin{1\,0010}$: carry 1, digit 2 (12). (b)~$\bin{1\,0011}$ ($K=1$), add 6: $\bin{1\,1001}$: carry 1, digit 9 (19).
 \ans{5.13} $A>B=A_1B_1'+(A_1\odot B_1)A_0B_0'$; $A=B=(A_1\odot B_1)(A_0\odot B_0)$; $A<B=A_1'B_1+(A_1\odot B_1)A_0'B_0$.
-\ans{5.14} \code{g(3) <= b(3); g(2) <= b(3) xor b(2); g(1) <= b(2) xor b(1); g(0) <= b(1) xor b(0);}
+\ans{5.14} $w=A+B(C+D)$, $x=B\xor(C+D)$, $y=(C\xor D)'$, $z=D'$.
 \ans{5.15} \code{bus_out <= reg_value when rd = '1' else (others => 'Z');}
 
 \section*{Chapter 6}

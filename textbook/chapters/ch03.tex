@@ -15,12 +15,16 @@ After studying this chapter you will be able to:
 \section{The Need for Optimisation}
 In the design flow of \cref{fig:comb-flow}, the step after deriving a Boolean expression from a truth table (for example with minterms, \cref{sec:synthesis}) is \emph{optimisation}. A simpler expression gives a circuit with fewer gates, which is cheaper, usually faster and consumes less power. Algebraic manipulation, as in \cref{ex:simplify}, can do the job, but it follows no fixed rule: it is not obvious which identity to apply next, nor when to stop. The \term{Karnaugh map} turns simplification into a pattern-recognition task that a person can perform reliably for up to about five variables.
 
-\figside{540.1pt}{lect_3_combinational_design_flow}{Design flow of a combinational circuit: specification, truth table, Boolean expression, optimisation and implementation.}{fig:comb-flow}
+\figw{405pt}{lect_3_combinational_design_flow}{Design flow of a combinational circuit. The optimisation step is optional: skipping it (dashed arrow) still gives a correct circuit, but a larger one (9 gates instead of 3 for this example).}{fig:comb-flow}
 
 \section{The Karnaugh Map}
 The Karnaugh map (K-map), introduced by Maurice Karnaugh in 1953~\cite{karnaugh1953}, is a pictorial form of the truth table. It is a diagram made up of squares, \emph{each square representing one minterm}. It is arranged so that squares that are \emph{adjacent}, horizontally or vertically, represent minterms that differ in exactly one variable. Two such minterms can be combined by the combining identity $xy+xy'=x$, which removes the variable that changes. The map thus displays, at a glance, all the pairs of minterms that can be merged.
 
 \figw{180.0pt}{lect_3_kmap_example}{A Karnaugh map is a truth table rearranged so that neighbouring squares differ in one variable.}{fig:kmap-example}
+
+\Cref{fig:kmap-method} shows the whole map method in four steps: write the truth table, copy each value of $f$ into its square, group adjacent 1s, and read one product term per group.
+
+\figw{330pt}{lect_3_kmap_method}{The map method in four steps for $f=\Sm(0,1,4,5,7)=y'+xz$.}{fig:kmap-method}
 
 \subsection{The two-variable map}
 A function of two variables has $2^2=4$ minterms, so its map has four squares (\cref{fig:kmap2}). The rows correspond to the values of $x$ and the columns to the values of $y$. To plot a function, write a 1 in the square of every minterm of the function. For instance $f=xy$ is the single minterm $m_3$, while $f=x+y=m_1+m_2+m_3$ has three 1s.
@@ -66,6 +70,27 @@ The aim is to cover all the 1s of the map with as few and as large groups as pos
 Each group gives one product term; the variables that take a constant value over the whole group appear in the term (uncomplemented if the constant is 1, complemented if it is 0) and the variables that change are eliminated. The simplified function is the OR of the product terms. A group of $2^k$ squares eliminates $k$ variables.
 \end{keypoint}
 
+\subsection{Prime implicants}
+The grouping procedure can be stated more precisely with the following definitions.
+
+\begin{definition}{Implicants}{implicant}
+An \term{implicant} of a function is a product term that covers one or more minterms of the function (every group of 1s on the map is an implicant). A \term{prime implicant} (PI) is an implicant that cannot be combined with another to form a larger implicant, that is, a group of 1s that is as large as it can be. An \term{essential minterm} is a minterm covered by only one prime implicant. An \term{essential prime implicant} (EPI) is a prime implicant that covers at least one essential minterm.
+\end{definition}
+
+\begin{keypoint}[Minimisation procedure]
+\begin{enumerate}
+  \item Find all prime implicants.
+  \item Find the essential minterms and include their essential prime implicants.
+  \item Choose the smallest set of the remaining prime implicants that covers all the 1s not yet covered.
+\end{enumerate}
+\end{keypoint}
+
+\Cref{fig:implicants} shows these terms on one map, for $f=\Sm(0,1,5,7)$.
+
+\figw{185pt}{lect_3_kmap_implicants}{Implicants on a K-map: $x'y'$ and $xz$ are essential prime implicants, $y'z$ is prime but not essential, and $m_0$ and $m_7$ are essential minterms.}{fig:implicants}
+
+
+
 \begin{example}{Two groups of two}{kmap1}
 Simplify $F(x,y,z)=\Sm(2,3,4,5)$.
 
@@ -110,21 +135,6 @@ Simplify $F(x,y,z)=\Sm(0,2,4,5,6)$.
 \end{subfigure}
 \caption{K-maps for \cref{ex:kmap1,ex:kmap2,ex:kmap3,ex:kmap4}.}\label{fig:ex3x}
 \end{figure}
-
-\section{Prime Implicants}
-The grouping procedure can be stated more precisely with three definitions.
-
-\begin{definition}{Implicants}{implicant}
-An \term{implicant} of a function is a product term that covers one or more minterms of the function (every group of 1s on the map is an implicant). A \term{prime implicant} (PI) is an implicant that cannot be combined with another to form a larger implicant, that is, a group of 1s that is as large as it can be. An \term{essential prime implicant} (EPI) is a prime implicant that covers at least one minterm covered by no other prime implicant.
-\end{definition}
-
-\begin{keypoint}[Minimisation procedure]
-\begin{enumerate}
-  \item Find all prime implicants.
-  \item Include all essential prime implicants.
-  \item Choose the smallest set of the remaining prime implicants that covers all the 1s not yet covered.
-\end{enumerate}
-\end{keypoint}
 
 \section{The Four-Variable Map}
 A function of four variables has 16 minterms and a $4\times4$ map (\cref{fig:kmap4}). Both the rows (variables $w,x$) and the columns (variables $y,z$) are in Gray-code order $00,01,11,10$. Wrap-around applies in both directions: the top row is adjacent to the bottom row, and the left column to the right column; in effect the map is a torus. The four corners are therefore adjacent to one another.

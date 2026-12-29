@@ -172,6 +172,7 @@ An SR latch can be modified to only change state when a control input `C` (or En
 <p class="text-sm text-center">Figure 6-5. Gated SR Latch Logic Diagram.</p>
 </div>
 <div>
+
 $$
 \begin{array}{|c|cc|l|}
 \hline
@@ -206,6 +207,7 @@ The D latch (Data latch) eliminates the indeterminate state of the SR latch.
 <img src="/lect_6_d_latch.svg" class="rounded-lg bg-white p-4 mx-auto" alt="D Latch">
 <p class="text-sm text-center">Figure 6-6. D Latch Logic Diagram.</p>
 </div>
+
 $$
 \begin{array}{|c|c|l|}
 \hline

@@ -36,6 +36,7 @@ A computer system can be modeled with five basic components. The microprocessor 
 *   **Microprocessor:** The "brain" of the system.
     *   **Datapath:** Performs data processing operations (arithmetic, logic).
     *   **Control Unit:** Determines the sequence of operations.
+
 :: right ::
 
 <img src="/lect_9_von_neumann_model.svg" class="rounded-lg bg-white p-4 w-full" alt="Von Neumann Model of a Computer"/>

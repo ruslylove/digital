@@ -140,47 +140,6 @@ $$
 </Transform>
 
 ---
-
-## Subtraction by Adding: Complements
-
-A **complement** turns subtraction into **addition**, so one adder circuit can do both.
-
-<div class="grid grid-cols-2 gap-8 mt-4 text-sm [&_td]:py-1">
-<div>
-
-### Decimal example: $72 - 35$
-
-1.  **9's complement** of 35: subtract each digit from 9<br>
-    $99 - 35 = 64$
-2.  **10's complement**: add 1<br>
-    $64 + 1 = 65$
-3.  **Add** instead of subtracting<br>
-    $72 + 65 = 137$
-4.  **Drop the carry** to get the answer<br>
-    $\cancel{1}37 \rightarrow \mathbf{37}$
-
-</div>
-<div>
-
-### The same idea in binary
-
-| Decimal | Binary | How to get it |
-|---|---|---|
-| 9's complement | **1's** complement | Subtract each digit from the largest digit (9 or 1) |
-| 10's complement | **2's** complement | The above, plus 1 |
-
-Subtracting a bit from 1 just **inverts** it:
-
-$$
-1111 - 0101 = 1010
-$$
-
-so the 2's complement is **invert all bits, then add 1**.
-
-</div>
-</div>
-
----
 layout: two-cols-header
 ---
 
@@ -272,53 +231,88 @@ $$
 </div>
 ---
 
-## Arithmetic
+## Subtraction by Adding: Complements
 
-Let's calculate **`4 + (-3) = 1`**. In binary, `+4` is `0100`.
+A **complement** turns subtraction into **addition**, so one adder circuit can do both.
 
-<div class="grid grid-cols-3 gap-4">
-<div>
+<div class="sub grid grid-cols-2 gap-4 mt-3">
+<div class="border border-gray-300 rounded-lg px-4 py-2">
 
-### Sign Magnitude
+**Decimal:** $72 - 35$
 
-`-3` is `1011`
+9's complement: $99 - 35 = 64$
 
-1.  **Check Signs:** Different.
-2.  **Compare Magnitudes:** `|4| > |-3|`.
-3.  **Subtract Magnitudes:** `0100 - 0011 = 0001`.
-4.  **Determine Sign:** Result is positive (sign of 4).
+10's complement: $64 + 1 = 65$
+
+Add, drop carry: $72 + 65 = \cancel{1}37$
+
+</div>
+<div class="border border-gray-300 rounded-lg px-4 py-2">
+
+**Binary:** the same idea
+
+**1's** complement: **invert** every bit
+
+**2's** complement: invert, **then add 1**
+
+So $-3$ from $+3 = 0011$ is $1101$
+
+</div>
+</div>
+
+<div class="sub mt-3">
+
+**Example:** $4 + (-3) = 1$, where $+4$ is `0100`
+
+</div>
+
+<div class="sub grid grid-cols-3 gap-4 mt-2">
+<div class="border border-gray-300 rounded-lg px-4 py-2">
+
+**Sign Magnitude**
+
+$-3$ is `1011`
+
+Signs differ, $|4| > |-3|$
+
+Subtract: `0100 - 0011`
+
+Sign of 4: positive
 
 **Result:** `0001` (+1)
 
 </div>
-<div>
+<div class="border border-gray-300 rounded-lg px-4 py-2">
 
-### One's Complement
+**One's Complement**
 
-`-3` is `1100`
+$-3$ is `1100`
 
-1.  **Add:** `0100 + 1100 = 1 0000`.
-2.  **End-Around Carry:** A carry-out occurred, so add it back to the result.
-    `0000 + 1 = 0001`.
+Add: `0100 + 1100`<br>`= 1 0000`
+
+**End-around carry:**<br>`0000 + 1`
+
+**Result:** `0001` (+1)
+
+</div>
+<div class="border-2 border-orange-400 rounded-lg px-4 py-2">
+
+**Two's Complement** ⭐️
+
+$-3$ is `1101`
+
+Add: `0100 + 1101`<br>`= 1 0001`
+
+**Discard** the carry
 
 **Result:** `0001` (+1)
 
 </div>
-<div>
-
-### Two's Complement
-
-`-3` is `1101`
-
-1.  **Add:** `0100 + 1101 = 1 0001`.
-2.  **Discard Carry:** Simply discard the carry-out.
-
-**Result:** `0001` (+1)
-
-⭐️**Advantage:** A single, simple adder circuit handles both addition and subtraction. **This is why it's used everywhere.**
-
 </div>
-</div>
+
+<style>
+.sub p { margin: 0.1rem 0; line-height: 1.4; font-size: 1.05rem; }
+</style>
 
 ---
 layout: two-cols
@@ -346,6 +340,14 @@ For 4-bit numbers, there are 3 significant bits and the sign bit.
 - $\text{overflow} = c_{n-1} \oplus c_n$
 
 *If the numbers have different signs, no overflow can occur.*
+
+---
+
+## Overflow: Compare the Last Two Carries
+
+<img src="/lect_4_overflow_carries.svg" class="mx-auto h-90" alt="Overflow happens when the carry into and out of the sign bit differ" />
+
+<p class="text-sm text-center">Figure 4-2. Overflow occurs when the last two carries differ.</p>
 
 ---
 layout: two-cols-header
@@ -382,7 +384,7 @@ From the truth table, we can derive the logic equations:
 This is implemented with one XOR gate and one AND gate.
 
 <img src="/lect_2_half_adder.svg" class="h-40 mt-4 bg-white rounded-lg p-4" alt="Half Adder Circuit"/>
-<p class="text-sm text-center">Figure 4-2. Half Adder Circuit.</p>
+<p class="text-sm text-center">Figure 4-3. Half Adder Circuit.</p>
 
 ---
 
@@ -392,14 +394,14 @@ This is implemented with one XOR gate and one AND gate.
 
 <div class="col-span-2">
 <img src="/lect_4_quartus_schematic_HA.png" class="w-full p-2 mx-auto bg-white rounded-lg" alt="Half Adder Schematic"/>
-<p class="text-sm text-center">Figure 4-3. Half Adder Schematic (Block Diagram/Schematic File).</p>
+<p class="text-sm text-center">Figure 4-4. Half Adder Schematic (Block Diagram/Schematic File).</p>
 <img src="/lect_4_simulation_waveform_HA.png" class="w-full p-2 mx-auto bg-white rounded-lg" alt="Half Adder Simulation"/>
-<p class="text-sm text-center">Figure 4-4. Half Adder Simulation (University Program VWF).</p>
+<p class="text-sm text-center">Figure 4-5. Half Adder Simulation (University Program VWF).</p>
 </div>
 
 <div>
 <img src="/lect_4_rtl_viewer_schematic_HA.png" class="w-full p-2 mx-auto bg-white rounded-lg mt-25" alt="Half Adder Schematic"/>
-<p class="text-sm text-center">Figure 4-5. Half Adder Schematic (RTL Viewer).</p>
+<p class="text-sm text-center">Figure 4-6. Half Adder Schematic (RTL Viewer).</p>
 </div>
 
 </div>
@@ -441,7 +443,7 @@ $$
 A full-adder can be constructed from **two half-adders** and an **OR gate**.
 
 <img src="/lect_4_circuit_full_adder_from_ha.svg" class="p-1 w-full mx-auto mt-4 bg-white rounded-lg" alt="Full adder built from two half adders and an OR gate"/>
-<p class="text-sm text-center">Figure 4-6. Full Adder from Two Half Adders.</p>
+<p class="text-sm text-center">Figure 4-7. Full Adder from Two Half Adders.</p>
 
 </div>
 </div>
@@ -450,9 +452,9 @@ A full-adder can be constructed from **two half-adders** and an **OR gate**.
 ### Quartus(r) Schematic
 
 <img src="/lect_4_schematic_FA_from_HA.png" class="w-200 p-2 mx-auto bg-white rounded-lg" alt="Full Adder Schematic"/>
-<p class="text-sm text-center">Figure 4-7. Full Adder from Half Adders Schematic (using Half Adder Symbol File).</p>
+<p class="text-sm text-center">Figure 4-8. Full Adder from Half Adders Schematic (using Half Adder Symbol File).</p>
 <img src="/lect_4_simulation_schematic_FA_from_HA.png" class="w-200 p-2 mx-auto bg-white rounded-lg" alt="Full Adder Simulation"/>
-<p class="text-sm text-center">Figure 4-8. Full Adder Simulation (University Program VWF).</p>
+<p class="text-sm text-center">Figure 4-9. Full Adder Simulation (University Program VWF).</p>
 
 
 ---
@@ -556,7 +558,7 @@ END ARCHITECTURE structural;
 
 
 <img src="/lect_4_rtl_viewer_FA.png" class="p-2 w-200 mx-auto"/>
-<p class="text-sm text-center">Figure 4-9. RTL Viewer: Full Adder.</p>
+<p class="text-sm text-center">Figure 4-10. RTL Viewer: Full Adder.</p>
 
 
 
@@ -581,7 +583,7 @@ To add multi-bit numbers, we can cascade full-adders. The carry-out ($C_{out}$) 
 </div>
 
 <img src="/lect_4_circuit_ripple_adder.svg" class="w-160 mx-auto bg-white rounded-lg" alt="4-bit Ripple-Carry Adder"/>
-<p class="text-sm text-center !m-0">Figure 4-10. 4-bit Ripple-Carry Adder.</p>
+<p class="text-sm text-center !m-0">Figure 4-11. 4-bit Ripple-Carry Adder.</p>
 
 
 
@@ -777,13 +779,13 @@ END;
 
 
 <img src="/lect_4_rtl_viewer_RA.png" class="p-1 w-160 mx-auto"/>
-<p class="text-sm text-center">Figure 4-11. RTL Viewer: Ripple Adder.</p>
+<p class="text-sm text-center">Figure 4-12. RTL Viewer: Ripple Adder.</p>
 
 
 ### Simulation results in ModelSim(r)
 
 <img src="/lect_4_sim_result_RA.png" class="p-1 w-160 mx-auto"/>
-<p class="text-sm text-center">Figure 4-12. Simulation Result: Ripple Adder.</p>
+<p class="text-sm text-center">Figure 4-13. Simulation Result: Ripple Adder.</p>
 
 
 ---
@@ -806,7 +808,7 @@ $A - B = A + (-B) = A + B' + 1$
 ::right::
 
 <img src="/lect_4_circuit_adder_subtractor.svg" class="w-full mx-auto bg-white rounded-lg p-4" alt="Adder/Subtractor Circuit"/>
-<p class="text-sm text-center">Figure 4-13. Adder/Subtractor Circuit.</p>
+<p class="text-sm text-center">Figure 4-14. Adder/Subtractor Circuit.</p>
 
 ---
 
@@ -972,13 +974,13 @@ END;
 
 
 <img src="/lect_4_rtl_viewer_AS.png" class="p-1 w-190 mx-auto"/>
-<p class="text-sm text-center">Figure 4-14. RTL Viewer: Adder/Subtractor.</p>
+<p class="text-sm text-center">Figure 4-15. RTL Viewer: Adder/Subtractor.</p>
 
 
 ### Simulation results in ModelSim(r)
 
 <img src="/lect_4_sim_result_AS.png" class="p-1 w-full mx-auto"/>
-<p class="text-sm text-center">Figure 4-15. Simulation Result: Adder/Subtractor.</p>
+<p class="text-sm text-center">Figure 4-16. Simulation Result: Adder/Subtractor.</p>
 ---
 
 ## Problem of Delay in Ripple Carry Adder
@@ -994,7 +996,7 @@ The critical path (worst-case delay) in a ripple-carry adder occurs when a carry
 </div>
 
 <img src="/lect_4_ripple_carry_delay.svg" class="w-180 mx-auto bg-white rounded-lg" alt="Gate-level critical path of a 4-bit ripple-carry adder"/>
-<p class="text-sm text-center !m-0">Figure 4-16. Ripple Carry Delay Illustration.</p>
+<p class="text-sm text-center !m-0">Figure 4-17. Ripple Carry Delay Illustration.</p>
 
 
 
@@ -1009,7 +1011,7 @@ The critical path (worst-case delay) in a ripple-carry adder occurs when a carry
 </div>
 
 <img src="/lect_4_circuit_cla_4bit.svg" class="w-140 mx-auto bg-white rounded-lg" alt="4-bit carry lookahead adder with PG and sum gates"/>
-<p class="text-sm text-center !m-0">Figure 4-17. Carry Lookahead Adder Block Diagram.</p>
+<p class="text-sm text-center !m-0">Figure 4-18. Carry Lookahead Adder Block Diagram.</p>
 
 
 ---
@@ -1226,7 +1228,7 @@ END ARCHITECTURE structural;
 
 
 <img src="/lect_4_rtl_viewer_cla_4bit.png" class="p-4 w-full mx-auto"/>
-<p class="text-sm text-center">Figure 4-18. RTL Viewer: 4-bit CLA.</p>
+<p class="text-sm text-center">Figure 4-19. RTL Viewer: 4-bit CLA.</p>
 
 
 ---
@@ -1242,7 +1244,7 @@ END ARCHITECTURE structural;
 </div>
 
 <img src="/lect_4_16-bit_cla.svg" class="w-185 mx-auto mt-2 bg-white rounded-lg" alt="16-bit adder built from four CLA blocks and a second-level lookahead unit"/>
-<p class="text-sm text-center !m-0">Figure 4-19. 16-bit Cascaded Carry Lookahead Adder.</p>
+<p class="text-sm text-center !m-0">Figure 4-20. 16-bit Cascaded Carry Lookahead Adder.</p>
 
 
 
@@ -1700,13 +1702,13 @@ END ARCHITECTURE behavioral;
 
 
 <img src="/lect_4_rtl_viewer_cla_16bit.png" class="p-1 w-120 mx-auto"/>
-<p class="text-sm text-center">Figure 4-20. RTL Viewer: 16-bit CLA.</p>
+<p class="text-sm text-center">Figure 4-21. RTL Viewer: 16-bit CLA.</p>
 
 
 ### Simulation results in ModelSim(r)
 
 <img src="/lect_4_sim_result_cla_16bit.png" class="p-1 w-140 mx-auto"/>
-<p class="text-sm text-center">Figure 4-21. Simulation Result: 16-bit CLA.</p>
+<p class="text-sm text-center">Figure 4-22. Simulation Result: 16-bit CLA.</p>
 
 
 
@@ -1758,7 +1760,7 @@ A combinational multiplier can be built using an array of AND gates to form the 
 *   12 adders (3 HA and 9 FA) to sum them; carries are shown in red.
 
 <img src="/lect_4_multiplier_4x4.svg" class="w-148 mx-auto bg-white rounded-lg" alt="4x4 array multiplier with 16 AND gates and 12 adders"/>
-<p class="text-sm text-center !m-0">Figure 4-22. 4x4 Array Multiplier.</p>
+<p class="text-sm text-center !m-0">Figure 4-23. 4x4 Array Multiplier.</p>
 
 
 ---
@@ -1981,14 +1983,210 @@ END ARCHITECTURE behavior;
 
 
 <img src="/lect_4_rtl_viewer_mul_4x4.png" class="p-2 w-160 mx-auto"/>
-<p class="text-sm text-center">Figure 4-23. RTL Viewer: 4x4 Multiplier.</p>
+<p class="text-sm text-center">Figure 4-24. RTL Viewer: 4x4 Multiplier.</p>
 
 
 ### Simulation results in ModelSim(r)
 
 <img src="/lect_4_sim_result_mul_4x4.png" class="p-2 w-190 mx-auto"/>
-<p class="text-sm text-center">Figure 4-24. Simulation Result: 4x4 Multiplier.</p>
+<p class="text-sm text-center">Figure 4-25. Simulation Result: 4x4 Multiplier.</p>
 
+
+---
+
+## Arithmetic Logic Unit (ALU)
+
+An **Arithmetic Logic Unit (ALU)** is a combinational circuit for arithmetic and logic operations. It is the part of a microprocessor that **does the computing**: registers supply the operands, the control unit chooses the operation, and the result goes back to a register.
+
+<div class="grid grid-cols-5 gap-6 items-center">
+<div class="col-span-2 text-base">
+
+Built from blocks you already know:
+
+*   an **adder/subtractor**
+*   a few **logic gates** per bit
+*   a **multiplexer** to pick the result (Lecture 5)
+*   **flag logic**
+
+$S_{2..0}$ selects one of 8 operations.
+
+An *n*-bit ALU repeats the same logic for each bit, with the carry passed from bit to bit.
+
+</div>
+<div class="col-span-3">
+
+<img src="/lect_4_alu_simple.svg" class="h-70 mx-auto" alt="Block diagram of a simple 4-bit ALU">
+<p class="text-sm text-center">Figure 4-26. A simple 4-bit ALU.</p>
+
+</div>
+</div>
+
+---
+
+## ALU: Operations and Status Flags
+
+<div class="grid grid-cols-2 gap-8">
+<div class="tt">
+
+| $S_{2..0}$ | Operation | $F$ |
+|:---:|:---|:---|
+| 000 | Add | $A + B$ |
+| 001 | Subtract | $A - B = A + B' + 1$ |
+| 010 | AND | $A \cdot B$ |
+| 011 | OR | $A + B$ (logical) |
+| 100 | XOR | $A \oplus B$ |
+| 101 | NOT | $A'$ |
+| 110 | Pass | $B$ |
+| 111 | Increment | $A + 1$ |
+
+</div>
+<div>
+
+**Flags** tell the control unit about the result:
+
+*   **Z** (zero): $F = 0000$
+*   **N** (negative): $N = F_3$
+*   **C** (carry): $C = c_4$; after subtraction, $C=1$ means *no borrow*
+*   **V** (overflow): $V = c_4 \oplus c_3$
+
+C and V are 0 for logic operations.
+
+A branch such as *"jump if zero"* simply tests a flag. To compare $A$ and $B$, subtract and look at the flags.
+
+</div>
+</div>
+
+<style>
+.tt th, .tt td { padding: 3px 10px !important; }
+</style>
+
+---
+
+## ALU: Worked Examples (4-bit)
+
+| $S$ | $A$ | $B$ | $F$ | Z | N | C | V | Meaning |
+|:---:|:---:|:---:|:---:|:-:|:-:|:-:|:-:|:---|
+| 000 | 0101 | 0100 | 1001 | 0 | 1 | 0 | 1 | $5+4$ overflows |
+| 001 | 0011 | 0101 | 1110 | 0 | 1 | 0 | 0 | $3-5=-2$ |
+| 001 | 0101 | 0101 | 0000 | 1 | 0 | 1 | 0 | $A = B$ |
+| 010 | 1100 | 1010 | 1000 | 0 | 1 | 0 | 0 | AND |
+| 111 | 1111 | ---- | 0000 | 1 | 0 | 1 | 0 | $-1+1=0$ |
+
+<br>
+
+**Try it:** what are $F$ and the flags for $S=001$, $A=1000$, $B=0001$?
+
+---
+
+## ALU: VHDL
+
+<div class="vh grid grid-cols-2 gap-4">
+<div>
+
+```vhdl
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+entity alu4 is
+    port ( A, B : in  std_logic_vector(3 downto 0);
+           S    : in  std_logic_vector(2 downto 0);
+           F    : out std_logic_vector(3 downto 0);
+           Z, N, C, V : out std_logic );
+end alu4;
+
+architecture behavioral of alu4 is
+    signal op2, R : std_logic_vector(3 downto 0);
+    signal sum, k : unsigned(4 downto 0);
+    signal arith  : std_logic;
+begin
+    -- one adder does ADD, SUB and INC
+    arith <= '1' when S = "000" or S = "001"
+                   or S = "111" else '0';
+    op2   <= B     when S = "000" else
+             not B when S = "001" else "0000";
+    k     <= "00001" when S = "001" or S = "111"
+             else "00000";            -- carry-in
+    sum   <= resize(unsigned(A), 5)
+           + resize(unsigned(op2), 5) + k;
+```
+
+</div>
+<div>
+
+```vhdl
+    -- result multiplexer
+    with S select R <=
+        std_logic_vector(sum(3 downto 0))
+                when "000" | "001" | "111",
+        A and B when "010",
+        A or B  when "011",
+        A xor B when "100",
+        not A   when "101",
+        B       when others;
+
+    -- outputs and flags
+    F <= R;
+    Z <= '1' when R = "0000" else '0';
+    N <= R(3);
+    C <= sum(4) and arith;
+    V <= arith when A(3) = op2(3)
+                and sum(3) /= A(3) else '0';
+end behavioral;
+```
+
+</div>
+</div>
+
+<style>
+.vh .slidev-code { font-size: 0.62rem !important; line-height: 1.32 !important; }
+</style>
+
+---
+layout: two-cols-header
+---
+
+## ALU: the 74381 Chip
+
+A classic example of an ALU chip is the **74381** 4-bit ALU.
+
+:: left ::
+
+*   It performs 8 different operations on two 4-bit operands ($A$ and $B$).
+*   The operation is selected by a 3-bit input ($S_{2..0}$).
+*   It generates **Group Propagate ($\bar{P}$)** and **Group Generate ($\bar{G}$)** signals.
+*   These signals are critical for high-speed addition using **Carry Lookahead Generators** (like the 74182).
+
+:: right ::
+
+<img src="/lect_5_alu_74381_block.svg" class="w-100 mx-auto p-4" alt="74381 ALU Symbol"/>
+<div class="text-center text-sm opacity-50 mt-2">Figure 4-27: 74381 ALU Block Diagram.</div>
+
+---
+layout: default
+---
+
+### ALU: 74381 Function Table
+
+The 74381 provides the following functions based on the selection inputs:
+
+$$
+\begin{array}{ccc|l|l}
+\textbf{S}_2 & \textbf{S}_1 & \textbf{S}_0 & \textbf{Function} & \textbf{Operation} \\
+\hline
+0 & 0 & 0 & \text{Clear} & F = 0000 \\
+0 & 0 & 1 & \text{Subtract} & F = B - A \\
+0 & 1 & 0 & \text{Subtract} & F = A - B \\
+0 & 1 & 1 & \text{Add} & F = A + B \\
+1 & 0 & 0 & \text{XOR} & F = A \oplus B \\
+1 & 0 & 1 & \text{OR} & F = A + B \text{ (Logical)} \\
+1 & 1 & 0 & \text{AND} & F = A \cdot B \\
+1 & 1 & 1 & \text{Preset} & F = 1111 \\
+\end{array}
+$$
+
+*   Note that subtraction is usually performed using 2's complement logic (e.g., $A + \bar{B} + 1$).
+*   The P and G outputs allow for expansion to wider ALUs (e.g., 16-bit or 64-bit) without significant delay penalties.
 
 ---
 layout: two-cols-header
@@ -2075,7 +2273,7 @@ The standard calls for a normalized mantissa, where the most significant bit is 
 </div>
 
 <img src="/lect_4_floating_point_32bit.svg" class="w-130 mx-auto bg-white rounded-lg p-2" alt="IEEE 754 32-bit Floating Point Format"/>
-<p class="text-sm text-center">Figure 4-25. IEEE 754 32-bit Floating Point Format.</p>
+<p class="text-sm text-center">Figure 4-28. IEEE 754 32-bit Floating Point Format.</p>
 
 ---
 
@@ -2094,7 +2292,7 @@ The standard calls for a normalized mantissa, where the most significant bit is 
 </div>
 <div>
 <img src="/lect_4_bcd_clock.svg" class="w-full mx-auto mt-4 p-5 mb-4 bg-white rounded-lg" alt="BCD to Digital Clock Interface"/>
-<p class="text-sm text-center">Figure 4-26. BCD to Digital Clock Interface.</p>
+<p class="text-sm text-center">Figure 4-29. BCD to Digital Clock Interface.</p>
 
 </div>
 </div>
@@ -2122,6 +2320,7 @@ ASCII is a character encoding standard that assigns a unique numeric code to let
 *   **8-bit (Extended ASCII):** Most modern systems use 8-bit encodings which add another 128 characters for special symbols, accented letters, and graphics.
 
 </div>
+
 :: right ::
 
 *   **Importance:** ASCII forms the basis for most modern character encodings, including Unicode and UTF-8.
@@ -2167,6 +2366,7 @@ layout: two-cols-header
 *   **Fast Adders:** **CLA** computes carries in parallel using Propagate/Generate logic.
 *   **Unified:** **Adder/Subtractor** uses XOR gates to perform both operations.
 *   **Multipliers:** **Array Multiplier** generates and sums partial products.
+*   **ALU:** one circuit (e.g. 74381) for add, subtract and logic operations, chosen by select inputs.
 
 
 

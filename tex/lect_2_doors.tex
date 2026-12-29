@@ -1,41 +1,68 @@
-\documentclass[border=10pt]{standalone}
+\documentclass[border=8pt]{standalone}
 \usepackage{tikz}
-\usetikzlibrary{shapes, positioning}
+\usetikzlibrary{calc, shapes.geometric, arrows.meta}
+
+% Figure 2-10: a room with three doors, a wall switch (x1, x2, x3) beside each door
+% and one ceiling light L that every switch can toggle.
 
 \begin{document}
-\begin{tikzpicture}[scale=1.5]
+\begin{tikzpicture}[font=\sffamily, line cap=round, line join=round]
 
-    % --- Room Outline ---
-    \draw[very thick, fill=gray!10] (0, 0) rectangle (6, 4) node[midway] {};
+  \definecolor{floor}{HTML}{F4F6F8}
+  \definecolor{wall}{HTML}{4A5560}
+  \definecolor{door}{HTML}{B5835A}
+  \definecolor{sw}{HTML}{2E9E5B}
+  \definecolor{wire}{HTML}{2F5FD0}
+  \definecolor{lamp}{HTML}{F2B705}
 
-    % --- Doors and Switches ---
-    % Door 1 and Switch x1
-    \draw[thick, fill=brown!50] (0, 1) rectangle (0.2, 2.5);
-    \node[anchor=west] at (0.2, 2.75) {Door 1};
-    \node[draw, circle, fill=green!30] (X1) at (0.7, 1.75) {$x_1$}; % Switch 1
+  % ---------------------------------------------------------------- room
+  \fill[floor] (0,0) rectangle (6,4.4);
+  \draw[wall, line width=4pt] (0,0) rectangle (6,4.4);
 
-    % Door 2 and Switch x2
-    \draw[thick, fill=brown!50] (3, 4) rectangle (4.5, 3.8);
-    \node[anchor=south] at (3.75, 4) {Door 2};
-    \node[draw, circle, fill=green!30] (X2) at (3.75, 3.3) {$x_2$}; % Switch 2
+  % door openings (white gaps in the wall)
+  \fill[white] (-0.12,1.0) rectangle (0.12,2.2);      % door 1, left wall
+  \fill[white] (2.4,4.28)  rectangle (3.6,4.52);      % door 2, top wall
+  \fill[white] (5.88,1.2)  rectangle (6.12,2.4);      % door 3, right wall
 
-    % Door 3 and Switch x3
-    \draw[thick, fill=brown!50] (6, 0.5) rectangle (5.8, 2);
-    \node[anchor=east] at (5.8, 2.25) {Door 3};
-    \node[draw, circle, fill=green!30] (X3) at (5.3, 1.25) {$x_3$}; % Switch 3
+  % door leaves (open) with their swing arcs
+  \begin{scope}[door, line width=2.5pt]
+    \draw (0,1.0)  -- (1.2,1.0);   \fill (0,1.0) circle (2pt);
+    \draw (2.4,4.4) -- (2.4,3.2);  \fill (2.4,4.4) circle (2pt);
+    \draw (6,2.4)  -- (4.8,2.4);   \fill (6,2.4) circle (2pt);
+  \end{scope}
+  \begin{scope}[door!70, dashed, line width=0.9pt]
+    \draw (1.2,1.0) arc (0:90:1.2);
+    \draw (2.4,3.2) arc (-90:0:1.2);
+    \draw (4.8,2.4) arc (180:270:1.2);
+  \end{scope}
 
-    % --- Light Fixture (Output L) ---
-    % The light is controlled by the logical XOR combination of all switches
-    \node[star, star point ratio=2, inner sep=2pt, draw, fill=yellow, minimum size=1cm] (L) at (3, 2) {};
-    \node[anchor=south] at (3, 2.5) {\textbf{Light ($L$)}};
+  % door labels (outside the walls)
+  \node[anchor=east, font=\large\bfseries, text=wall] at (-0.25,1.6) {Door 1};
+  \node[anchor=south, font=\large\bfseries, text=wall] at (3.0,4.65) {Door 2};
+  \node[anchor=west, font=\large\bfseries, text=wall] at (6.25,1.8) {Door 3};
 
-    % --- Wiring Concept (Logic Connection) ---
-    % Indicate that the switches are logically connected to the light's control mechanism
-    \draw[->, dashed, blue] (X1) to[bend left] (L.south west);
-    \draw[->, dashed, blue] (X2) to (L.north);
-    \draw[->, dashed, blue] (X3) to[bend right] (L.south east);
-    
+  % ---------------------------------------------------------------- light
+  \coordinate (L) at (3.0,1.9);
+  \foreach \a in {0,45,...,315}
+    \draw[lamp!80!orange, line width=1.6pt] ($(L)+(\a:0.52)$) -- ($(L)+(\a:0.82)$);
+  \fill[lamp, draw=orange!70!black, line width=1pt] (L) circle (0.38);
+  \draw[orange!70!black, line width=1pt] (L) circle (0.38);
+  \node[font=\large\bfseries, anchor=north] at ($(L)+(0,-0.95)$) {Light $L$};
 
+  % ---------------------------------------------------------------- switches
+  \node[circle, draw=sw!70!black, fill=sw!25, line width=1.2pt, minimum size=0.95cm,
+        font=\Large] (X1) at (0.75,3.15) {$x_1$};
+  \node[circle, draw=sw!70!black, fill=sw!25, line width=1.2pt, minimum size=0.95cm,
+        font=\Large] (X2) at (4.35,3.65) {$x_2$};
+  \node[circle, draw=sw!70!black, fill=sw!25, line width=1.2pt, minimum size=0.95cm,
+        font=\Large] (X3) at (5.2,0.75) {$x_3$};
+
+  % ---------------------------------------------------------------- wiring (each switch controls L)
+  \begin{scope}[-{Stealth[length=2.4mm]}, wire, dashed, line width=1.2pt]
+    \draw (X1) to[bend left=18]  ($(L)+(-0.5,0.1)$);
+    \draw (X2) to[bend right=12] ($(L)+(0.3,0.42)$);
+    \draw (X3) to[bend left=18]  ($(L)+(0.42,-0.2)$);
+  \end{scope}
 
 \end{tikzpicture}
 \end{document}

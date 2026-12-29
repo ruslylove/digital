@@ -1,0 +1,63 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+
+% Figure 3-2: the map method in four steps, with f = sum m(0,1,4,5,7) = y' + xz
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily, >=Stealth, line cap=round, line join=round]
+  \definecolor{ink}{HTML}{3B4A5A}
+  \definecolor{redL}{HTML}{C8553D}
+  \definecolor{greenL}{HTML}{2E8B57}
+  \definecolor{hl}{HTML}{E6F4EA}
+  \tikzset{stp/.style={font=\sffamily\bfseries\normalsize, text=ink, anchor=west, align=left}}
+
+  % ---------------------------------------------------------------- 1: truth table
+  \node[stp] at (0,8.2) {1. Truth table};
+  \foreach \i/\x/\y/\z/\f in {0/0/0/0/1,1/0/0/1/1,2/0/1/0/0,3/0/1/1/0,4/1/0/0/1,5/1/0/1/1,6/1/1/0/0,7/1/1/1/1} {
+    \pgfmathsetmacro{\yy}{6.7-\i*0.55}
+    \ifnum\f=1 \fill[hl] (0,\yy-0.27) rectangle (3.4,\yy+0.27); \fi
+    \node[text=ink!70, font=\sffamily\small] at (0.4,\yy) {$m_{\i}$};
+    \node at (1.1,\yy) {\x}; \node at (1.6,\yy) {\y}; \node at (2.1,\yy) {\z};
+    \node[font=\sffamily\bfseries] at (2.95,\yy) {\f};
+  }
+  \node[font=\sffamily\bfseries] at (1.1,7.3) {$x$};
+  \node[font=\sffamily\bfseries] at (1.6,7.3) {$y$};
+  \node[font=\sffamily\bfseries] at (2.1,7.3) {$z$};
+  \node[font=\sffamily\bfseries] at (2.95,7.3) {$f$};
+  \draw[ink, line width=1pt] (0,7.0) -- (3.4,7.0);
+  \draw[ink!50] (2.5,7.6) -- (2.5,2.55);
+
+  % ---------------------------------------------------------------- 2: fill the map
+  \node[stp] at (5.0,8.2) {2. Copy each $f$ into its square};
+  % grid: columns yz = 00 01 11 10 (Gray code), rows x = 0, 1
+  \foreach \c/\t in {0/00,1/01,2/11,3/10} \node at (5.9+\c*1.35+0.675,6.95) {\t};
+  \node[font=\sffamily\bfseries] at (5.3,6.9) {$x$};
+  \node[font=\sffamily\bfseries] at (5.9,7.4) {$yz$};
+  \draw[ink!60] (5.1,7.5) -- (5.9,6.7);
+  \node at (5.55,6.05) {0};  \node at (5.55,4.75) {1};
+  \foreach \c/\r/\v/\m in {0/0/1/0,1/0/1/1,2/0/0/3,3/0/0/2,0/1/1/4,1/1/1/5,2/1/1/7,3/1/0/6} {
+    \pgfmathsetmacro{\xl}{5.9+\c*1.35}
+    \pgfmathsetmacro{\yt}{6.7-\r*1.3}
+    \ifnum\v=1 \fill[hl] (\xl,\yt-1.3) rectangle (\xl+1.35,\yt); \fi
+    \draw[ink, line width=1pt] (\xl,\yt-1.3) rectangle (\xl+1.35,\yt);
+    \node[font=\sffamily\bfseries\Large] at (\xl+0.675,\yt-0.65) {\v};
+    \node[font=\sffamily\scriptsize, text=ink!70] at (\xl+0.675,\yt-0.24) {$m_{\m}$};
+  }
+  \draw[->, ink, line width=2pt] (3.65,5.4) -- (5.05,5.4);
+
+  % ---------------------------------------------------------------- 3: groups
+  \node[stp] at (5.0,3.55) {3. Group adjacent 1s (1, 2, 4, 8 squares)};
+  \draw[redL, line width=2.4pt, rounded corners=8pt] (5.98,4.18) rectangle (8.52,6.62);
+  \draw[greenL, line width=2.4pt, rounded corners=8pt, dashed] (7.35,4.42) rectangle (9.85,5.02);
+
+  % ---------------------------------------------------------------- 4: read the terms
+  \node[stp] at (0,1.55) {4. Read one product term per group, keeping only the variables that do not change};
+  \node[draw=redL, line width=1.4pt, rounded corners=5pt, inner sep=6pt, anchor=west] (A) at (0,0.6) {$y'$};
+  \node at (1.45,0.6) {$+$};
+  \node[draw=greenL, dashed, line width=1.4pt, rounded corners=5pt, inner sep=6pt, anchor=west] at (1.85,0.6) {$xz$};
+  \draw[->, ink, line width=2pt] (3.4,0.6) -- (4.6,0.6);
+  \node[draw=ink, line width=1.4pt, rounded corners=5pt, inner sep=8pt, anchor=west, font=\sffamily\Large] at (4.85,0.6) {$f = y' + xz$};
+\end{tikzpicture}
+\end{document}

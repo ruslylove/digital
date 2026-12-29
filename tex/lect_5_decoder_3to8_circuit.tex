@@ -1,8 +1,10 @@
 \documentclass[border=10pt]{standalone}
 \usepackage[american]{circuitikz}
+\usepackage{amsmath}
 
 \begin{document}
 \begin{circuitikz}
+    \tikzset{every node/.style={font=\LARGE}}
     \ctikzset{logic ports=ieee}
 
     % Inputs
@@ -45,8 +47,8 @@
         6/110/xyz',
         7/111/xyz
     } {
-        \node[and port, number inputs=3] (D\i) at (6, 14 - \i*1.5) {};
-        \draw (D\i.out) -- ++(1,0) node[right] {$D_\i = \minterm$};
+        \node[and port, number inputs=3] (D\i) at (6, 14 - \i*1.45) {};
+        \draw (D\i.out) -- ++(1,0) node[right] {$D_\i = \minterm = \textcolor{red!75!black}{\boldsymbol{m_\i}}$};
     }
 
     % Connections
@@ -91,6 +93,7 @@
     \draw (x |- D7.in 1)         to[short, *-] (D7.in 1);
     \draw (y |- D7.in 2)         to[short, *-] (D7.in 2);
     \draw (z |- D7.in 3)         to[short, *-] (D7.in 3);
+
 
 \end{circuitikz}
 \end{document}

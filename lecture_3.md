@@ -24,20 +24,21 @@ hideInToc: false
 
 ---
 
+## The Combinational Design Flow
+
+<img src="/lect_3_combinational_design_flow.svg" class="mx-auto h-100 p-2" alt="Design flow of a combinational circuit" />
+
+<p class="text-sm text-center">Figure 3-1. Design Flow.</p>
+
+---
+
 ## The Need for Optimization
 
 In our design flow, after deriving a Boolean expression from a truth table (e.g., using minterms), the next step is often **optimization**. The goal is to simplify the expression to create a more efficient circuit.
 
-<img src="/lect_3_combinational_design_flow.svg" class="mx-auto w-full p-4" />
-
-<p class="text-sm text-center">Figure 3-1. Design Flow.</p>
-
-
 *   **Why Optimize?** A simpler expression means a circuit with fewer gates, which is generally cheaper, faster, and consumes less power.
 *   **How?** While algebraic manipulation works, it can be cumbersome and doesn't follow specific rules. The **Karnaugh Map** provides a systematic, graphical method for simplification.
 
----
-layout: two-cols-header
 ---
 
 ## The Map Method (Karnaugh Map)
@@ -46,8 +47,6 @@ layout: two-cols-header
 
 The Karnaugh map (or K-map) is a graphical method for simplifying Boolean expressions.
 
-:: left ::
-
 *   It's a pictorial representation of a truth table.
 *   It provides a simple, straightforward procedure for minimization.
 *   It's most practical for functions with up to 6 variables.
@@ -55,15 +54,13 @@ The Karnaugh map (or K-map) is a graphical method for simplifying Boolean expres
 
 The key idea is to leverage the human brain's pattern-recognition ability to simplify expressions.
 
+---
 
+## The Map Method: Four Steps
 
-:: right ::
+<img src="/lect_3_kmap_method.svg" class="mx-auto h-100" alt="Truth table, Karnaugh map, grouping and simplified expression" />
 
-<img src="/lect_3_kmap_example.svg" class="w-full bg-white p-2 mx-auto rounded-lg"/>
 <p class="text-sm text-center">Figure 3-2. Karnaugh Map Example.</p>
-
-
-
 
 ---
 layout: two-cols-header
@@ -151,6 +148,34 @@ The goal is to cover all the $1$s in the map using the largest possible groups o
 Each group corresponds to one product term in the simplified expression.
 
 ---
+
+## Prime Implicants
+
+<div class="grid grid-cols-5 gap-6">
+<div class="col-span-3 text-sm">
+
+When simplifying, we look for **Prime Implicants**.
+
+*   **Implicant:** A product term that covers one or more minterms of the function.
+*   **Prime Implicant (PI):** A product term that cannot be combined with any other implicants to form a larger group. It's a maximally-sized group of $1$s.
+*   **Essential Minterm:** A minterm that is covered by **only one** prime implicant.
+*   **Essential Prime Implicant (EPI):** A prime implicant that covers at least one essential minterm. **All EPIs must be included** in the final simplified expression.
+
+**The Simplification Process:**
+1.  Find all Prime Implicants.
+2.  Find the essential minterms, and include their Essential Prime Implicants.
+3.  Select a minimum number of the remaining Prime Implicants to cover any uncovered $1$s.
+
+</div>
+<div class="col-span-2">
+
+<img src="/lect_3_kmap_implicants.svg" class="w-full" alt="K-map showing implicant, prime implicant, essential minterm and essential prime implicant" />
+<p class="text-sm text-center">Figure 3-4. Implicants on a K-map.</p>
+
+</div>
+</div>
+
+---
 layout: two-cols-header
 ---
 
@@ -177,7 +202,7 @@ This is the XOR function, $x ⊕ y$.
 ::right::
 
 <img src="\kmap_3var_ex1.svg" class="rounded-lg bg-white p-4 w-90 mx-auto" alt="K-map for F(x,y,z) = Σ(2,3,4,5)">
-<p class="text-sm text-center">Figure 3-4. K-map from Example 1.</p>
+<p class="text-sm text-center">Figure 3-5. K-map from Example 1.</p>
 
 ---
 layout: two-cols-header
@@ -204,10 +229,11 @@ $F = yz + xz'$
 
 Note that $m₄$ could also be grouped with $m₅$ if there was a $1$ there, but $m₄$ and $m₆$ is a valid grouping due to wrap-around adjacency.
 </div>
+
 ::right::
 
 <img src="/lect_3_kmap_3var_ex2.svg" class="rounded-lg bg-white p-4 w-100" alt="K-map for F(x,y,z) = Σm(3,4,6,7)">
-<p class="text-sm text-center">Figure 3-5. K-map from Example 2.</p>
+<p class="text-sm text-center">Figure 3-6. K-map from Example 2.</p>
 
 ---
 layout: two-cols-header
@@ -241,7 +267,7 @@ $F = z'$
 ::right::
 
 <img src="/lect_3_kmap_3var_ex3.svg" class="rounded-lg bg-white p-4 w-100" alt="K-map for F(x,y,z) = Σm(0,2,4,6)">
-<p class="text-sm text-center">Figure 3-6. K-map from Example 3.</p>
+<p class="text-sm text-center">Figure 3-7. K-map from Example 3.</p>
 
 ---
 layout: two-cols-header
@@ -272,22 +298,7 @@ Even though $m₄$ is used in two groups, this is allowed and results in the sim
 ::right::
 
 <img src="\kmap_3var_ex4.svg" class="rounded-lg bg-white p-4 w-100" alt="K-map for F(x,y,z) = Σm(0,2,4,5,6)">
-<p class="text-sm text-center">Figure 3-7. K-map from Example 4.</p>
-
----
-
-## Prime Implicants
-
-When simplifying, we look for **Prime Implicants**.
-
-*   **Implicant:** A product term that covers one or more minterms of the function.
-*   **Prime Implicant (PI):** A product term that cannot be combined with any other implicants to form a larger group. It's a maximally-sized group of $1$s.
-*   **Essential Prime Implicant (EPI):** A prime implicant that covers at least one minterm that no other prime implicant can cover. **All EPIs must be included** in the final simplified expression.
-
-**The Simplification Process:**
-1.  Find all Prime Implicants.
-2.  Identify and include all Essential Prime Implicants.
-3.  Select a minimum number of the remaining Prime Implicants to cover any uncovered $1$s.
+<p class="text-sm text-center">Figure 3-8. K-map from Example 4.</p>
 
 ---
 layout: two-cols-header
@@ -306,7 +317,7 @@ A four-variable map contains $2⁴ = 16$ squares. The structure is extended from
 :: right ::
 
 <img src="/lect_3_kmap_4x4_structure.svg" class="rounded-lg bg-white p-2 mt-2 w-80 mx-auto" alt="4-variable K-map layout">
-<p class="text-sm text-center">Figure 3-8. Four-variable K-map structure.</p>
+<p class="text-sm text-center">Figure 3-9. Four-variable K-map structure.</p>
 
 
 ---
@@ -346,7 +357,7 @@ $F = y' + w'z' + xz'$
 </div>
 
 <img src="/lect_3_kmap_4x4_ex5.svg" class="w-60 mx-auto bg-white p-2 rounded-lg" alt="K-map for F(w,x,y,z) = Σ(0,1,2,4,5,6,8,9,12,13,14)">
-<p class="text-sm text-center">Figure 3-9. K-map from Example 5.</p>
+<p class="text-sm text-center">Figure 3-10. K-map from Example 5.</p>
 
 
 
@@ -377,7 +388,7 @@ Sometimes, a function can have more than one minimal sum-of-products expression.
 4.  **Cover Remaining 1s:** The remaining $1$s ($m₁, m₉$) can be covered in two ways, leading to two minimal solutions.
 
 <img src="/lect_3_kmap_4x4_ex6_1.svg" class="mx-auto w-50 pt-4 p-2 rounded-lg bg-white"/>
-<p class="text-sm text-center">Figure 3-10. K-map from Example 6.</p>
+<p class="text-sm text-center">Figure 3-11. K-map from Example 6.</p>
 
 ---
 
@@ -392,7 +403,7 @@ Group $m₀,m₁,m₈,m₉$ to get $B'C'$.
 $F = BD + B'D' + B'C'$
 
 <img src="/lect_3_kmap_4x4_ex6_sol_1.svg" class="rounded-lg bg-white p-4 w-55 mx-auto" alt="K-map solution 1">
-<p class="text-sm text-center">Figure 3-11. K-map Solution 1.</p>
+<p class="text-sm text-center">Figure 3-12. K-map Solution 1.</p>
 
 </div>
 <div>
@@ -404,7 +415,7 @@ Group $m₁,m₅,m₉,m₁₃$ to get $C'D$.
 $F = BD + B'D' + C'D$
 
 <img src="/lect_3_kmap_4x4_ex6_sol_2.svg" class="rounded-lg bg-white p-4 w-55 mx-auto" alt="K-map solution 1">
-<p class="text-sm text-center">Figure 3-12. K-map Solution 2.</p>
+<p class="text-sm text-center">Figure 3-13. K-map Solution 2.</p>
 </div>
 </div>
 
@@ -459,7 +470,7 @@ $F = yz + w'x'$
 <div>
 
 <img src="/lect_3_kmap_dontcare.svg" class="rounded-lg bg-white p-5 mx-auto w-full" alt="K-map with Don't Cares">
-<p class="text-sm text-center">Figure 3-13. Don't Care condition K-map.</p>
+<p class="text-sm text-center">Figure 3-14. Don't Care condition K-map.</p>
 
 </div>
 
@@ -488,7 +499,7 @@ For functions with more than four variables, the K-map method becomes more compl
 **Example:** A group of 4 $1$s in the same position on both maps (e.g., $m₀, m₁₆$ and $m₁, m₁₇$) would eliminate the variable $a$ and $e$.
 
 <img src="/lect_3_kmap_5var.svg" class="rounded-lg bg-white p-4 w-100"/>
-<p class="text-sm text-center">Figure 3-14. Five-variable K-map.</p>
+<p class="text-sm text-center">Figure 3-15. Five-variable K-map.</p>
 
 ---
 layout: two-cols-header
@@ -507,7 +518,7 @@ layout: two-cols-header
 :: right ::
 
 <img src="/lect_3_kmap_6var.svg" class="rounded-lg bg-white p-4 w-95 mx-auto" alt="6-variable K-map layout">
-<p class="text-sm text-center">Figure 3-15. Six-variable K-map.</p>
+<p class="text-sm text-center">Figure 3-16. Six-variable K-map.</p>
 
 ---
 
@@ -559,7 +570,7 @@ $F = (A' + B') · (C' + D') · (B' + D)$
 
 :: right ::
 <img src="/lect_3_kmap_pos.svg" class="rounded-lg bg-white p-4 w-80 mx-auto" alt="K-map for POS Simplification">
-<p class="text-sm text-center">Figure 3-16. POS Simplification graph.</p>
+<p class="text-sm text-center">Figure 3-17. POS Simplification graph.</p>
 
 ---
 layout: two-cols-header
@@ -626,10 +637,10 @@ This is a very common and efficient way to implement logic from a K-map.
 <div class="col-span-3">
 
 <img src="/lect_3_two_level_sop.svg" class="rounded-lg bg-white w-75 p-1" alt="AND-OR circuit">
-<p class="text-sm text-center">Figure 3-17. AND-OR Circuit.</p>
+<p class="text-sm text-center">Figure 3-18. AND-OR Circuit.</p>
 
 <img src="/lect_3_two_level_sop_nand.svg" class="rounded-lg bg-white w-75 p-1" alt="NAND-NAND circuit">
-<p class="text-sm text-center">Figure 3-18. NAND-NAND Circuit.</p>
+<p class="text-sm text-center">Figure 3-19. NAND-NAND Circuit.</p>
 
 </div>
 </div>
@@ -660,10 +671,10 @@ This is the standard implementation method when starting from a POS expression (
 <div class="col-span-3">
 
 <img src="/lect_3_two_level_pos.svg" class="rounded-lg bg-white w-80 p-1" alt="OR-AND circuit">
-<p class="text-sm text-center">Figure 3-19. OR-AND Circuit.</p>
+<p class="text-sm text-center">Figure 3-20. OR-AND Circuit.</p>
 
 <img src="/lect_3_two_level_pos_nor.svg" class="rounded-lg bg-white w-80 p-1" alt="NOR-NOR circuit">
-<p class="text-sm text-center">Figure 3-20. NOR-NOR Circuit.</p>
+<p class="text-sm text-center">Figure 3-21. NOR-NOR Circuit.</p>
 
 </div>
 </div>
@@ -711,14 +722,14 @@ The XOR and XNOR functions are fundamental in arithmetic and comparison circuits
 
 **XOR Gate**
 <img src="/lect_3_xor_symbol.svg" class="rounded-lg bg-white p-4 w-100" alt="XOR Gate Symbol">
-<p class="text-sm text-center">Figure 3-21. XOR Symbol.</p>
+<p class="text-sm text-center">Figure 3-22. XOR Symbol.</p>
 
 </div>
 <div>
 
 **XNOR Gate**
 <img src="/lect_3_xnor_symbol.svg" class="rounded-lg bg-white p-4 w-100" alt="XNOR Gate Symbol">
-<p class="text-sm text-center">Figure 3-22. XNOR Symbol.</p>
+<p class="text-sm text-center">Figure 3-23. XNOR Symbol.</p>
 
 </div>
 </div>
@@ -740,7 +751,7 @@ $F = A ⊕ B ⊕ C = Σm(1,2,4,7)$
 
 **Logic Diagram**
 <img src="/lect_3_logic_odd.svg" class="rounded-lg bg-white p-4 w-80 mx-auto" alt="3-input XOR gate">
-<p class="text-sm text-center">Figure 3-23. Odd Function Logic.</p>
+<p class="text-sm text-center">Figure 3-24. Odd Function Logic.</p>
 
 ::right::
 
@@ -751,7 +762,7 @@ $F = (A ⊕ B ⊕ C)' = Σm(0,3,5,6)$
 
 **Logic Diagram**
 <img src="/lect_3_logic_even.svg" class="rounded-lg bg-white p-4 w-80 mx-auto" alt="3-input XNOR gate">
-<p class="text-sm text-center">Figure 3-24. Even Function Logic.</p>
+<p class="text-sm text-center">Figure 3-25. Even Function Logic.</p>
 
 ---
 
@@ -761,7 +772,7 @@ $F = (A ⊕ B ⊕ C)' = Σm(0,3,5,6)$
 XOR gates are ideal for error detection circuits. **Parity** is an extra bit added to a binary message to ensure the total number of $1$s is either even (even parity) or odd (odd parity).
 
 <img src="/lect_3_parity_system.svg" class="rounded-lg bg-white w-180 mx-auto mt-2" alt="Even parity example: noise flips one bit and the checker detects the error">
-<p class="text-sm text-center !m-0">Figure 3-25. Parity System.</p>
+<p class="text-sm text-center !m-0">Figure 3-26. Parity System.</p>
 
 ---
 layout: two-cols
@@ -776,7 +787,7 @@ This circuit generates a parity bit $P$ for a 3-bit message ($x,y,z$). The outpu
 - $P = x ⊕ y ⊕ z$
 
 <img src="/lect_3_logic_parity_generator.svg" class="rounded-lg bg-white py-8 w-full mx-auto" alt="3-bit even parity generator">
-<p class="text-sm text-center">Figure 3-26. Parity Generator.</p>
+<p class="text-sm text-center">Figure 3-27. Parity Generator.</p>
 
 </div>
 
@@ -790,7 +801,7 @@ This circuit checks a 4-bit message $(x,y,z,P)$ for errors. If the number of $1$
 - $C = x ⊕ y ⊕ z ⊕ P$
 
 <img src="/lect_3_logic_parity_checker.svg" class="rounded-lg bg-white py-6 w-full mx-auto" alt="4-bit even parity checker">
-<p class="text-sm text-center">Figure 3-27. Parity Checker.</p>
+<p class="text-sm text-center">Figure 3-28. Parity Checker.</p>
 
 </div>
 
@@ -879,6 +890,7 @@ This chapter introduced powerful graphical and procedural methods for logic opti
 *   **Prime Implicants:** The goal is to cover all required terms using a minimal set of Essential Prime Implicants.
 *   **Don't-Cares (X):** Used as wildcards (either $1$ or $0$) to help form even larger groups, leading to simpler expressions.
 </div>
+
 ::right::
 
 ### Implementation Strategies

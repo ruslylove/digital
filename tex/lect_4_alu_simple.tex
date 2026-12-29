@@ -1,0 +1,48 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+
+% A simple 4-bit ALU: arithmetic unit + logic unit + result MUX + status flags
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily, line cap=round, line join=round, >=Stealth]
+  \definecolor{ink}{HTML}{3B4A5A}
+  \definecolor{blueF}{HTML}{E8F1FA}  \definecolor{blueL}{HTML}{4F7CAC}
+  \definecolor{greenF}{HTML}{E6F4EA} \definecolor{greenL}{HTML}{3C9A5F}
+  \definecolor{muxF}{HTML}{FFF6D6}   \definecolor{ctl}{HTML}{D35400}
+  \tikzset{bus/.style={ink, line width=2.2pt}, box/.style={line width=1.6pt, rounded corners=8pt},
+           name/.style={align=center, text=ink, font=\sffamily\large}}
+
+  \draw[box, draw=blueL, fill=blueF] (0,3.2) rectangle (4.6,5.4);
+  \node[name] at (2.3,4.3) {\textbf{Arithmetic unit}\\adder\,/\,subtractor\\$A{+}B,\ A{-}B,\ A{+}1$};
+  \draw[box, draw=greenL, fill=greenF] (5.4,3.2) rectangle (10,5.4);
+  \node[name] at (7.7,4.3) {\textbf{Logic unit}\\AND, OR, XOR,\\NOT $A$, pass $B$};
+
+  % operands
+  \draw[bus] (1.2,7.0) node[above, text=ink] {$A_{3..0}$} -- (1.2,6.4) -- (6.4,6.4);
+  \draw[bus, ->] (1.2,6.4) -- (1.2,5.4);  \draw[bus, ->] (6.4,6.4) -- (6.4,5.4);
+  \draw[bus] (8.9,7.0) node[above, text=ink] {$B_{3..0}$} -- (8.9,6.0) -- (3.4,6.0);
+  \draw[bus, ->] (3.4,6.0) -- (3.4,5.4);  \draw[bus, ->] (8.9,6.0) -- (8.9,5.4);
+  \fill[ink] (1.2,6.4) circle (3pt);  \fill[ink] (8.9,6.0) circle (3pt);
+
+  % result multiplexer
+  \draw[ink, fill=muxF, line width=1.6pt] (1.0,1.8) -- (9.0,1.8) -- (7.8,0.6) -- (2.2,0.6) -- cycle;
+  \node[name] at (5,1.2) {\textbf{result MUX}};
+  \draw[bus, ->] (2.3,3.2) -- (2.3,1.8);
+  \draw[bus, ->] (7.7,3.2) -- (7.7,1.8);
+  \draw[ctl, line width=1.8pt, ->] (-0.7,1.2) node[left, text=ctl] {$S_{2..0}$} -- (1.6,1.2);
+  \draw[ctl, line width=1.8pt, ->] (-0.3,1.2) |- (0,4.3);
+  \fill[ctl] (-0.3,1.2) circle (3pt);
+
+  \draw[bus, ->] (5,0.6) -- (5,-0.9) node[below, text=ink] {$F_{3..0}$};
+
+  % flags
+  \draw[box, draw=ink, fill=white] (6.6,-1.2) rectangle (10,0.1);
+  \node[name] at (8.3,-0.55) {\textbf{flag logic}};
+  \draw[ink, line width=1.4pt, ->] (5,-0.2) -- (6.6,-0.2);  \fill[ink] (5,-0.2) circle (3pt);
+  \draw[ink, line width=1.4pt, ->] (4.6,4.3) -- (5.0,4.3) -- (5.0,2.5) -- (10.5,2.5) -- (10.5,-0.55) -- (10,-0.55);
+  \node[anchor=south, text=ink, font=\sffamily\normalsize] at (9.6,2.5) {$c_4, c_3$};
+  \draw[ink, line width=1.4pt, ->] (8.3,-1.2) -- (8.3,-1.9) node[below, text=ink] {$Z,\ N,\ C,\ V$};
+\end{tikzpicture}
+\end{document}

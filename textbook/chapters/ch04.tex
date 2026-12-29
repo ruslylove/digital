@@ -6,6 +6,7 @@ After studying this chapter you will be able to:
   \item convert numbers among decimal, binary, octal and hexadecimal;
   \item represent signed integers in sign-magnitude, one's-complement and two's-complement form, and explain why two's complement is used in practice;
   \item add and subtract two's-complement numbers and detect arithmetic overflow;
+  \item describe the structure of a simple arithmetic logic unit (ALU);
   \item design half adders, full adders, ripple-carry adders and adder/subtractor circuits, and describe them in VHDL;
   \item explain the delay problem of the ripple-carry adder and design a carry-lookahead adder using generate and propagate signals;
   \item multiply unsigned numbers with an array multiplier;
@@ -121,7 +122,9 @@ Let $c_{n-1}$ be the carry into the sign-bit position and $c_n$ the carry out of
 \]
 \end{keypoint}
 
-In the first example, $c_4=0$ and $c_3=1$; in the second, $c_4=1$ and $c_3=0$. In both cases the two carries differ, so overflow is signalled.
+In the first example, $c_4=0$ and $c_3=1$; in the second, $c_4=1$ and $c_3=0$. In both cases the two carries differ, so overflow is signalled. \Cref{fig:overflow} compares these two cases with one that does not overflow.
+
+\figw{370pt}{lect_4_overflow_carries}{Overflow detection: the carries into and out of the sign bit differ only when the result overflows.}{fig:overflow}
 
 \section{Adders}\label{sec:adders}
 \subsection{Half adder and full adder}
@@ -180,7 +183,7 @@ To add two $n$-bit numbers we cascade $n$ full adders: the carry-out of stage $i
 \subsection{Adder/subtractor}
 Since $A-B = A+(-B) = A+\NOT{B}+1$ in two's complement, the same adder performs subtraction if the bits of $B$ are inverted and the initial carry-in is 1. An XOR gate works as a \emph{controllable inverter}: $B_i\xor 0=B_i$ and $B_i\xor 1=B_i'$. With a control input $\mathit{sub}$ ($0$ = add, $1$ = subtract) connected both to the XOR gates and to $C_0$ we obtain the adder/subtractor of \cref{fig:addsub}. When $\mathit{sub}=0$ the circuit computes $A+B$, and when $\mathit{sub}=1$ it computes $A+\NOT{B}+1=A-B$. The overflow signal is $c_{n-1}\xor c_n$.
 
-\figw{245.5pt}{lect_4_circuit_adder_subtractor}{A 4-bit adder/subtractor. The XOR gates conditionally complement $B$, and the control input is also the initial carry.}{fig:addsub}
+\figw{290pt}{lect_4_circuit_adder_subtractor}{A 4-bit adder/subtractor. The XOR gates conditionally complement $B$, and the control input is also the initial carry.}{fig:addsub}
 
 \vhdlfile{../vhdl/adder_subtractor_4bit.vhd}{VHDL of the 4-bit adder/subtractor, reusing the ripple-carry adder.}{lst:addsub}
 
@@ -195,7 +198,7 @@ Since $A-B = A+(-B) = A+\NOT{B}+1$ in two's complement, the same adder performs 
 \subsection{Delay of the ripple-carry adder}
 The \term{critical path}, the longest delay between an input change and a stable output, of a ripple-carry adder passes through the carry chain. The worst case, for example $\bin{1111}+\bin{0001}$, requires the carry generated in the first stage to travel through every later stage. If each full adder adds two gate delays on the carry path, an $n$-bit adder has a delay of about $2n$ gate delays, so a 16-bit adder needs about $32$ gate delays (\cref{fig:rcdelay}). The delay grows linearly with $n$, which is unacceptable in a fast processor.
 
-\figw{353.1pt}{lect_4_ripple_carry_delay}{The carry must ripple through every stage in the worst case.}{fig:rcdelay}
+\figside{605pt}{lect_4_ripple_carry_delay}{The carry must ripple through every stage in the worst case.}{fig:rcdelay}
 
 \subsection{Generate and propagate}
 A \term{carry-lookahead adder} (CLA) computes all the carries in parallel directly from the inputs, which removes the long dependency chain. The key is to re-express the full adder in terms of two signals for each bit position $i$:
@@ -289,6 +292,72 @@ An \term{array multiplier} implements this directly. An AND gate forms each bit 
 \label{fig:mult-sim}
 \end{figure}
 
+\section{The Arithmetic Logic Unit}\label{sec:alu}
+An \term{arithmetic logic unit} (ALU) is a combinational circuit that performs a set of arithmetic and logic operations on two binary operands, the operation being chosen by select inputs.
+
+\subsection{Designing a simple ALU}
+The ALU is the part of a microprocessor that does the computing: registers supply the operands, the control unit chooses the operation and the result is written back to a register. A small ALU can be built from blocks met already (\cref{fig:alu-simple}): an adder/subtractor, a few logic gates per bit, a multiplexer that picks the result (\cref{sec:mux}) and some logic for the \term{status flags}. An $n$-bit ALU repeats the same logic for each bit, with the carry passed from bit to bit. The three select lines $S_{2..0}$ choose one of the operations of \cref{tab:alu-simple}.
+
+\figw{300pt}{lect_4_alu_simple}{Block diagram of a simple 4-bit ALU.}{fig:alu-simple}
+
+\begin{table}[htbp]
+\centering
+\caption{Operations of the simple ALU.}
+\label{tab:alu-simple}
+\begin{tabular}{c|ll}
+\toprule $S_{2..0}$ & Operation & $F$\\ \midrule
+000 & Add & $A+B$\\ 001 & Subtract & $A+\NOT{B}+1$\\ 010 & AND & $A\cdot B$\\ 011 & OR & $A+B$ (logical)\\
+100 & XOR & $A\xor B$\\ 101 & NOT & $\NOT{A}$\\ 110 & Pass & $B$\\ 111 & Increment & $A+1$\\ \bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Status flags.} The flags summarise the result for the control unit: $Z=1$ when $F=0$; $N=F_3$ is the sign of the result; $C=c_4$ is the carry out (after a subtraction, $C=1$ means \emph{no borrow}); and $V=c_4\xor c_3$ signals two's-complement overflow. $C$ and $V$ are 0 for the logic operations. A conditional branch such as ``jump if zero'' simply tests a flag, and two numbers are compared by subtracting them and examining the flags (\cref{tab:alu-examples}).
+
+\begin{table}[htbp]
+\centering
+\caption{Worked examples for the simple ALU.}
+\label{tab:alu-examples}
+\begin{tabular}{cccc|cccc|l}
+\toprule $S$ & $A$ & $B$ & $F$ & $Z$ & $N$ & $C$ & $V$ & Meaning\\ \midrule
+000 & 0101 & 0100 & 1001 & 0&1&0&1 & $5+4$ overflows\\
+001 & 0011 & 0101 & 1110 & 0&1&0&0 & $3-5=-2$\\
+001 & 0101 & 0101 & 0000 & 1&0&1&0 & $A=B$\\
+010 & 1100 & 1010 & 1000 & 0&1&0&0 & AND\\
+111 & 1111 & -- & 0000 & 1&0&1&0 & $-1+1=0$\\ \bottomrule
+\end{tabular}
+\end{table}
+
+\vhdlfile{listings/ch04_alu4.vhd}{A simple 4-bit ALU with status flags.}{lst:alu4}
+
+\subsection{A commercial ALU: the 74381}
+A classic example of an ALU chip is the 4-bit 74381 ALU (\cref{fig:alu-block}), which performs the eight operations of \cref{tab:alu} on operands $A$ and $B$ under the control of three inputs $S_2S_1S_0$. It also produces \emph{group propagate} and \emph{group generate} outputs, which serve as the inputs $P^*$ and $G^*$ of a carry-lookahead generator (\cref{sec:cla}), so that wider ALUs can be built without a long carry delay.
+
+\begin{table}[htbp]
+\centering
+\caption{Function table of the 74381 ALU.}
+\label{tab:alu}
+\begin{tabular}{ccc|ll}
+\toprule
+$S_2$&$S_1$&$S_0$&Function&Operation\\ \midrule
+0&0&0&Clear&$F=0000$\\
+0&0&1&Subtract&$F=B-A$\\
+0&1&0&Subtract&$F=A-B$\\
+0&1&1&Add&$F=A+B$\\
+1&0&0&XOR&$F=A\xor B$\\
+1&0&1&OR&$F=A+B$ (logical)\\
+1&1&0&AND&$F=A\cdot B$\\
+1&1&1&Preset&$F=1111$\\ \bottomrule
+\end{tabular}
+\end{table}
+
+Subtraction uses two's complement ($A+\NOT{B}+1$, \cref{sec:adders}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=225.6pt]{lect_5_alu_74381_block}
+\caption{The 74381 ALU: block symbol.}\label{fig:alu-block}
+\end{figure}
+
 \section{Fractions and Floating Point}\label{sec:fixfloat}
 \subsection{Fixed-point numbers}
 A \term{fixed-point} number represents a fraction with a fixed number of bits for the integer and fractional parts; the binary point is implicit. The notation $Qn.m$ means $n$ integer bits and $m$ fractional bits (unsigned unless stated otherwise); the resolution is $2^{-m}$ and the range $0$ to $2^n-2^{-m}$. Fixed-point arithmetic uses ordinary integer hardware, so it is fast, small and low-power, but the range and precision are limited and the designer must choose the format carefully to avoid overflow and loss of precision.
@@ -315,9 +384,9 @@ The exponent values $E=0$ and $E=255$ are reserved for zero and subnormal number
 \figside{448.1pt}{lect_4_floating_point_32bit}{The IEEE~754 single-precision format.}{fig:fp32}
 
 \begin{example}{Encoding $3.5$ and $-6.25$}{ieee}
-\textbf{$3.5$.} $3.5=\bin{11.1}=\bin{1.11}\times2^1$. $S=0$; $E=1+127=128=\bin{10000000}$; $M=\bin{11}$ followed by 21 zeros. The word is $\bin{0\ 10000000\ 11000000000000000000000}$, or $\mathrm{40600000}_{16}$.
+\textbf{(a)} $3.5=\bin{11.1}=\bin{1.11}\times2^1$. $S=0$; $E=1+127=128=\bin{10000000}$; $M=\bin{11}$ followed by 21 zeros. The word is $\bin{0\ 10000000\ 11000000000000000000000}$, or $\mathrm{40600000}_{16}$.
 
-\textbf{$-6.25$.} $6.25=\bin{110.01}=\bin{1.1001}\times2^2$. $S=1$; $E=2+127=129=\bin{10000001}$; $M=\bin{1001}$ then zeros. The word is $\bin{1\ 10000001\ 10010000000000000000000}=\mathrm{C0C80000}_{16}$.
+\textbf{(b)} $-6.25$: $6.25=\bin{110.01}=\bin{1.1001}\times2^2$. $S=1$; $E=2+127=129=\bin{10000001}$; $M=\bin{1001}$ then zeros. The word is $\bin{1\ 10000001\ 10010000000000000000000}=\mathrm{C0C80000}_{16}$.
 \end{example}
 
 \section{Codes for Decimal Digits and Characters}\label{sec:codes}
@@ -350,6 +419,7 @@ b & 98 & 62 & 0110\,0010 & ! & 33 & 21 & 0010\,0001\\
   \item The \textbf{adder/subtractor} uses XOR gates to complement $B$ and the control signal as the first carry-in.
   \item The \textbf{carry-lookahead adder} uses $G_i=A_iB_i$ and $P_i=A_i\xor B_i$ to compute all carries in parallel; a hierarchical design reduces a 16-bit delay from about $32t$ to about $8t$.
   \item An \textbf{array multiplier} forms partial products with AND gates and adds them with an array of adders.
+  \item An \textbf{ALU} selects among arithmetic and logic operations; its group $P$ and $G$ outputs permit fast wide ALUs.
   \item \textbf{Fixed-point} ($Qn.m$) is cheap but has limited range; \textbf{IEEE~754} single precision is $(-1)^S\,1.M\times2^{E-127}$. \textbf{BCD} and \textbf{ASCII} encode digits and characters.
 \end{itemize}
 \end{chaptersummary}

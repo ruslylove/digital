@@ -311,6 +311,7 @@ layout: two-cols-header
 2.  **Next Fetch:** ROM samples the stable PC address correctly at the start of the Fetch cycle.
 
 </div>
+
 :: right ::
 
 <div class="text-sm pl-5">

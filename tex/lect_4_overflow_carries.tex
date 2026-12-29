@@ -1,0 +1,46 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta, shapes.gates.logic.US}
+
+% Overflow: compare the carry into (c3) and out of (c4) the sign bit, 4-bit numbers
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily, line cap=round, line join=round]
+  \definecolor{ink}{HTML}{3B4A5A}
+  \definecolor{redL}{HTML}{C8553D}  \definecolor{redF}{HTML}{FCE8E6}
+  \definecolor{greenL}{HTML}{2E8B57} \definecolor{greenF}{HTML}{E6F4EA}
+
+  % #1 x shift, #2 title, #3 carries c4..c1, #4 A, #5 B, #6 sum, #7 colour, #8 fill,
+  % #9 verdict
+  \newcommand{\panel}[9]{%
+    \begin{scope}[shift={(#1,0)}]
+      \draw[#7, fill=#8, line width=1.5pt, rounded corners=8pt] (-0.3,-3.95) rectangle (5.1,2.1);
+      \node[font=\sffamily\bfseries\large, text=ink] at (2.4,1.65) {#2};
+      \fill[#7!30, rounded corners=3pt] (1.05,0.25) rectangle (2.45,0.85);
+      \node[font=\sffamily\small, text=#7] at (0.35,0.55) {carry};
+      \foreach \d [count=\i] in {#3} \node[font=\sffamily\bfseries\large, text=#7] at (\i*0.7+0.7,0.55) {\d};
+      \foreach \d [count=\i] in {#4} \node[font=\ttfamily\Large] at (\i*0.7+1.4,-0.2) {\d};
+      \node[font=\ttfamily\Large] at (1.4,-0.85) {+};
+      \foreach \d [count=\i] in {#5} \node[font=\ttfamily\Large] at (\i*0.7+1.4,-0.85) {\d};
+      \draw[ink, line width=1pt] (1.1,-1.25) -- (4.55,-1.25);
+      \foreach \d [count=\i] in {#6} \node[font=\ttfamily\bfseries\Large] at (\i*0.7+1.4,-1.7) {\d};
+      \node[font=\sffamily\scriptsize, text=ink!70] at (1.4,1.0) {$c_4$};
+      \node[font=\sffamily\scriptsize, text=ink!70] at (2.1,1.0) {$c_3$};
+      \node[align=center, font=\sffamily\normalsize, text=ink] at (2.4,-2.95) {#9};
+    \end{scope}}
+
+  \panel{0}{$(+7)+(+2)$}{0,1,1,0}{0,1,1,1}{0,0,1,0}{1,0,0,1}{redL}{redF}
+    {$c_4=0\;\neq\;c_3=1$\\[2pt]\textbf{\color{redL}Overflow}\\reads as $-7$, not $+9$}
+  \panel{5.9}{$(-7)+(-2)$}{1,0,0,0}{1,0,0,1}{1,1,1,0}{0,1,1,1}{redL}{redF}
+    {$c_4=1\;\neq\;c_3=0$\\[2pt]\textbf{\color{redL}Overflow}\\reads as $+7$, not $-9$}
+  \panel{11.8}{$(+4)+(-3)$}{1,1,0,0}{0,1,0,0}{1,1,0,1}{0,0,0,1}{greenL}{greenF}
+    {$c_4=1\;=\;c_3=1$\\[2pt]\textbf{\color{greenL}No overflow}\\$+1$ is correct}
+
+  % detector
+  \node[xor gate US, draw=ink, fill=white, line width=1.2pt, logic gate inputs=nn, minimum size=1.1cm] (x) at (8.3,-5.1) {};
+  \draw[ink, line width=1.2pt] (x.input 1) -- ++(-0.7,0) node[left] {$c_4$};
+  \draw[ink, line width=1.2pt] (x.input 2) -- ++(-0.7,0) node[left] {$c_3$};
+  \draw[ink, line width=1.2pt] (x.output) -- ++(0.7,0) node[right, font=\sffamily\large] {overflow $=c_4\oplus c_3$};
+\end{tikzpicture}
+\end{document}

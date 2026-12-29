@@ -1,64 +1,130 @@
-\documentclass[border=10pt]{standalone}
+\documentclass[border=8pt]{standalone}
 \usepackage{tikz}
-\usetikzlibrary{shapes, arrows.meta, positioning, fit, backgrounds, shadows}
+\usepackage{amsmath, amssymb}
+\usetikzlibrary{arrows.meta, positioning, calc, shapes.gates.logic.US}
 
-\definecolor{softblue}{RGB}{232, 241, 250}
-\definecolor{softgreen}{RGB}{230, 244, 234}
-\definecolor{softred}{RGB}{252, 232, 230}
-\definecolor{softyellow}{RGB}{254, 247, 224}
-\definecolor{bordergray}{RGB}{100, 100, 100}
+% Figure 3-1: design flow of a combinational circuit
+%   specification -> truth table -> canonical expression -> K-map optimisation
+%   -> simplified expression -> logic circuit
+% One running example, f = sum m(0,1,4,5,7) = y' + xz, is shown inside the boxes.
 
 \begin{document}
-\begin{tikzpicture}[
-    node distance=1.0cm and 1.5cm,
-    font=\sffamily\small,
-    base/.style={
-        draw=bordergray, 
-        thick, 
-        align=center, 
-        drop shadow={opacity=0.3, shadow xshift=2pt, shadow yshift=-2pt}
-    },
-    block/.style={
-        base, 
-        rectangle, 
-        rounded corners=3pt, 
-        minimum height=3em, 
-        minimum width=6em, 
-        fill=softblue
-    },
-    rounded_block/.style={
-        base, 
-        rectangle, 
-        rounded corners=1em, 
-        minimum height=3em, 
-        minimum width=6em, 
-        fill=softgreen
-    },
-    decision/.style={
-        base, 
-        diamond, 
-        aspect=2, 
-        minimum height=3em, 
-        minimum width=6em, 
-        fill=softred
-    },
-    arrow/.style={-Latex, thick, color=bordergray}
-]
+\begin{tikzpicture}[font=\sffamily, line cap=round, line join=round, >=Stealth]
 
-    % Nodes
-    \node[block] (spec) {Specification};
-    \node[block, right=of spec] (truth_table) {Truth Table};
-    \node[rounded_block, right=of truth_table] (init_expr) {Initial\\Boolean Expression\\(e.g. Minterms, Maxterms)};
-    \node[decision, right=of init_expr] (opt) {Optimization\\(e.g. K-Map)};
-    \node[rounded_block, right=of opt] (simp_expr) {Simplified\\Boolean Expression};
-    \node[block, right=of simp_expr] (circuit) {Logic Circuit};
+  \definecolor{blueF}{HTML}{E8F1FA}   \definecolor{blueL}{HTML}{4F7CAC}
+  \definecolor{greenF}{HTML}{E6F4EA}  \definecolor{greenL}{HTML}{3C9A5F}
+  \definecolor{redF}{HTML}{FCE8E6}    \definecolor{redL}{HTML}{C8553D}
+  \definecolor{ink}{HTML}{3B4A5A}
 
-    % Edges
-    \draw[arrow] (spec) -- (truth_table);
-    \draw[arrow] (truth_table) -- (init_expr);
-    \draw[arrow] (init_expr) -- (opt);
-    \draw[arrow] (opt) -- (simp_expr);
-    \draw[arrow] (simp_expr) -- (circuit);
+  % a stage box:  #1 name, #2 centre, #3 fill, #4 line colour, #5 number, #6 title, #7 subtitle
+  \newcommand{\stage}[7]{%
+    \draw[#4, fill=#3, rounded corners=8pt, line width=1.5pt] ($#2+(-2.45,-2.3)$) rectangle ($#2+(2.45,2.3)$);
+    \node[circle, fill=#4, text=white, font=\sffamily\bfseries\normalsize, minimum size=0.72cm, inner sep=0pt]
+         at ($#2+(-2.0,1.8)$) {#5};
+    \node[font=\sffamily\bfseries\normalsize, text=ink, anchor=west] at ($#2+(-1.5,1.8)$) {#6};
+    \node[font=\sffamily\small, text=ink!75, align=center] at ($#2+(0,1.2)$) {#7};
+    \coordinate (#1) at #2;
+  }
+
+  % ---------------------------------------------------------------- row 1
+  \stage{s1}{(0,0)}{blueF}{blueL}{1}{Specification}{describe the problem in words}
+  \stage{s2}{(7.2,0)}{blueF}{blueL}{2}{Truth table}{list $f$ for every input}
+  \stage{s3}{(14.4,0)}{greenF}{greenL}{3}{Boolean expression}{minterms or maxterms}
+
+  % ---------------------------------------------------------------- row 2
+  \stage{s4}{(0,-7.4)}{redF}{redL}{4}{Optimization}{simplify with a K-map}
+  \stage{s5}{(7.2,-7.4)}{greenF}{greenL}{5}{Simplified expression}{fewest terms and literals}
+  \stage{s6}{(14.4,-7.4)}{blueF}{blueL}{6}{Logic circuit}{3 gates instead of 9}
+
+  % ---------------------------------------------------------------- 1: specification (a document)
+  \begin{scope}[shift={(s1)}, xshift=0cm, yshift=-0.45cm]
+    \draw[ink, fill=white, line width=1.1pt] (-0.9,-0.95) -- (0.55,-0.95) -- (0.55,0.25) -- (0.9,0.25) -- (0.9,0.95) -- (-0.9,0.95) -- cycle;
+    \foreach \y in {0.65,0.3,-0.05,-0.4,-0.75}
+      \draw[ink!45, line width=1.4pt] (-0.65,\y) -- (0.65,\y);
+    \node[font=\sffamily\small, text=ink!75, anchor=west] at (1.15,0.1) {\parbox{1.1cm}{\centering inputs\\[-1pt]output}};
+  \end{scope}
+
+  % ---------------------------------------------------------------- 2: truth table
+  \begin{scope}[shift={(s2)}, yshift=-0.66cm]
+    \draw[ink, fill=white, line width=1.1pt] (-1.35,-1.52) rectangle (1.35,1.12);
+    \draw[ink!50] (-1.35,0.8) -- (1.35,0.8);
+    \draw[ink!50] (0.35,-1.52) -- (0.35,1.12);
+    \node[font=\sffamily\scriptsize\bfseries] at (-0.5,0.96) {$x\,y\,z$};
+    \node[font=\sffamily\scriptsize\bfseries] at (0.85,0.96) {$f$};
+    \foreach \i/\r/\v in {0/000/1,1/001/1,2/010/0,3/011/0,4/100/1,5/101/1,6/110/0,7/111/1} {
+      \pgfmathsetmacro{\yy}{0.55-\i*0.27}
+      \node[font=\sffamily\scriptsize] at (-0.5,\yy) {\r};
+      \node[font=\sffamily\scriptsize\bfseries] at (0.85,\yy) {\v};
+      \ifnum\v=1 \fill[greenL, opacity=0.2] (0.35,\yy-0.135) rectangle (1.35,\yy+0.135); \fi
+    }
+  \end{scope}
+
+  % ---------------------------------------------------------------- 3: initial expression
+  \begin{scope}[shift={(s3)}, yshift=-0.6cm]
+    \node[draw=greenL!70, fill=white, rounded corners=5pt, line width=1pt, inner sep=7pt, align=center, text width=3.8cm]
+      {\large $f=\sum m(0,1,4,5,7)$\\[5pt]\small $=x'y'z'+x'y'z$\\[-1pt]\small $+\,xy'z'+xy'z+xyz$};
+  \end{scope}
+
+  % ---------------------------------------------------------------- 4: K-map
+  \begin{scope}[shift={(s4)}, yshift=-0.75cm, xshift=0.3cm]
+    \draw[ink, fill=white, line width=1.1pt] (-1.4,-0.62) rectangle (1.4,0.62);
+    \draw[ink!50] (-1.4,0) -- (1.4,0);
+    \foreach \x in {-0.7,0,0.7} \draw[ink!50] (\x,-0.62) -- (\x,0.62);
+    % cells (rows x=0,1 ; columns yz = 00 01 11 10)
+    \foreach \c/\a/\b in {-1.05/1/1, -0.35/1/1, 0.35/0/1, 1.05/0/0} {
+      \node[font=\sffamily\small\bfseries] at (\c,0.31) {\a};
+      \node[font=\sffamily\small\bfseries] at (\c,-0.31) {\b};
+    }
+    \foreach \c/\t in {-1.05/00,-0.35/01,0.35/11,1.05/10}
+      \node[font=\sffamily\scriptsize] at (\c,0.82) {\t};
+    \node[font=\sffamily\scriptsize] at (-1.75,0.31) {0};  \node[font=\sffamily\scriptsize] at (-1.75,-0.31) {1};
+    \draw[ink!60] (-1.4,0.62) -- (-1.95,1.12);
+    \node[font=\sffamily\scriptsize] at (-1.88,0.72) {$x$};
+    \node[font=\sffamily\scriptsize] at (-1.48,1.05) {$yz$};
+    % groups: y' (2x2 block) and xz
+    \draw[redL, line width=1.7pt, rounded corners=6pt] (-1.38,-0.58) rectangle (0.0,0.58);
+    \draw[greenL!85!black, line width=1.7pt, rounded corners=6pt, dashed] (-0.66,-0.5) rectangle (0.69,-0.08);
+    \node[font=\sffamily\small, text=redL] at (-0.7,-0.98) {$y'$};
+    \node[font=\sffamily\small, text=greenL!85!black] at (0.1,-0.98) {$xz$};
+  \end{scope}
+
+  % ---------------------------------------------------------------- 5: simplified expression
+  \begin{scope}[shift={(s5)}, yshift=-0.55cm]
+    \node[draw=greenL!70, fill=white, rounded corners=5pt, line width=1pt, inner sep=9pt, align=center]
+      {\Large $f=y'+xz$};
+    \node[font=\sffamily\small, text=ink!75] at (0,-1.0) {2 terms, 3 literals};
+  \end{scope}
+
+  % ---------------------------------------------------------------- 6: logic circuit
+  \begin{scope}[shift={(s6)}, yshift=-0.5cm, xshift=-0.08cm]
+    \node[not gate US, draw=ink, fill=white, line width=1.1pt, logic gate inputs=n, minimum size=0.55cm, anchor=output] (g1) at (-0.35,0.6) {};
+    \node[and gate US, draw=ink, fill=white, line width=1.1pt, logic gate inputs=nn, minimum size=0.9cm, anchor=output] (g2) at (-0.35,-0.65) {};
+    \node[or gate US, draw=ink, fill=white, line width=1.1pt, logic gate inputs=nn, minimum size=0.9cm] (g3) at (1.1,0) {};
+    \draw[ink, line width=1pt] (g1.output) -- ++(0.2,0) |- (g3.input 1);
+    \draw[ink, line width=1pt] (g2.output) -- ++(0.2,0) |- (g3.input 2);
+    \draw[ink, line width=1pt] (g3.output) -- ++(0.2,0) node[right, font=\sffamily\small] {$f$};
+    \draw[ink, line width=1pt] (g1.input) -- ++(-0.18,0) node[left, font=\sffamily\small] {$y$};
+    \draw[ink, line width=1pt] (g2.input 1) -- ++(-0.18,0) node[left, font=\sffamily\small] {$x$};
+    \draw[ink, line width=1pt] (g2.input 2) -- ++(-0.18,0) node[left, font=\sffamily\small] {$z$};
+  \end{scope}
+
+  % ---------------------------------------------------------------- optional part
+  \draw[redL, dashed, line width=1.6pt, rounded corners=12pt] (-2.75,-10.05) rectangle (9.95,-4.8);
+  \node[fill=redL, text=white, rounded corners=4pt, inner sep=5pt, font=\sffamily\bfseries\normalsize]
+       at (3.6,-10.05) {Optional optimization: a simpler logic circuit};
+
+  % ---------------------------------------------------------------- arrows
+  \begin{scope}[ink, line width=2.2pt, -{Stealth[length=3.4mm]}, rounded corners=6pt]
+    \draw (2.6,0) -- (4.6,0);
+    \draw (9.8,0) -- (11.8,0);
+    \draw (12.7,-2.45) -- (12.7,-3.8) -- (0,-3.8) -- (0,-4.95);
+    \draw (2.6,-7.4) -- (4.6,-7.4);
+    \draw (9.8,-7.4) -- (11.8,-7.4);
+  \end{scope}
+  % direct path: skip the optimization
+  \draw[ink!70, dashed, line width=2.2pt, -{Stealth[length=3.4mm]}] (15.8,-2.45) -- (15.8,-4.95);
+  \node[anchor=east, align=right, font=\sffamily\small, text=ink] at (15.6,-3.05)
+       {\textbf{skip:} still works,\\but 9 gates};
 
 \end{tikzpicture}
 \end{document}
