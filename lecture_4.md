@@ -140,6 +140,47 @@ $$
 </Transform>
 
 ---
+
+## Subtraction by Adding: Complements
+
+A **complement** turns subtraction into **addition**, so one adder circuit can do both.
+
+<div class="grid grid-cols-2 gap-8 mt-4 text-sm [&_td]:py-1">
+<div>
+
+### Decimal example: $72 - 35$
+
+1.  **9's complement** of 35: subtract each digit from 9<br>
+    $99 - 35 = 64$
+2.  **10's complement**: add 1<br>
+    $64 + 1 = 65$
+3.  **Add** instead of subtracting<br>
+    $72 + 65 = 137$
+4.  **Drop the carry** to get the answer<br>
+    $\cancel{1}37 \rightarrow \mathbf{37}$
+
+</div>
+<div>
+
+### The same idea in binary
+
+| Decimal | Binary | How to get it |
+|---|---|---|
+| 9's complement | **1's** complement | Subtract each digit from the largest digit (9 or 1) |
+| 10's complement | **2's** complement | The above, plus 1 |
+
+Subtracting a bit from 1 just **inverts** it:
+
+$$
+1111 - 0101 = 1010
+$$
+
+so the 2's complement is **invert all bits, then add 1**.
+
+</div>
+</div>
+
+---
 layout: two-cols-header
 ---
 
@@ -397,11 +438,10 @@ $$
 </div>
 <div class="col-span-6 text-base">
 
-<img src="/lect_4_circuit_full_adder.svg" class="p-1 w-95 mx-auto bg-white rounded-lg" alt="Full Adder Circuit"/>
-<p class="text-sm text-center">Figure 4-6. Full Adder Circuit.</p>
-A full-adder can be constructed from two half-adders and an OR gate.
-<img src="/lect_4_circuit_full_adder_from_ha.svg" class="p-1 w-95 mx-auto bg-white rounded-lg" alt="HA"/>
-<p class="text-sm text-center">Figure 4-7. Full Adder from Half Adders.</p>
+A full-adder can be constructed from **two half-adders** and an **OR gate**.
+
+<img src="/lect_4_circuit_full_adder_from_ha.svg" class="p-1 w-full mx-auto mt-4 bg-white rounded-lg" alt="Full adder built from two half adders and an OR gate"/>
+<p class="text-sm text-center">Figure 4-6. Full Adder from Two Half Adders.</p>
 
 </div>
 </div>
@@ -410,9 +450,9 @@ A full-adder can be constructed from two half-adders and an OR gate.
 ### Quartus(r) Schematic
 
 <img src="/lect_4_schematic_FA_from_HA.png" class="w-200 p-2 mx-auto bg-white rounded-lg" alt="Full Adder Schematic"/>
-<p class="text-sm text-center">Figure 4-8. Full Adder from Half Adders Schematic (using Half Adder Symbol File).</p>
+<p class="text-sm text-center">Figure 4-7. Full Adder from Half Adders Schematic (using Half Adder Symbol File).</p>
 <img src="/lect_4_simulation_schematic_FA_from_HA.png" class="w-200 p-2 mx-auto bg-white rounded-lg" alt="Full Adder Simulation"/>
-<p class="text-sm text-center">Figure 4-9. Full Adder Simulation (University Program VWF).</p>
+<p class="text-sm text-center">Figure 4-8. Full Adder Simulation (University Program VWF).</p>
 
 
 ---
@@ -516,7 +556,7 @@ END ARCHITECTURE structural;
 
 
 <img src="/lect_4_rtl_viewer_FA.png" class="p-2 w-200 mx-auto"/>
-<p class="text-sm text-center">Figure 4-10. RTL Viewer: Full Adder.</p>
+<p class="text-sm text-center">Figure 4-9. RTL Viewer: Full Adder.</p>
 
 
 
@@ -528,6 +568,8 @@ END ARCHITECTURE structural;
 
 ## Ripple-Carry Adder
 
+<div class="text-sm [&_li]:leading-6">
+
 To add multi-bit numbers, we can cascade full-adders. The carry-out ($C_{out}$) from one stage "ripples" to become the carry-in ($C_{in}$) of the next stage.
 
 
@@ -536,8 +578,10 @@ To add multi-bit numbers, we can cascade full-adders. The carry-out ($C_{out}$) 
 *   The initial carry-in, $C_0$, is typically set to 0 for standard addition.
 *   The main drawback is the delay; the sum bit $S_3$ is not valid until the carry has propagated through all previous stages.
 
-<img src="/lect_4_circuit_ripple_adder.svg" class="w-115 mx-auto bg-white rounded-lg p-4" alt="4-bit Ripple-Carry Adder"/>
-<p class="text-sm text-center">Figure 4-11. 4-bit Ripple-Carry Adder.</p>
+</div>
+
+<img src="/lect_4_circuit_ripple_adder.svg" class="w-160 mx-auto bg-white rounded-lg" alt="4-bit Ripple-Carry Adder"/>
+<p class="text-sm text-center !m-0">Figure 4-10. 4-bit Ripple-Carry Adder.</p>
 
 
 
@@ -733,13 +777,13 @@ END;
 
 
 <img src="/lect_4_rtl_viewer_RA.png" class="p-1 w-160 mx-auto"/>
-<p class="text-sm text-center">Figure 4-12. RTL Viewer: Ripple Adder.</p>
+<p class="text-sm text-center">Figure 4-11. RTL Viewer: Ripple Adder.</p>
 
 
 ### Simulation results in ModelSim(r)
 
 <img src="/lect_4_sim_result_RA.png" class="p-1 w-160 mx-auto"/>
-<p class="text-sm text-center">Figure 4-13. Simulation Result: Ripple Adder.</p>
+<p class="text-sm text-center">Figure 4-12. Simulation Result: Ripple Adder.</p>
 
 
 ---
@@ -762,7 +806,7 @@ $A - B = A + (-B) = A + B' + 1$
 ::right::
 
 <img src="/lect_4_circuit_adder_subtractor.svg" class="w-full mx-auto bg-white rounded-lg p-4" alt="Adder/Subtractor Circuit"/>
-<p class="text-sm text-center">Figure 4-14. Adder/Subtractor Circuit.</p>
+<p class="text-sm text-center">Figure 4-13. Adder/Subtractor Circuit.</p>
 
 ---
 
@@ -928,16 +972,18 @@ END;
 
 
 <img src="/lect_4_rtl_viewer_AS.png" class="p-1 w-190 mx-auto"/>
-<p class="text-sm text-center">Figure 4-15. RTL Viewer: Adder/Subtractor.</p>
+<p class="text-sm text-center">Figure 4-14. RTL Viewer: Adder/Subtractor.</p>
 
 
 ### Simulation results in ModelSim(r)
 
 <img src="/lect_4_sim_result_AS.png" class="p-1 w-full mx-auto"/>
-<p class="text-sm text-center">Figure 4-16. Simulation Result: Adder/Subtractor.</p>
+<p class="text-sm text-center">Figure 4-15. Simulation Result: Adder/Subtractor.</p>
 ---
 
 ## Problem of Delay in Ripple Carry Adder
+
+<div class="text-sm [&_li]:leading-6">
 
 The critical path (worst-case delay) in a ripple-carry adder occurs when a carry signal must propagate, or "ripple," through every full-adder in the chain.
 
@@ -945,8 +991,10 @@ The critical path (worst-case delay) in a ripple-carry adder occurs when a carry
 *   For an n-bit adder, the total delay is proportional to *n*. For a 16-bit adder, this could be **32 gate delays** or more.
 *   This linear scaling of delay is unacceptable for modern high-speed processors.
 
-<img src="/lect_4_ripple_carry_delay.svg" class="w-145 mx-auto bg-white rounded-lg mt-4 p-1" alt="Ripple Carry Delay Illustration"/>
-<p class="text-sm text-center">Figure 4-17. Ripple Carry Delay Illustration.</p>
+</div>
+
+<img src="/lect_4_ripple_carry_delay.svg" class="w-180 mx-auto bg-white rounded-lg" alt="Gate-level critical path of a 4-bit ripple-carry adder"/>
+<p class="text-sm text-center !m-0">Figure 4-16. Ripple Carry Delay Illustration.</p>
 
 
 
@@ -954,10 +1002,14 @@ The critical path (worst-case delay) in a ripple-carry adder occurs when a carry
 
 ## Carry Lookahead Adder
 
+<div class="text-sm">
+
 * A **Carry Lookahead Adder (CLA)** solves this by computing all the carry signals in parallel, directly from the input bits. This breaks the dependency chain and makes the adder significantly faster.
 
-<img src="/lect_4_circuit_cla_4bit.svg" class="w-200 mx-auto mt-4 bg-white rounded-lg p-4" alt="Carry Lookahead Adder Block Diagram"/>
-<p class="text-sm text-center">Figure 4-18. Carry Lookahead Adder Block Diagram.</p>
+</div>
+
+<img src="/lect_4_circuit_cla_4bit.svg" class="w-140 mx-auto bg-white rounded-lg" alt="4-bit carry lookahead adder with PG and sum gates"/>
+<p class="text-sm text-center !m-0">Figure 4-17. Carry Lookahead Adder Block Diagram.</p>
 
 
 ---
@@ -1174,19 +1226,23 @@ END ARCHITECTURE structural;
 
 
 <img src="/lect_4_rtl_viewer_cla_4bit.png" class="p-4 w-full mx-auto"/>
-<p class="text-sm text-center">Figure 4-19. RTL Viewer: 4-bit CLA.</p>
+<p class="text-sm text-center">Figure 4-18. RTL Viewer: 4-bit CLA.</p>
 
 
 ---
 
 ### Hierarchical Carry Lookahead
+<div class="text-sm">
+
 * A single-level carry-lookahead unit for a large adder (e.g., 16-bit) is impractical due to the massive fan-in required for the gates. The solution is a **hierarchical** or **cascaded** approach. We can build a 16-bit adder by connecting four 4-bit CLA adders.
 
 
 **16-bit Adder with Cascaded CLAs**
 
-<img src="/lect_4_16-bit_cla.svg" class="w-180 mx-auto mt-4 bg-white rounded-lg p-4" alt="Placeholder: 16-bit Cascaded Carry Lookahead Adder diagram"/>
-<p class="text-sm text-center">Figure 4-20. 16-bit Cascaded Carry Lookahead Adder.</p>
+</div>
+
+<img src="/lect_4_16-bit_cla.svg" class="w-185 mx-auto mt-2 bg-white rounded-lg" alt="16-bit adder built from four CLA blocks and a second-level lookahead unit"/>
+<p class="text-sm text-center !m-0">Figure 4-19. 16-bit Cascaded Carry Lookahead Adder.</p>
 
 
 
@@ -1644,13 +1700,13 @@ END ARCHITECTURE behavioral;
 
 
 <img src="/lect_4_rtl_viewer_cla_16bit.png" class="p-1 w-120 mx-auto"/>
-<p class="text-sm text-center">Figure 4-21. RTL Viewer: 16-bit CLA.</p>
+<p class="text-sm text-center">Figure 4-20. RTL Viewer: 16-bit CLA.</p>
 
 
 ### Simulation results in ModelSim(r)
 
 <img src="/lect_4_sim_result_cla_16bit.png" class="p-1 w-140 mx-auto"/>
-<p class="text-sm text-center">Figure 4-22. Simulation Result: 16-bit CLA.</p>
+<p class="text-sm text-center">Figure 4-21. Simulation Result: 16-bit CLA.</p>
 
 
 
@@ -1699,10 +1755,10 @@ A combinational multiplier can be built using an array of AND gates to form the 
 
 ### 4x4 multiplier
 *   16 AND gates to form partial products.
-*   12 adders (a mix of HA and FA) to sum them.
+*   12 adders (3 HA and 9 FA) to sum them; carries are shown in red.
 
-<img src="/lect_4_multiplier_4x4.svg" class="p-4 w-145 mx-auto bg-white rounded-lg"/>
-<p class="text-sm text-center">Figure 4-23. 4x4 Array Multiplier.</p>
+<img src="/lect_4_multiplier_4x4.svg" class="w-148 mx-auto bg-white rounded-lg" alt="4x4 array multiplier with 16 AND gates and 12 adders"/>
+<p class="text-sm text-center !m-0">Figure 4-22. 4x4 Array Multiplier.</p>
 
 
 ---
@@ -1925,13 +1981,13 @@ END ARCHITECTURE behavior;
 
 
 <img src="/lect_4_rtl_viewer_mul_4x4.png" class="p-2 w-160 mx-auto"/>
-<p class="text-sm text-center">Figure 4-24. RTL Viewer: 4x4 Multiplier.</p>
+<p class="text-sm text-center">Figure 4-23. RTL Viewer: 4x4 Multiplier.</p>
 
 
 ### Simulation results in ModelSim(r)
 
 <img src="/lect_4_sim_result_mul_4x4.png" class="p-2 w-190 mx-auto"/>
-<p class="text-sm text-center">Figure 4-25. Simulation Result: 4x4 Multiplier.</p>
+<p class="text-sm text-center">Figure 4-24. Simulation Result: 4x4 Multiplier.</p>
 
 
 ---
@@ -2019,7 +2075,7 @@ The standard calls for a normalized mantissa, where the most significant bit is 
 </div>
 
 <img src="/lect_4_floating_point_32bit.svg" class="w-130 mx-auto bg-white rounded-lg p-2" alt="IEEE 754 32-bit Floating Point Format"/>
-<p class="text-sm text-center">Figure 4-26. IEEE 754 32-bit Floating Point Format.</p>
+<p class="text-sm text-center">Figure 4-25. IEEE 754 32-bit Floating Point Format.</p>
 
 ---
 
@@ -2038,7 +2094,7 @@ The standard calls for a normalized mantissa, where the most significant bit is 
 </div>
 <div>
 <img src="/lect_4_bcd_clock.svg" class="w-full mx-auto mt-4 p-5 mb-4 bg-white rounded-lg" alt="BCD to Digital Clock Interface"/>
-<p class="text-sm text-center">Figure 4-27. BCD to Digital Clock Interface.</p>
+<p class="text-sm text-center">Figure 4-26. BCD to Digital Clock Interface.</p>
 
 </div>
 </div>

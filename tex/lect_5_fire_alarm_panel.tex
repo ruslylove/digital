@@ -1,0 +1,42 @@
+\documentclass[border=10pt]{standalone}
+\usepackage[american]{circuitikz}
+
+\begin{document}
+\begin{circuitikz}[>=latex,
+    blk/.style={draw, thick, fill=blue!10, minimum width=2.2cm, minimum height=1.3cm, align=center}]
+    \ctikzset{logic ports=ieee}
+
+    \node[blk] (PE)  at (3,3)    {Priority\\Encoder};
+    \node[blk] (DEC) at (12.5,3) {7-Segment\\Decoder};
+    \node[blk] (MUX) at (3,0)    {4-to-1\\MUX};
+    \node[blk] (CMP) at (6.4,0)  {Comparator\\$T > L$};
+    \node[and port, scale=0.8] (AND) at (9.5,0) {};
+    \node[blk] (DMX) at (12.5,0) {1-to-4\\DEMUX};
+
+    % Inputs and outputs
+    \draw[thick, ->] (0.3,3) node[left] {Smoke $Z_{3..0}$} -- (PE.west);
+    \draw[thick, ->] (0.3,0) node[left] {Temp. $T_0..T_3$} -- (MUX.west);
+    \draw[thick, <-] (CMP.south) -- ++(0,-0.7) node[below] {Limit $L$};
+    \draw[thick, ->] (DEC.east) -- ++(1,0) node[right] {Display};
+    \draw[thick, ->] (DMX.east) -- ++(1,0) node[right] {Siren$_{3..0}$};
+
+    % Zone number: select lines shared by three blocks
+    \draw[very thick, blue] (PE.south) -- (3,1.5) -- (12.5,1.5);
+    \draw[very thick, blue, ->] (3,1.5) -- (MUX.north);
+    \draw[very thick, blue, ->] (12.5,1.5) -- (DEC.south);
+    \draw[very thick, blue, ->] (12.5,1.5) -- (DMX.north);
+    \node[circ, blue] at (3,1.5) {};
+    \node[circ, blue] at (12.5,1.5) {};
+    \node[above, blue] at (5.5,1.5) {Zone number $ID_{1..0}$};
+
+    % Valid flag
+    \draw[thick, ->] (PE.east) -- (DEC.west) node[pos=0.2, above] {Valid $V$};
+    \draw[thick] (8.4,3) node[circ] {} |- (AND.in 1);
+
+    % Datapath
+    \draw[thick, ->] (MUX.east) -- (CMP.west);
+    \draw[thick] (CMP.east) -- (8,0) |- (AND.in 2);
+    \draw[thick, ->] (AND.out) -- (DMX.west) node[midway, above=3pt, font=\small] {Fire};
+
+\end{circuitikz}
+\end{document}

@@ -1,0 +1,37 @@
+\documentclass[border=10pt]{standalone}
+\usepackage[american]{circuitikz}
+
+\begin{document}
+\begin{circuitikz}
+    \ctikzset{logic ports=ieee} % Use IEEE standard symbols
+
+    % --- Gates: each one XORs two neighbouring bits ---
+    \node[xor port] (X2) at (4, 4.5) {};
+    \node[xor port] (X1) at (4, 2.5) {};
+    \node[xor port] (X0) at (4, 0.5) {};
+
+    % --- Inputs ---
+    \coordinate (B3) at (0, 6);
+    \coordinate (B2) at (0, 0 |- X2.in 2);
+    \coordinate (B1) at (0, 0 |- X1.in 2);
+    \coordinate (B0) at (0, 0 |- X0.in 2);
+    \foreach \i in {3,2,1,0} {\node[left] at (B\i) {$B_\i$};}
+
+    % B3 goes straight to G3 and into the first XOR
+    \draw (B3) -- (6, 6) node[right] {$G_3$};
+    \draw (1, 6) to[short, *-] (1, 0 |- X2.in 1) -- (X2.in 1);
+
+    % B2 and B1 each feed two gates
+    \draw (B2) -- (X2.in 2);
+    \draw (1.5, 0 |- X2.in 2) to[short, *-] (1.5, 0 |- X1.in 1) -- (X1.in 1);
+    \draw (B1) -- (X1.in 2);
+    \draw (2, 0 |- X1.in 2) to[short, *-] (2, 0 |- X0.in 1) -- (X0.in 1);
+    \draw (B0) -- (X0.in 2);
+
+    % --- Outputs ---
+    \draw (X2.out) -- (6, 0 |- X2.out) node[right] {$G_2$};
+    \draw (X1.out) -- (6, 0 |- X1.out) node[right] {$G_1$};
+    \draw (X0.out) -- (6, 0 |- X0.out) node[right] {$G_0$};
+
+\end{circuitikz}
+\end{document}

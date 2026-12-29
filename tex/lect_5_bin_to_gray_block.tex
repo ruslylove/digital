@@ -1,0 +1,18 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{circuitikz}
+\usetikzlibrary{shapes, arrows, positioning, calc}
+
+\begin{document}
+\begin{circuitikz}
+
+    % Box for the Converter
+    \node[draw, rectangle, minimum width=4cm, minimum height=4cm, thick, fill=blue!10] (Block) at (0,0) {\large \begin{tabular}{c} Binary to \\ Gray Code \\ Converter \end{tabular}};
+
+    % Inputs B3..B0 and outputs G3..G0
+    \foreach \i/\y in {3/1.5, 2/0.5, 1/-0.5, 0/-1.5} {
+        \draw[thick] ($(Block.west) + (0, \y)$) -- ++(-1, 0) node[left] {$B_\i$};
+        \draw[thick] ($(Block.east) + (0, \y)$) -- ++(1, 0) node[right] {$G_\i$};
+    }
+
+\end{circuitikz}
+\end{document}

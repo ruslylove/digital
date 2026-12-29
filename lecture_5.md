@@ -199,37 +199,43 @@ Design is the process of creating a circuit that meets a given set of specificat
 
 ---
 
-## Design Example: BCD to Excess-3 Code Converter
+## Design Example: Binary to Gray Code Converter
 
 <div class="grid grid-cols-2 gap-8">
-<div class="text-base pt-2">
+<div class="text-sm">
 
-1.  **Problem:** Design a circuit that converts a 4-bit Binary-Coded Decimal (BCD) digit to a 4-bit Excess-3 code.
-2.  **Inputs/Outputs:** 4 input lines (for BCD) and 4 output lines (for Excess-3).
-3.  **Symbols:** Inputs $A, B, C, D$; Outputs $w, x, y, z$.
-<img src="/lect_5_bcd_to_excess3_block.svg" class="rounded-lg bg-white p-4 w-60 mx-auto" alt="BCD to Excess-3 Block Diagram">
-<div class="text-center text-sm opacity-50 mt-2">Figure 5-3: BCD to Excess-3 Block Diagram.</div>
+1.  **Problem:** Design a circuit that converts a 4-bit binary number to a 4-bit Gray code, where consecutive values differ in only **one** bit.
+2.  **Inputs/Outputs:** 4 input lines (binary) and 4 output lines (Gray code).
+3.  **Symbols:** Inputs $B_3, B_2, B_1, B_0$; Outputs $G_3, G_2, G_1, G_0$.
+<img src="/lect_5_bin_to_gray_block.svg" class="rounded-lg bg-white p-2 w-52 mx-auto" alt="Binary to Gray Code Block Diagram">
+<div class="text-center text-sm opacity-50 mt-2">Figure 5-3: Binary to Gray Code Block Diagram.</div>
 
-4.  **Truth Table:** Excess-3 code is found by adding 3 to the BCD value. BCD inputs from 10 to 15 are "don't care" conditions as they are not valid BCD digits.
+4.  **Truth Table:** All 16 input combinations are valid, so there are no "don't care" conditions.
 </div>
 <div>
 
 $$
+\scriptsize
 \begin{array}{|c|c|c|}
 \hline
-\text{Decimal} & \text{BCD (ABCD)} & \text{Excess-3 (wxyz)} \\
+\text{Decimal} & \text{Binary } (B_3B_2B_1B_0) & \text{Gray } (G_3G_2G_1G_0) \\
 \hline
-0 & 0000 & 0011 \\
-1 & 0001 & 0100 \\
-2 & 0010 & 0101 \\
-3 & 0011 & 0110 \\
-4 & 0100 & 0111 \\
-5 & 0101 & 1000 \\
-6 & 0110 & 1001 \\
-7 & 0111 & 1010 \\
-8 & 1000 & 1011 \\
-9 & 1001 & 1100 \\
-10-15 & 1010-1111 & \text{xxxx} \\
+0 & 0000 & 0000 \\
+1 & 0001 & 0001 \\
+2 & 0010 & 0011 \\
+3 & 0011 & 0010 \\
+4 & 0100 & 0110 \\
+5 & 0101 & 0111 \\
+6 & 0110 & 0101 \\
+7 & 0111 & 0100 \\
+8 & 1000 & 1100 \\
+9 & 1001 & 1101 \\
+10 & 1010 & 1111 \\
+11 & 1011 & 1110 \\
+12 & 1100 & 1010 \\
+13 & 1101 & 1011 \\
+14 & 1110 & 1001 \\
+15 & 1111 & 1000 \\
 \hline
 \end{array}
 $$
@@ -239,58 +245,57 @@ $$
 
 ---
 
-5.  **Simplified Functions:** We create K-maps for each output $w, x, y, z$ using the truth table and "don't care" conditions to find the simplest expressions.
+5.  **Simplified Functions:** We create K-maps for each output $G_3, G_2, G_1, G_0$ from the truth table to find the simplest expressions.
 
-<div class="grid grid-cols-2">
+<div class="grid grid-cols-2 gap-4">
 <div>
-<img src="/lect_5_bcd_kmaps_wx.svg" class="rounded-lg bg-white p-2" alt="K-Maps for w and x">
-<div class="text-center text-sm opacity-50 mt-2">Figure 5-4: K-Maps for w and x.</div>
+<img src="/lect_5_bin_to_gray_kmaps_g3g2.svg" class="rounded-lg bg-white p-2" alt="K-Maps for G3 and G2">
+<div class="text-center text-sm opacity-50 mt-2">Figure 5-4: K-Maps for G₃ and G₂.</div>
 </div>
 <div>
-<img src="/lect_5_bcd_kmaps_yz.svg" class="rounded-lg bg-white p-2 w-104" alt="K-Maps for y and z">
-<div class="text-center text-sm opacity-50 mt-2">Figure 5-5: K-Maps for y and z.</div>
-
+<img src="/lect_5_bin_to_gray_kmaps_g1g0.svg" class="rounded-lg bg-white p-2" alt="K-Maps for G1 and G0">
+<div class="text-center text-sm opacity-50 mt-2">Figure 5-5: K-Maps for G₁ and G₀.</div>
 </div>
 </div>
 
 <div class="text-sm">
 
-*   $w = A + BC + BD = A + B(C+D)$
-*   $x = B'C + B'D + BC'D' = B'(C+D) + B(C+D)'$
-*   $y = CD + C'D' = (C \oplus D)'$
-*   $z = D'$
+*   $G_3 = B_3$
+*   $G_2 = B_3'B_2 + B_3B_2' = B_3 \oplus B_2$
+*   $G_1 = B_2'B_1 + B_2B_1' = B_2 \oplus B_1$
+*   $G_0 = B_1'B_0 + B_1B_0' = B_1 \oplus B_0$
 
 </div>
 
 ---
 
-6.  **Draw the Logic Diagram:** The circuit is implemented based on the simplified Boolean functions.
+6.  **Draw the Logic Diagram:** Only three XOR gates are needed; $G_3$ is wired directly to $B_3$.
 
 <div class="grid grid-cols-2 gap-4">
 
 <div>
-<img src="/lect_5_bcd_to_excess3_circuit.svg" class="rounded-lg bg-white p-5" alt="Logic Diagram for BCD to Excess-3 Converter">
-<div class="text-center text-sm opacity-50 mt-2">Figure 5-6: Logic Diagram for BCD to Excess-3 Converter.</div>
+<img src="/lect_5_bin_to_gray_circuit.svg" class="rounded-lg bg-white p-5 w-full" alt="Logic Diagram for Binary to Gray Code Converter">
+<div class="text-center text-sm opacity-50 mt-2">Figure 5-6: Logic Diagram for Binary to Gray Code Converter.</div>
 </div>
 
 <div>
 
-**bcd_to_excess3.vhd**  
+**bin_to_gray.vhd**
 ```vhdl {*}{maxHeight:'300px',lines:true}
 library ieee;
 use ieee.std_logic_1164.all;
 
-entity bcd_to_excess3 is
-    port ( A, B, C, D : in  std_logic;
-           w, x, y, z : out std_logic );
-end bcd_to_excess3;
+entity bin_to_gray is
+    port ( B : in  std_logic_vector(3 downto 0);
+           G : out std_logic_vector(3 downto 0) );
+end bin_to_gray;
 
-architecture dataflow of bcd_to_excess3 is
+architecture dataflow of bin_to_gray is
 begin
-    z <= not D;
-    y <= C xnor D;
-    x <= B xor (C or D);
-    w <= A or (B and (C or D));
+    G(3) <= B(3);
+    G(2) <= B(3) xor B(2);
+    G(1) <= B(2) xor B(1);
+    G(0) <= B(1) xor B(0);
 end dataflow;
 ```
 </div>
@@ -555,6 +560,179 @@ This allows us to cascade decoders to build larger ones. For example, two 3-to-8
 
 ---
 
+### Example: Boolean Functions using a Decoder
+
+A decoder generates **all 2ⁿ minterms** of its inputs, so any function in **sum-of-minterms** form needs only one extra OR gate.
+
+<div class="grid grid-cols-2 gap-6">
+<div class="text-sm">
+
+**Full Adder** with one 3-to-8 decoder:
+
+*   $S(A,B,C_{in}) = \Sigma(1, 2, 4, 7)$
+*   $C_{out}(A,B,C_{in}) = \Sigma(3, 5, 6, 7)$
+
+$$
+\scriptsize
+\begin{array}{|c|ccc|cc|}
+\hline
+m_i & A & B & C_{in} & C_{out} & S \\
+\hline
+0 & 0 & 0 & 0 & 0 & 0 \\
+1 & 0 & 0 & 1 & 0 & \mathbf{1} \\
+2 & 0 & 1 & 0 & 0 & \mathbf{1} \\
+3 & 0 & 1 & 1 & \mathbf{1} & 0 \\
+4 & 1 & 0 & 0 & 0 & \mathbf{1} \\
+5 & 1 & 0 & 1 & \mathbf{1} & 0 \\
+6 & 1 & 1 & 0 & \mathbf{1} & 0 \\
+7 & 1 & 1 & 1 & \mathbf{1} & \mathbf{1} \\
+\hline
+\end{array}
+$$
+
+> With **active-low** decoder outputs, replace each OR gate with a **NAND** gate.
+
+</div>
+<div>
+<img src="/lect_5_decoder_full_adder.svg" class="rounded-lg bg-white p-2 w-full" alt="Full Adder using a 3-to-8 Decoder and two OR gates">
+<div class="text-center text-sm opacity-50 mt-2">Figure 5-12: Full Adder using a 3-to-8 Decoder.</div>
+</div>
+</div>
+
+---
+
+### VHDL Implementation
+**full_adder_decoder.vhd** (reuses the `decoder_3to8` entity)
+```vhdl {*}{maxHeight:'380px',lines:true}
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity full_adder_decoder is
+    port ( A, B, Cin : in  std_logic;
+           S, Cout   : out std_logic );
+end full_adder_decoder;
+
+architecture structural of full_adder_decoder is
+    signal I : std_logic_vector(2 downto 0);
+    signal D : std_logic_vector(7 downto 0); -- Minterms m0..m7
+begin
+    I <= A & B & Cin;
+
+    U1: entity work.decoder_3to8 port map (I => I, D => D);
+
+    S    <= D(1) or D(2) or D(4) or D(7);
+    Cout <= D(3) or D(5) or D(6) or D(7);
+end structural;
+```
+
+---
+
+### Example: BCD to 7-Segment Decoder
+
+Converts a BCD digit $B_3B_2B_1B_0$ into the signals $a$–$g$ that light the segments of a display (**1 = on**). Codes 10–15 never occur, so they are **"don't cares"**.
+
+<div class="grid grid-cols-3 gap-6 mt-2">
+<div>
+<img src="/lect_2_7_segment_labeled.svg" class="bg-white w-40 mx-auto" alt="7-Segment Display with segments labeled a to g">
+<div class="text-center text-sm opacity-50 mt-2">Figure 5-13: 7-Segment Display.</div>
+</div>
+<div class="col-span-2">
+
+$$
+\scriptsize
+\begin{array}{|c|c|ccccccc|}
+\hline
+\text{Digit} & B_3B_2B_1B_0 & a & b & c & d & e & f & g \\
+\hline
+0 & 0000 & 1 & 1 & 1 & 1 & 1 & 1 & 0 \\
+1 & 0001 & 0 & 1 & 1 & 0 & 0 & 0 & 0 \\
+2 & 0010 & 1 & 1 & 0 & 1 & 1 & 0 & 1 \\
+3 & 0011 & 1 & 1 & 1 & 1 & 0 & 0 & 1 \\
+4 & 0100 & 0 & 1 & 1 & 0 & 0 & 1 & 1 \\
+5 & 0101 & 1 & 0 & 1 & 1 & 0 & 1 & 1 \\
+6 & 0110 & 1 & 0 & 1 & 1 & 1 & 1 & 1 \\
+7 & 0111 & 1 & 1 & 1 & 0 & 0 & 0 & 0 \\
+8 & 1000 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+9 & 1001 & 1 & 1 & 1 & 1 & 0 & 1 & 1 \\
+10\text{-}15 & 1010\text{-}1111 & X & X & X & X & X & X & X \\
+\hline
+\end{array}
+$$
+
+</div>
+</div>
+
+---
+
+### Simplifying the Segment Functions
+
+Each segment is a separate output with its own K-map. Two of them are shown below.
+
+<img src="/lect_5_bcd_7seg_kmaps.svg" class="rounded-lg bg-white p-1 w-130 mx-auto" alt="K-Maps for segments a and e">
+<div class="text-center text-sm opacity-50">Figure 5-14: K-Maps for Segments a and e.</div>
+
+<div class="grid grid-cols-2 gap-8 text-sm mt-2">
+<div>
+
+*   $a = B_3 + B_1 + B_2B_0 + B_2'B_0'$
+*   $b = B_2' + B_1'B_0' + B_1B_0$
+*   $c = B_2 + B_1' + B_0$
+*   $d = B_3 + B_2'B_0' + B_2'B_1 + B_1B_0' + B_2B_1'B_0$
+
+</div>
+<div>
+
+*   $e = B_2'B_0' + B_1B_0'$
+*   $f = B_3 + B_1'B_0' + B_2B_1' + B_2B_0'$
+*   $g = B_3 + B_2B_1' + B_2'B_1 + B_1B_0'$
+
+</div>
+</div>
+
+---
+
+### Logic Circuit of the BCD to 7-Segment Decoder
+
+<img src="/lect_5_bcd_7seg_circuit.svg" class="bg-white mx-auto h-100" alt="Two-level AND-OR logic circuit of the BCD to 7-segment decoder">
+<div class="text-center text-sm opacity-50">Figure 5-15: Two-Level AND-OR Circuit. Shared product terms use one AND gate.</div>
+
+---
+
+### VHDL Implementation of BCD to 7-Segment Decoder
+
+<div style="--slidev-code-font-size: 10px; --slidev-code-line-height: 15px">
+
+**bcd_to_7seg.vhd**
+```vhdl {*}{maxHeight:'400px',lines:true}
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity bcd_to_7seg is
+    port ( B   : in  std_logic_vector(3 downto 0);   -- BCD digit
+           SEG : out std_logic_vector(6 downto 0) ); -- abcdefg, active high
+end bcd_to_7seg;
+
+architecture dataflow of bcd_to_7seg is
+begin
+    with B select SEG <=
+        "1111110" when "0000", -- 0
+        "0110000" when "0001", -- 1
+        "1101101" when "0010", -- 2
+        "1111001" when "0011", -- 3
+        "0110011" when "0100", -- 4
+        "1011011" when "0101", -- 5
+        "1011111" when "0110", -- 6
+        "1110000" when "0111", -- 7
+        "1111111" when "1000", -- 8
+        "1111011" when "1001", -- 9
+        "0000000" when others;    -- blank
+end dataflow;
+```
+
+</div>
+
+---
+
 ## Demultiplexers
 
 A **demultiplexer** (DEMUX) is a circuit that takes information from a single input line and directs it to one of $2^n$ output lines.
@@ -599,7 +777,7 @@ $$
 
 <div>
 <img src="/lect_5_demux_1to4.svg" class="rounded-lg bg-white p-4 w-100 mx-auto" alt="1-to-4 Demultiplexer Logic Diagram">
-<div class="text-center text-sm opacity-50 mt-2">Figure 5-12: 1-to-4 Demultiplexer Logic Diagram.</div>
+<div class="text-center text-sm opacity-50 mt-2">Figure 5-16: 1-to-4 Demultiplexer Logic Diagram.</div>
 </div>
 
 ---
@@ -641,7 +819,7 @@ $$
 :: right ::
 
 <img src="/lect_5_encoder_8to3_circuit.svg" class="rounded-lg bg-white p-4 mx-auto w-100" alt="Octal-to-Binary Encoder (8-to-3) Logic Diagram">
-<div class="text-center text-sm opacity-50 mt-2">Figure 5-13: Octal-to-Binary Encoder (8-to-3).</div>
+<div class="text-center text-sm opacity-50 mt-2">Figure 5-17: Octal-to-Binary Encoder (8-to-3).</div>
 
 ---
 layout: two-cols
@@ -679,7 +857,7 @@ $$
 :: right ::
 
 <img src="/lect_5_priority_encoder_circuit.svg" class="rounded-lg bg-white p-4 mx-auto w-92" alt="4-to-2 Priority Encoder Logic Diagram">
-<div class="text-center text-sm opacity-50 mt-2">Figure 5-14: 4-to-2 Priority Encoder.</div>
+<div class="text-center text-sm opacity-50 mt-2">Figure 5-18: 4-to-2 Priority Encoder.</div>
 
 
 
@@ -718,7 +896,7 @@ $$
 <div>
 
 <img src="/lect_5_mux_4to1_logic.svg" class="rounded-lg bg-white w-80 mx-auto" alt="4-to-1 MUX Logic Diagram">
-<div class="text-center text-sm opacity-50 mt-2">Figure 5-15: 4-to-1 MUX Logic Diagram.</div>
+<div class="text-center text-sm opacity-50 mt-2">Figure 5-19: 4-to-1 MUX Logic Diagram.</div>
 
 
 </div>
@@ -850,7 +1028,7 @@ $$
 **Logic Diagram using 8-to-1 MUX**
 
 <img src="/lect_5_mux_8to1_func.svg" class="rounded-lg bg-white p-4 w-59 mx-auto" alt="8-to-1 MUX Function Implementation">
-<div class="text-center text-sm opacity-50 mt-2">Figure 5-16: Boolean Function Implementation with 8-to-1 MUX.</div>
+<div class="text-center text-sm opacity-50 mt-2">Figure 5-20: Boolean Function Implementation with 8-to-1 MUX.</div>
 
 </div>
 </div>
@@ -893,7 +1071,70 @@ layout: two-cols-header
 :: right ::
 
 <img src="/lect_5_mux_tree_3var.svg" class="w-75 mx-auto" alt="Shannon Expansion MUX Tree"/>
-<div class="text-center text-sm opacity-50 mt-2">Figure 5-17: 3-Variable MUX Tree.</div>
+<div class="text-center text-sm opacity-50 mt-2">Figure 5-21: 3-Variable MUX Tree.</div>
+
+---
+
+### Example: Time-Division Multiplexing (TDM)
+
+Four signals **take turns** on **one shared data line**. The demultiplexer at the receiving end delivers each bit to the correct destination.
+
+<img src="/lect_5_demux_tdm.svg" class="rounded-lg bg-white p-2 w-105 mx-auto" alt="Time-Division Multiplexing using a MUX and a DEMUX">
+<div class="text-center text-sm opacity-50">Figure 5-22: Sharing one data line with a MUX and a DEMUX.</div>
+
+<div class="grid grid-cols-2 gap-8 mt-2 text-sm">
+<div>
+
+*   Both ends share the **select value**, so $A$ reaches destination $A$.
+*   The counter cycles $00 \to 11$ to serve each channel in turn.
+*   Used in telephone and data networks.
+
+</div>
+<div>
+
+$$
+\scriptsize
+\begin{array}{|cc|c|cccc|}
+\hline
+S_1 & S_0 & \text{Shared line} & Y_0 & Y_1 & Y_2 & Y_3 \\
+\hline
+0 & 0 & A & A & 0 & 0 & 0 \\
+0 & 1 & B & 0 & B & 0 & 0 \\
+1 & 0 & C & 0 & 0 & C & 0 \\
+1 & 1 & D & 0 & 0 & 0 & D \\
+\hline
+\end{array}
+$$
+
+</div>
+</div>
+
+---
+
+### VHDL Implementation of 1-to-4 DEMUX
+The receiving end of the TDM link.
+
+**demux_1to4.vhd**
+```vhdl {*}{lines:true}
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity demux_1to4 is
+    port ( D : in  std_logic;                      -- Shared data line
+           S : in  std_logic_vector(1 downto 0);   -- Channel select
+           Y : out std_logic_vector(3 downto 0) ); -- Destinations
+end demux_1to4;
+
+architecture dataflow of demux_1to4 is
+begin
+    Y(0) <= D when S = "00" else '0';
+    Y(1) <= D when S = "01" else '0';
+    Y(2) <= D when S = "10" else '0';
+    Y(3) <= D when S = "11" else '0';
+end dataflow;
+```
+
+> Each destination receives data only during its own time slot. To **hold** the value between slots, add a **flip-flop** at each output.
 
 ---
 layout: two-cols-header
@@ -913,7 +1154,7 @@ The **Arithmetic Logic Unit (ALU)** is a combinational circuit that performs ari
 :: right ::
 
 <img src="/lect_5_alu_74381_block.svg" class="w-100 mx-auto p-4" alt="74381 ALU Symbol"/>
-<div class="text-center text-sm opacity-50 mt-2">Figure 5-18: 74381 ALU Block Diagram.</div>
+<div class="text-center text-sm opacity-50 mt-2">Figure 5-23: 74381 ALU Block Diagram.</div>
 
 ---
 layout: default
@@ -959,7 +1200,7 @@ Each bit of the ALU contains logic to perform the selected operation and generat
 <div class="col-span-2">
 
 <img src="/lect_5_alu_74381_logic.svg" class="w-120 mx-auto" alt="1-Bit ALU Slice Logic"/>
-<div class="text-center text-sm opacity-50 mt-2">Figure 5-19: Simplified 1-Bit ALU Slice.</div>
+<div class="text-center text-sm opacity-50 mt-2">Figure 5-24: Simplified 1-Bit ALU Slice.</div>
 
 </div>
 </div>
@@ -978,7 +1219,7 @@ A **three-state gate** (or tri-state buffer) exhibits three possible output stat
 3.  **High-Impedance (Hi-Z)**
 
 <img src="/lect_5_tri_state_buffer.svg" class="rounded-lg bg-white p-4 w-80 mt-8 mx-auto" alt="Three-State Buffer">
-<div class="text-center text-sm opacity-50 mt-2">Figure 5-20: Three-State Buffer.</div>
+<div class="text-center text-sm opacity-50 mt-2">Figure 5-25: Three-State Buffer.</div>
 
 :: right ::
 
@@ -1046,7 +1287,7 @@ $$
 
 ### Logic Diagram of 4-bit Magnitude Comparator
 <img src="/lect_5_magnitude_comparator.svg" class="rounded-lg bg-white p-4 w-150 mx-auto" alt="4-bit Magnitude Comparator Logic Diagram">
-<div class="text-center text-sm opacity-50 mt-2">Figure 5-21: 4-bit Magnitude Comparator.</div>
+<div class="text-center text-sm opacity-50 mt-2">Figure 5-26: 4-bit Magnitude Comparator.</div>
 
 ---
 
@@ -1125,6 +1366,102 @@ end structural;
 
 </div>
 
+
+---
+
+### Application Example: Fire Alarm Panel
+
+A building has **4 zones**, each with a smoke detector $Z_i$ and a 4-bit temperature sensor $T_i$. The siren in a zone sounds when its detector is active **and** its temperature is above the limit $L$. Zone 3 has the highest priority.
+
+<img src="/lect_5_fire_alarm_panel.svg" class="rounded-lg bg-white p-2 w-180 mx-auto" alt="Fire Alarm Panel Block Diagram">
+<div class="text-center text-sm opacity-50">Figure 5-27: Fire Alarm Panel Block Diagram.</div>
+
+---
+
+### How the Blocks Work Together
+
+<div class="text-sm [&_td]:py-1 [&_th]:py-1">
+
+| Block | Job in the panel |
+|---|---|
+| **Priority Encoder** | Converts the detectors to a zone number $ID$, plus a $Valid$ flag |
+| **Multiplexer** | Picks the temperature reading of zone $ID$ |
+| **Comparator** | Checks whether that reading is above the limit $L$ |
+| **Demultiplexer** | Sends the $Fire$ signal to the siren of zone $ID$ |
+| **Decoder** | Shows $ID$ on a 7-segment display (blank if $V = 0$) |
+
+**Scenario:** $L = 9$, detectors $Z_3Z_2Z_1Z_0 = 0110$, temperatures $T_2 = 12$ and $T_1 = 5$.
+
+*   Zones 2 and 1 are active, so the encoder gives $ID = 10$ (zone 2) and $V = 1$.
+*   The MUX selects $T_2 = 12$, and $12 > 9$, so $Fire = 1$.
+*   The display shows **2** and only the siren in zone 2 sounds.
+
+> **Think:** what happens if $T_2 = 5$ and $T_1 = 12$? How would you improve the design?
+
+</div>
+
+---
+
+### VHDL Implementation of the Fire Alarm Panel
+
+<div class="grid grid-cols-2 gap-4" style="--slidev-code-font-size: 10px; --slidev-code-line-height: 15px">
+<div>
+
+**fire_alarm_panel.vhd**
+```vhdl {*}{maxHeight:'380px',lines:true}
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+entity fire_alarm_panel is
+    port (
+        Z : in  std_logic_vector(3 downto 0);
+        T0, T1, T2, T3 :
+            in  std_logic_vector(3 downto 0);
+        SEG   : out std_logic_vector(6 downto 0);
+        SIREN : out std_logic_vector(3 downto 0) );
+end fire_alarm_panel;
+
+architecture dataflow of fire_alarm_panel is
+    constant L : unsigned(3 downto 0) := "1001";
+    signal ID : std_logic_vector(1 downto 0);
+    signal T  : std_logic_vector(3 downto 0);
+    signal V, Fire : std_logic;
+begin
+```
+
+</div>
+<div>
+
+**(continued)**
+```vhdl {*}{maxHeight:'380px',lines:true,startLine:20}
+    -- Priority encoder
+    ID <= "11" when Z(3) = '1' else
+          "10" when Z(2) = '1' else
+          "01" when Z(1) = '1' else "00";
+    V  <= Z(3) or Z(2) or Z(1) or Z(0);
+    -- Multiplexer
+    with ID select
+        T <= T3 when "11", T2 when "10",
+             T1 when "01", T0 when others;
+    -- Comparator
+    Fire <= V when unsigned(T) > L else '0';
+    -- Demultiplexer
+    SIREN(0) <= Fire when ID = "00" else '0';
+    SIREN(1) <= Fire when ID = "01" else '0';
+    SIREN(2) <= Fire when ID = "10" else '0';
+    SIREN(3) <= Fire when ID = "11" else '0';
+    -- 7-segment decoder (abcdefg, active high)
+    SEG <= "0000000" when V = '0'   else
+           "1111110" when ID = "00" else
+           "0110000" when ID = "01" else
+           "1101101" when ID = "10" else
+           "1111001";
+end dataflow;
+```
+
+</div>
+</div>
 
 ---
 

@@ -1,0 +1,34 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{circuitikz}
+
+\begin{document}
+\begin{circuitikz}[>=latex]
+
+    % Multiplexer (sender) and demultiplexer (receiver)
+    \draw[thick, fill=blue!10] (0,0) -- (0,5) -- (2.4,4.2) -- (2.4,0.8) -- cycle;
+    \draw[thick, fill=green!12] (7.4,0.8) -- (7.4,4.2) -- (9.8,5) -- (9.8,0) -- cycle;
+    \node[align=center] at (1.4,2.5) {4-to-1\\MUX};
+    \node[align=center] at (8.4,2.5) {1-to-4\\DEMUX};
+
+    % Sources and destinations
+    \foreach \i/\n/\y in {0/A/4, 1/B/3, 2/C/2, 3/D/1} {
+        \draw[thick] (-1,\y) node[left] {Source $\n$} -- (0,\y);
+        \node[right, font=\footnotesize] at (0,\y) {$I_\i$};
+        \draw[thick] (9.8,\y) -- (10.8,\y) node[right] {Dest. $\n$};
+        \node[left, font=\footnotesize] at (9.8,\y) {$Y_\i$};
+    }
+
+    % Shared data line
+    \draw[ultra thick, red] (2.4,2.5) -- (7.4,2.5)
+        node[midway, above] {one shared data line};
+
+    % Select lines driven by one counter
+    \node[draw, thick, minimum width=2.4cm, minimum height=0.9cm, fill=gray!10]
+        (cnt) at (4.9,-1.3) {2-bit counter};
+    \draw[thick, ->] (cnt.west) -| (1.2,0.4);
+    \draw[thick, ->] (cnt.east) -| (8.6,0.4);
+    \node[above] at (2.3,-1.3) {$S_1 S_0$};
+    \node[above] at (7.5,-1.3) {$S_1 S_0$};
+
+\end{circuitikz}
+\end{document}

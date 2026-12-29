@@ -1,45 +1,59 @@
-\documentclass[border=10pt]{standalone}
+% Even parity: message 101 is sent, noise flips y, the checker detects it
+\documentclass[border=8pt]{standalone}
 \usepackage{tikz}
-\usetikzlibrary{shapes, arrows.meta, positioning, shadows, decorations.pathmorphing, calc}
+\usetikzlibrary{arrows.meta}
 
 \begin{document}
+\begin{tikzpicture}[font=\large,
+    blk/.style={draw, thick, fill=blue!10, rounded corners=4pt, align=center},
+    wire/.style={line width=1pt, -{Latex[length=2.5mm]}},
+    bit/.style={draw, fill=white, rounded corners=2pt, inner sep=3pt, font=\large\bfseries},
+    bad/.style={bit, draw=red, fill=red!15, text=red, line width=1.2pt},
+    head/.style={font=\large\bfseries}]
 
-\begin{tikzpicture}[
-    auto,
-    node distance = 3cm,
-    block/.style = {draw, rectangle, minimum height=3em, minimum width=6em, align=center, fill=white, drop shadow},
-    sum/.style = {draw, circle, node distance=1cm},
-    input/.style = {coordinate},
-    output/.style = {coordinate},
-    line/.style = {-Latex, thick},
-    jagged/.style = {decorate, decoration={zigzag, segment length=4pt, amplitude=2pt, post=lineto, post length=5pt}}
-]
+    % Channel background
+    \fill[gray!12, rounded corners=6pt] (6.0,-1.2) rectangle (9.6,3.9);
+    \node[head] at (7.8,-0.75) {Channel};
+    \node[head] at (2.7,4.5) {Sender};
+    \node[head] at (12.8,4.5) {Receiver};
 
-    % Nodes
-    \node [block] (source) {Message Source};
-    \node [block, right=of source] (encoder) {Parity\\Generator};
-    \node [block, right=of encoder] (channel) {Channel};
-    \node [block, right=of channel] (decoder) {Parity\\Checker};
-    \node [coordinate, right=of decoder] (sink) {};
+    % Data lines x, y, z run straight from sender to checker
+    \foreach \name/\y in {x/3, y/2, z/1} {
+        \draw[wire] (0,\y) node[left] {$\name$} -- (11.4,\y);
+    }
 
-    % Noise
-    \node [cloud, draw, cloud puffs=10, cloud puff arc=120, aspect=2, inner sep=0, above=of channel, fill=gray!10, minimum width=3cm, minimum height=1.5cm] (noise) {Noise};
+    % Parity generator taps the data and adds P
+    \node[blk, minimum width=3cm, minimum height=1.3cm] (gen) at (2.7,-0.4)
+        {Parity Generator\\$P = x \oplus y \oplus z$};
+    \foreach \x/\y in {1.8/3, 2.4/2, 3.0/1} {
+        \fill (\x,\y) circle (2pt);
+        \draw[wire] (\x,\y) -- (\x,0.25);
+    }
+    \draw[wire] (gen.east) -- (5.0,-0.4) -- (5.0,0) -- (11.4,0);
+    \node[above] at (4.5,-0.4) {$P$};
 
-    % Edges
-    \draw [line] (source) -- node [midway, align=center] {Data Bits\\($x,y,z$)} (encoder);
-    \draw [line] (encoder) -- node [midway, align=center] {Data Bits +\\Parity Bit ($P$)} (channel);
-    \draw [line] (channel) -- node [midway, align=center] {Received Bits} (decoder);
-    
-    % Noise Interference
-    \draw [-Latex, thick, jagged, red] (noise) -- (channel.north);
+    % Bits sent and received
+    \foreach \b/\y in {1/3, 0/2, 1/1, 0/0} {\node[bit] at (5.4,\y) {\b};}
+    \node[bit] at (10.3,3) {1};
+    \node[bad] at (10.3,2) {1};
+    \node[bit] at (10.3,1) {1};
+    \node[bit] at (10.3,0) {0};
 
-    % Output edges from decoder
-    \draw [line] (decoder.east) -- ++(0.5,0) coordinate (split);
-    \draw [line] (split) |- ++(1,0.5) node [right] (vdata) {Valid Data};
-    \node [circle, fill=green, draw=black!50, inner sep=3pt, right=0.2cm of vdata] (green_dot) {};
-    \draw [line] (split) |- ++(1,-0.5) node [right] (err) {Error Flag};
-    \node [circle, fill=red, draw=black!50, inner sep=3pt, below=0.65cm of green_dot] (red_dot) {};
+    % Noise flips y
+    \node[font=\large\bfseries, red] at (7.8,3.45) {Noise};
+    \draw[red, line width=1.6pt, -{Latex[length=3mm]}]
+        (7.9,3.2) -- (7.55,2.65) -- (8.0,2.65) -- (7.7,2.05);
+    \node[red, font=\normalsize] at (7.8,1.55) {$0 \rightarrow 1$};
+
+    % Checker
+    \node[blk, minimum width=2.8cm, minimum height=4cm] (chk) at (12.8,1.5)
+        {Parity\\Checker\\[6pt]$C = x \oplus y$\\$\oplus z \oplus P$};
+    \draw[wire] (chk.east) -- ++(1.2,0) node[above, midway] {$C$}
+        node[bad, right] {1: Error!};
+
+    % What the receiver sees
+    \node[font=\normalsize] at (5.4,-1.75) {sent \textbf{1010}: two 1s (even)};
+    \node[font=\normalsize, red] at (10.3,-1.75) {received \textbf{1110}: three 1s (odd)};
 
 \end{tikzpicture}
-
 \end{document}

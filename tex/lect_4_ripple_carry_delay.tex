@@ -1,54 +1,140 @@
-\documentclass[border=10pt]{standalone}
-\usepackage{circuitikz}
+% Gate-level critical path of a 4-bit ripple-carry adder (1111 + 0001)
+\documentclass[border=8pt]{standalone}
 \usepackage{tikz}
-\usetikzlibrary{positioning, arrows.meta, calc}
-
 \begin{document}
-
-\begin{tikzpicture}[
-    fa/.style={draw, thick, rectangle, minimum width=1.5cm, minimum height=2cm, fill=white},
-    prop/.style={->, >=Latex, draw=red, line width=1.5pt,dashed},
-    label/.style={font=\sffamily\small}
-]
-
-    % Full Adders (Right to Left: LSB to MSB)
-    \node[fa] (fa0) at (0,0) {FA$_0$};
-    \node[fa] (fa1) at (-3,0) {FA$_1$};
-    \node[fa] (fa2) at (-6,0) {FA$_2$};
-    \node[fa] (fa3) at (-9,0) {FA$_3$};
-
-    % Inputs (A=1111, B=0001)
-    \foreach \i/\a/\b in {0/1/1, 1/1/0, 2/1/0, 3/1/0} {
-        \node[above=0.5cm of fa\i.north, xshift=-0.5cm,] (a\i) {A$_{\i}$=\textbf{\a}};
-        \node[above=0.5cm of fa\i.north, xshift=0.5cm] (b\i) {B$_{\i}$=\textbf{\b}};
-        \draw[thick, ->] (a\i.south) -- ([xshift=-0.5cm]fa\i.north);
-        \draw[thick, ->] (b\i.south) -- ([xshift=0.5cm]fa\i.north);
-        
-        \node[below=0.5cm of fa\i.south] (s\i) {S$_{\i}$};
-        \draw[thick, ->] (fa\i.south) -- (s\i.north);
-    }
-    
-    % Carry Chain
-    \draw[thick, ->] ([xshift=1cm]fa0.east) node[right]{$C_{in}$=0} -- (fa0.east);
-    \draw[thick, ->] (fa0.west) -- (fa1.east) node[midway, below, font=\scriptsize] {$C_1$};
-    \draw[thick, ->] (fa1.west) -- (fa2.east) node[midway, below, font=\scriptsize] {$C_2$};
-    \draw[thick, ->] (fa2.west) -- (fa3.east) node[midway, below, font=\scriptsize] {$C_3$};
-    \draw[thick, ->] (fa3.west) -- ([xshift=-1cm]fa3.west) node[left]{$C_{out}$=1};
-
-    % Propagation Path (Red Zig-Zag or Straight line)
-    % We want to visualize the flow FROM Cin to Cout passing through logic
-    % Bending the line inside the FAs to avoid the text
-    \draw[prop, rounded corners=3pt] 
-        ([xshift=0.8cm]fa0.east) -- (fa0.east) -- ([yshift=-0.6cm]fa0.center) -- (fa0.west) -- 
-        (fa1.east) -- ([yshift=-0.6cm]fa1.center) -- (fa1.west) -- 
-        (fa2.east) -- ([yshift=-0.6cm]fa2.center) -- (fa2.west) -- 
-        (fa3.east) -- ([yshift=-0.6cm]fa3.center) -- (fa3.west) -- 
-        ([xshift=-0.8cm]fa3.west);
-
-    % Delay Label
-    \node[red, font=\bfseries\sffamily, align=center] at (-4.5, -2.4) {Critical Path Delay $\approx 2n \times \tau_{gate}$};
-    \draw[red, dashed] (-9, -1.2) -- (-9, -2) -- (0, -2) -- (0, -1.2);
-
+\begin{tikzpicture}[font=\large,
+    wire/.style={line width=0.8pt},
+    hot/.style={red, line width=2.2pt},
+    gate/.style={line width=1pt, fill=white},
+    hotgate/.style={red, line width=1.8pt, fill=red!15},
+    stage/.style={dashed, gray, fill=blue!4, rounded corners=4pt},
+    time/.style={red, draw=red, fill=white, rounded corners=2pt, inner sep=2pt, font=\bfseries}]
+\draw[stage] (-0.05,-1.65) rectangle (5.05,3.9);
+\draw[stage] (5.3500000000000005,-1.65) rectangle (10.45,3.9);
+\draw[stage] (10.75,-1.65) rectangle (15.850000000000001,3.9);
+\draw[stage] (16.150000000000002,-1.65) rectangle (21.250000000000004,3.9);
+\node[font=\bfseries] at (3.6,3.45) {FA$_0$};
+\node[above] at (0.35,4.2) {$A_0{=}1$};
+\node[above] at (1.45,4.2) {$B_0{=}1$};
+\draw[wire] (0.35,4.20) -- (0.35,3.15) -- (1.50,3.15);
+\draw[wire] (0.80,4.20) -- (0.80,2.85) -- (1.50,2.85);
+\draw[hot] (0.35,3.15) -- (0.35,1.95) -- (1.40,1.95);
+\draw[hot] (0.80,2.85) -- (0.80,1.65) -- (1.40,1.65);
+\draw[hot] (0.35,4.20) -- (0.35,3.15);
+\draw[hot] (0.80,4.20) -- (0.80,2.85);
+\fill[red] (0.35,3.15) circle (2pt);
+\fill[red] (0.80,2.85) circle (2pt);
+\draw[gate] (1.4,3.38) .. controls (1.7999999999999998,3.38) and (2.05,3.2) .. (2.2,3.0) .. controls (2.05,2.8) and (1.7999999999999998,2.62) .. (1.4,2.62) .. controls (1.5999999999999999,2.85) and (1.5999999999999999,3.15) .. cycle;
+\draw[wire, fill=none] (1.27,2.62) .. controls (1.47,2.85) and (1.47,3.15) .. (1.27,3.38);
+\draw[hotgate] (1.4,2.18) -- (1.7999999999999998,2.18) arc (90:-90:0.38) -- (1.4,1.42) -- cycle;
+\draw[hot] (2.18,1.80) -- (3.95,1.80) -- (3.95,1.10) -- (4.20,1.10);
+\draw[wire] (2.20,3.00) -- (2.60,3.00) -- (2.60,-0.65) -- (3.00,-0.65);
+\draw[wire] (2.60,0.80) -- (2.90,0.80);
+\fill[black] (2.60,0.80) circle (2pt);
+\node[right, font=\small] at (2.6,2.45) {$P_0$};
+\node[above, font=\small] at (3.5,1.8) {$G_0$};
+\draw[gate] (2.9,0.98) -- (3.3,0.98) arc (90:-90:0.38) -- (2.9,0.21999999999999997) -- cycle;
+\draw[wire] (3.68,0.60) -- (3.90,0.60) -- (3.90,0.70) -- (4.20,0.70);
+\draw[hotgate] (4.1,1.28) .. controls (4.5,1.28) and (4.75,1.1) .. (4.8999999999999995,0.9) .. controls (4.75,0.7) and (4.5,0.52) .. (4.1,0.52) .. controls (4.3,0.75) and (4.3,1.05) .. cycle;
+\draw[wire] (2.25,0.40) -- (2.25,-0.95) -- (3.00,-0.95);
+\draw[gate] (2.9,-0.42000000000000004) .. controls (3.3,-0.42000000000000004) and (3.55,-0.6000000000000001) .. (3.7,-0.8) .. controls (3.55,-1.0) and (3.3,-1.1800000000000002) .. (2.9,-1.1800000000000002) .. controls (3.1,-0.9500000000000001) and (3.1,-0.65) .. cycle;
+\draw[wire, fill=none] (2.77,-1.1800000000000002) .. controls (2.9699999999999998,-0.9500000000000001) and (2.9699999999999998,-0.65) .. (2.77,-0.42000000000000004);
+\draw[wire] (3.70,-0.80) -- (4.30,-0.80) -- (4.30,-2.00);
+\node[below, align=center] at (4.3,-2.0) {$S_0{=}0$\\ \small ready at $2\tau$};
+\draw[hot] (4.90,0.90) -- (5.25,0.90) -- (5.25,0.40) -- (8.30,0.40);
+\node[time] at (5.6,1.35) {$C_1$: $2\tau$};
+\node[font=\bfseries] at (9.0,3.45) {FA$_1$};
+\node[above] at (5.75,4.2) {$A_1{=}1$};
+\node[above] at (6.8500000000000005,4.2) {$B_1{=}0$};
+\draw[wire] (5.75,4.20) -- (5.75,3.15) -- (6.90,3.15);
+\draw[wire] (6.20,4.20) -- (6.20,2.85) -- (6.90,2.85);
+\draw[wire] (5.75,3.15) -- (5.75,1.95) -- (6.80,1.95);
+\draw[wire] (6.20,2.85) -- (6.20,1.65) -- (6.80,1.65);
+\fill[black] (5.75,3.15) circle (2pt);
+\fill[black] (6.20,2.85) circle (2pt);
+\draw[gate] (6.800000000000001,3.38) .. controls (7.200000000000001,3.38) and (7.450000000000001,3.2) .. (7.6000000000000005,3.0) .. controls (7.450000000000001,2.8) and (7.200000000000001,2.62) .. (6.800000000000001,2.62) .. controls (7.000000000000001,2.85) and (7.000000000000001,3.15) .. cycle;
+\draw[wire, fill=none] (6.670000000000001,2.62) .. controls (6.870000000000001,2.85) and (6.870000000000001,3.15) .. (6.670000000000001,3.38);
+\draw[gate] (6.800000000000001,2.18) -- (7.200000000000001,2.18) arc (90:-90:0.38) -- (6.800000000000001,1.42) -- cycle;
+\draw[wire] (7.58,1.80) -- (9.35,1.80) -- (9.35,1.10) -- (9.60,1.10);
+\draw[wire] (7.60,3.00) -- (8.00,3.00) -- (8.00,-0.65) -- (8.40,-0.65);
+\draw[wire] (8.00,0.80) -- (8.30,0.80);
+\fill[black] (8.00,0.80) circle (2pt);
+\node[right, font=\small] at (8.0,2.45) {$P_1$};
+\node[above, font=\small] at (8.9,1.8) {$G_1$};
+\draw[hotgate] (8.3,0.98) -- (8.700000000000001,0.98) arc (90:-90:0.38) -- (8.3,0.21999999999999997) -- cycle;
+\draw[hot] (9.08,0.60) -- (9.30,0.60) -- (9.30,0.70) -- (9.60,0.70);
+\draw[hotgate] (9.5,1.28) .. controls (9.9,1.28) and (10.15,1.1) .. (10.3,0.9) .. controls (10.15,0.7) and (9.9,0.52) .. (9.5,0.52) .. controls (9.7,0.75) and (9.7,1.05) .. cycle;
+\draw[wire] (7.65,0.40) -- (7.65,-0.95) -- (8.40,-0.95);
+\draw[gate] (8.3,-0.42000000000000004) .. controls (8.700000000000001,-0.42000000000000004) and (8.950000000000001,-0.6000000000000001) .. (9.100000000000001,-0.8) .. controls (8.950000000000001,-1.0) and (8.700000000000001,-1.1800000000000002) .. (8.3,-1.1800000000000002) .. controls (8.5,-0.9500000000000001) and (8.5,-0.65) .. cycle;
+\draw[wire, fill=none] (8.17,-1.1800000000000002) .. controls (8.370000000000001,-0.9500000000000001) and (8.370000000000001,-0.65) .. (8.17,-0.42000000000000004);
+\draw[wire] (9.10,-0.80) -- (9.70,-0.80) -- (9.70,-2.00);
+\node[below, align=center] at (9.7,-2.0) {$S_1{=}0$\\ \small ready at $3\tau$};
+\draw[hot] (10.30,0.90) -- (10.65,0.90) -- (10.65,0.40) -- (13.70,0.40);
+\node[time] at (11.0,1.35) {$C_2$: $4\tau$};
+\fill[red] (7.65,0.40) circle (2pt);
+\node[font=\bfseries] at (14.4,3.45) {FA$_2$};
+\node[above] at (11.15,4.2) {$A_2{=}1$};
+\node[above] at (12.25,4.2) {$B_2{=}0$};
+\draw[wire] (11.15,4.20) -- (11.15,3.15) -- (12.30,3.15);
+\draw[wire] (11.60,4.20) -- (11.60,2.85) -- (12.30,2.85);
+\draw[wire] (11.15,3.15) -- (11.15,1.95) -- (12.20,1.95);
+\draw[wire] (11.60,2.85) -- (11.60,1.65) -- (12.20,1.65);
+\fill[black] (11.15,3.15) circle (2pt);
+\fill[black] (11.60,2.85) circle (2pt);
+\draw[gate] (12.200000000000001,3.38) .. controls (12.600000000000001,3.38) and (12.850000000000001,3.2) .. (13.000000000000002,3.0) .. controls (12.850000000000001,2.8) and (12.600000000000001,2.62) .. (12.200000000000001,2.62) .. controls (12.4,2.85) and (12.4,3.15) .. cycle;
+\draw[wire, fill=none] (12.07,2.62) .. controls (12.270000000000001,2.85) and (12.270000000000001,3.15) .. (12.07,3.38);
+\draw[gate] (12.200000000000001,2.18) -- (12.600000000000001,2.18) arc (90:-90:0.38) -- (12.200000000000001,1.42) -- cycle;
+\draw[wire] (12.98,1.80) -- (14.75,1.80) -- (14.75,1.10) -- (15.00,1.10);
+\draw[wire] (13.00,3.00) -- (13.40,3.00) -- (13.40,-0.65) -- (13.80,-0.65);
+\draw[wire] (13.40,0.80) -- (13.70,0.80);
+\fill[black] (13.40,0.80) circle (2pt);
+\node[right, font=\small] at (13.4,2.45) {$P_2$};
+\node[above, font=\small] at (14.3,1.8) {$G_2$};
+\draw[hotgate] (13.700000000000001,0.98) -- (14.100000000000001,0.98) arc (90:-90:0.38) -- (13.700000000000001,0.21999999999999997) -- cycle;
+\draw[hot] (14.48,0.60) -- (14.70,0.60) -- (14.70,0.70) -- (15.00,0.70);
+\draw[hotgate] (14.9,1.28) .. controls (15.3,1.28) and (15.55,1.1) .. (15.700000000000001,0.9) .. controls (15.55,0.7) and (15.3,0.52) .. (14.9,0.52) .. controls (15.1,0.75) and (15.1,1.05) .. cycle;
+\draw[wire] (13.05,0.40) -- (13.05,-0.95) -- (13.80,-0.95);
+\draw[gate] (13.700000000000001,-0.42000000000000004) .. controls (14.100000000000001,-0.42000000000000004) and (14.350000000000001,-0.6000000000000001) .. (14.500000000000002,-0.8) .. controls (14.350000000000001,-1.0) and (14.100000000000001,-1.1800000000000002) .. (13.700000000000001,-1.1800000000000002) .. controls (13.9,-0.9500000000000001) and (13.9,-0.65) .. cycle;
+\draw[wire, fill=none] (13.57,-1.1800000000000002) .. controls (13.770000000000001,-0.9500000000000001) and (13.770000000000001,-0.65) .. (13.57,-0.42000000000000004);
+\draw[wire] (14.50,-0.80) -- (15.10,-0.80) -- (15.10,-2.00);
+\node[below, align=center] at (15.100000000000001,-2.0) {$S_2{=}0$\\ \small ready at $5\tau$};
+\draw[hot] (15.70,0.90) -- (16.05,0.90) -- (16.05,0.40) -- (19.10,0.40);
+\node[time] at (16.4,1.35) {$C_3$: $6\tau$};
+\fill[red] (13.05,0.40) circle (2pt);
+\node[font=\bfseries] at (19.800000000000004,3.45) {FA$_3$};
+\node[above] at (16.550000000000004,4.2) {$A_3{=}1$};
+\node[above] at (17.650000000000002,4.2) {$B_3{=}0$};
+\draw[wire] (16.55,4.20) -- (16.55,3.15) -- (17.70,3.15);
+\draw[wire] (17.00,4.20) -- (17.00,2.85) -- (17.70,2.85);
+\draw[wire] (16.55,3.15) -- (16.55,1.95) -- (17.60,1.95);
+\draw[wire] (17.00,2.85) -- (17.00,1.65) -- (17.60,1.65);
+\fill[black] (16.55,3.15) circle (2pt);
+\fill[black] (17.00,2.85) circle (2pt);
+\draw[gate] (17.6,3.38) .. controls (18.0,3.38) and (18.25,3.2) .. (18.400000000000002,3.0) .. controls (18.25,2.8) and (18.0,2.62) .. (17.6,2.62) .. controls (17.8,2.85) and (17.8,3.15) .. cycle;
+\draw[wire, fill=none] (17.470000000000002,2.62) .. controls (17.67,2.85) and (17.67,3.15) .. (17.470000000000002,3.38);
+\draw[gate] (17.6,2.18) -- (18.0,2.18) arc (90:-90:0.38) -- (17.6,1.42) -- cycle;
+\draw[wire] (18.38,1.80) -- (20.15,1.80) -- (20.15,1.10) -- (20.40,1.10);
+\draw[wire] (18.40,3.00) -- (18.80,3.00) -- (18.80,-0.65) -- (19.20,-0.65);
+\draw[wire] (18.80,0.80) -- (19.10,0.80);
+\fill[black] (18.80,0.80) circle (2pt);
+\node[right, font=\small] at (18.800000000000004,2.45) {$P_3$};
+\node[above, font=\small] at (19.700000000000003,1.8) {$G_3$};
+\draw[hotgate] (19.1,0.98) -- (19.5,0.98) arc (90:-90:0.38) -- (19.1,0.21999999999999997) -- cycle;
+\draw[hot] (19.88,0.60) -- (20.10,0.60) -- (20.10,0.70) -- (20.40,0.70);
+\draw[hotgate] (20.300000000000004,1.28) .. controls (20.700000000000003,1.28) and (20.950000000000003,1.1) .. (21.100000000000005,0.9) .. controls (20.950000000000003,0.7) and (20.700000000000003,0.52) .. (20.300000000000004,0.52) .. controls (20.500000000000004,0.75) and (20.500000000000004,1.05) .. cycle;
+\draw[wire] (18.45,0.40) -- (18.45,-0.95) -- (19.20,-0.95);
+\draw[gate] (19.1,-0.42000000000000004) .. controls (19.5,-0.42000000000000004) and (19.75,-0.6000000000000001) .. (19.900000000000002,-0.8) .. controls (19.75,-1.0) and (19.5,-1.1800000000000002) .. (19.1,-1.1800000000000002) .. controls (19.3,-0.9500000000000001) and (19.3,-0.65) .. cycle;
+\draw[wire, fill=none] (18.970000000000002,-1.1800000000000002) .. controls (19.17,-0.9500000000000001) and (19.17,-0.65) .. (18.970000000000002,-0.42000000000000004);
+\draw[wire] (19.90,-0.80) -- (20.50,-0.80) -- (20.50,-2.00);
+\node[below, align=center] at (20.500000000000004,-2.0) {$S_3{=}0$\\ \small ready at $7\tau$};
+\draw[hot] (21.10,0.90) -- (21.80,0.90);
+\node[right, align=left] at (21.800000000000004,0.9) {$C_{out}{=}1$};
+\node[time] at (22.500000000000004,1.55) {$8\tau$};
+\fill[red] (18.45,0.40) circle (2pt);
+\draw[wire] (-0.80,0.40) -- (2.90,0.40);
+\draw[wire] (2.25,0.40) -- (2.25,-0.95) -- (3.00,-0.95);
+\fill[black] (2.25,0.40) circle (2pt);
+\node[left] at (-0.8,0.4) {$C_{in}{=}0$};
+\node[red, font=\large\bfseries] at (10.8,-3.45) {Critical path: $2\tau$ per stage, so $C_{out}$ is ready after $2n\tau = 8\tau$ ($\tau$ = one gate delay)};
 \end{tikzpicture}
-
 \end{document}

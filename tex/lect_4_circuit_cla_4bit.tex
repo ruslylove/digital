@@ -1,61 +1,125 @@
-\documentclass[border=10pt]{standalone}
-\usepackage[american]{circuitikz}
-
+% 4-bit carry lookahead adder with the PG and Sum gates shown
+\documentclass[border=8pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 \begin{document}
-\begin{circuitikz}
-    \ctikzset{logic ports=ieee}
-    \tikzset{bus/.style={line width=1.2pt}}
-
-    % --- Main Blocks ---
-    \node[draw, rectangle, minimum width=2.5cm, minimum height=4cm] (pg_logic) at (0, 2) {};
-    \node at (pg_logic.center) [align=center] {Propagate \& \\ Generate \\ Logic};
-    \node at (pg_logic.west) [yshift=+0.5cm] (Ain){};
-    \node at (pg_logic.west) [yshift=-0.5cm] (B_in){};
-    \node at (pg_logic.east) [yshift=+1.5cm] (Pbus){};
-    \node at (pg_logic.east) [yshift=+1cm] (Gbus){};
-
-
-
-    \node[draw, rectangle, minimum width=2.5cm, minimum height=2cm] (cla_logic) at (4, 1) {Carry Lookahead Logic};
-    \node at (cla_logic.north) [xshift=-1.5cm] (CLA_Gbus){};
-    \node at (cla_logic.south east) [yshift=+1.0cm] (Cbus){};
-    \node at (cla_logic.south) [xshift=-1.0cm] (Cin){};
-    \node at (cla_logic.south) [xshift=1.0cm] (C_out){};
-
-    \node[draw, rectangle, minimum width=2.5cm, minimum height=4cm] (sum_logic) at (8.5, 2) {};
-    \node at (sum_logic.center) [align=center] {Sum \\ Logic};
-    \node at (sum_logic.west) [yshift=+1.5cm] (Sum_Pbus){};
-    \node at (sum_logic.south west) [yshift=+1cm] (Sum_Cbus){};
-
-    % --- Inputs to P&G Logic ---
-    \draw[bus] (pg_logic.north west |- Ain) -- ++(-1,0) node[left] {$A_{3..0}$};
-    %\node at (pg_logic.north west |- Ain) [xshift=-0.2cm, yshift=0cm] {/}; 
-    %\node at (pg_logic.north west |- Ain) [xshift=-0.3cm, yshift=0.2cm] {4};
-    \draw[bus] (pg_logic.west |- B_in) -- ++(-1,0) node[left] {$B_{3..0}$};
-    %\node at (pg_logic.south west) [xshift=0.2cm, yshift=0.2cm] {/}; \node at (pg_logic.south west) [xshift=0.1cm, yshift=0.4cm] {4};
-
-    % --- P&G outputs to other blocks ---
-    % P bus
-    \draw[bus] (pg_logic.east |- Pbus) -- (sum_logic.west |- Sum_Pbus) node[midway, above] {$P_{3..0}$};
-    %\node at (pg_logic.east |- pg_logic.north) [xshift=-0.2cm, yshift=-0.2cm] {/}; \node at (pg_logic.east |- pg_logic.north) [xshift=-0.3cm, yshift=-0.4cm] {4};
-   \draw (pg_logic.east |- Pbus) -- ++(2.5,0) coordinate (p_tap);
-    \draw[bus] (p_tap) -| (cla_logic.north);
-
-    % G bus
-    \draw[bus] (pg_logic.east |- Gbus) -| (cla_logic.north -| CLA_Gbus) node[midway, right] {$G_{3..0}$};
-    %\node at (pg_logic.east |- pg_logic.south) [xshift=-0.2cm, yshift=0.2cm] {/}; \node at (pg_logic.east |- pg_logic.south) [xshift=-0.3cm, yshift=0.4cm] {4};
-
-    % --- CLA Logic connections ---
-    \draw (cla_logic.south -| Cin) |- ++(-5,-0.5) node[left] {$C_{in}(C_0)$};
-    \draw (cla_logic.south -| C_out) |- ++(+5.6,-0.5) node[right] {$C_{out}(C_4)$};
-    \draw[bus] (cla_logic.south east |- Cbus) -- ++(0.5,0) coordinate (c_bus);
-  %  \node at (cla_logic.east) [xshift=-0.2cm, yshift=0.2cm] {/}; \node at (cla_logic.east) [xshift=-0.3cm, yshift=0.4cm] {4};
-    \node at (c_bus) [above] {$C_{3..0}$};
-    \draw[bus] (c_bus) |- (sum_logic.west |- Sum_Cbus);
-
-    % --- Final Sum Output ---
-    \draw[bus] (sum_logic.east) -- ++(1,0) node[right] {$S_{3..0}$};
- %   \node at (sum_logic.east) [xshift=-0.2cm, yshift=-0.2cm] {/}; \node at (sum_logic.east) [xshift=-0.3cm, yshift=-0.4cm] {4};
-
-\end{circuitikz}
+\begin{tikzpicture}[font=\Large,
+    wire/.style={line width=0.9pt},
+    p/.style={blue!70!black, line width=1pt},
+    g/.style={green!45!black, line width=1pt},
+    c/.style={red, line width=1pt},
+    arr/.style={-{Latex[length=2.2mm]}},
+    gate/.style={line width=0.9pt, fill=white},
+    blk/.style={draw, thick, dashed, blue!60!black, fill=blue!6, rounded corners=4pt},
+    cla/.style={draw, thick, fill=red!6, rounded corners=4pt},
+    head/.style={font=\large\bfseries}]
+\draw[blk] (0,1.15) rectangle (3.6,-6.05);
+\draw[blk] (12.6,1.15) rectangle (15.4,-6.05);
+\draw[cla] (3.3,-6.4) rectangle (13.5,-9.2);
+\node[head] at (1.8,1.6) {PG Logic ($1\tau$)};
+\node[head] at (14.0,1.6) {Sum Logic ($1\tau$)};
+\draw[wire] (-0.80,0.52) -- (1.75,0.52);
+\draw[wire] (-0.80,0.28) -- (1.75,0.28);
+\node[left] at (-0.8,0.62) {$A_0$};
+\node[left] at (-0.8,0.14) {$B_0$};
+\draw[wire] (0.60,0.52) -- (0.60,-0.28) -- (1.65,-0.28);
+\fill[black] (0.60,0.52) circle (2pt);
+\draw[wire] (1.00,0.28) -- (1.00,-0.52) -- (1.65,-0.52);
+\fill[black] (1.00,0.28) circle (2pt);
+\draw[gate] (1.65,0.72) .. controls (2.0,0.72) and (2.25,0.57) .. (2.4,0.40) .. controls (2.25,0.23) and (2.0,0.08) .. (1.65,0.08) .. controls (1.8299999999999998,0.28) and (1.8299999999999998,0.52) .. cycle;
+\draw[line width=0.9pt] (1.53,0.08) .. controls (1.71,0.28) and (1.71,0.52) .. (1.53,0.72);
+\draw[gate] (1.65,-0.10) -- (2.0,-0.10) arc (90:-90:0.3) -- (1.65,-0.70) -- cycle;
+\draw[p] (2.40,0.40) -- (12.95,0.40);
+\draw[p, arr] (7.70,0.40) -- (7.70,-6.40);
+\fill[blue!70!black] (7.70,0.40) circle (2pt);
+\draw[g, arr] (2.30,-0.40) -- (7.20,-0.40) -- (7.20,-6.40);
+\node[above, blue!70!black] at (4.0,0.34) {$P_0$};
+\node[above, green!45!black] at (3.05,-0.46) {$G_0$};
+\draw[c, arr] (9.30,-6.40) -- (9.30,0.10) -- (12.95,0.10);
+\node[below, red] at (12.2,0.14) {$C_0$};
+\draw[gate] (12.95,0.57) .. controls (13.299999999999999,0.57) and (13.549999999999999,0.42) .. (13.7,0.25) .. controls (13.549999999999999,0.08) and (13.299999999999999,-0.07) .. (12.95,-0.07) .. controls (13.129999999999999,0.13) and (13.129999999999999,0.37) .. cycle;
+\draw[line width=0.9pt] (12.83,-0.07) .. controls (13.01,0.13) and (13.01,0.37) .. (12.83,0.57);
+\draw[wire, arr] (13.70,0.25) -- (16.20,0.25);
+\node[right] at (16.2,0.25) {$S_0$};
+\draw[wire] (-0.80,-1.23) -- (1.75,-1.23);
+\draw[wire] (-0.80,-1.47) -- (1.75,-1.47);
+\node[left] at (-0.8,-1.13) {$A_1$};
+\node[left] at (-0.8,-1.61) {$B_1$};
+\draw[wire] (0.60,-1.23) -- (0.60,-2.03) -- (1.65,-2.03);
+\fill[black] (0.60,-1.23) circle (2pt);
+\draw[wire] (1.00,-1.47) -- (1.00,-2.27) -- (1.65,-2.27);
+\fill[black] (1.00,-1.47) circle (2pt);
+\draw[gate] (1.65,-1.03) .. controls (2.0,-1.03) and (2.25,-1.18) .. (2.4,-1.35) .. controls (2.25,-1.52) and (2.0,-1.67) .. (1.65,-1.67) .. controls (1.8299999999999998,-1.47) and (1.8299999999999998,-1.23) .. cycle;
+\draw[line width=0.9pt] (1.53,-1.67) .. controls (1.71,-1.47) and (1.71,-1.23) .. (1.53,-1.03);
+\draw[gate] (1.65,-1.85) -- (2.0,-1.85) arc (90:-90:0.3) -- (1.65,-2.45) -- cycle;
+\draw[p] (2.40,-1.35) -- (12.95,-1.35);
+\draw[p, arr] (6.70,-1.35) -- (6.70,-6.40);
+\fill[blue!70!black] (6.70,-1.35) circle (2pt);
+\draw[g, arr] (2.30,-2.15) -- (6.20,-2.15) -- (6.20,-6.40);
+\node[above, blue!70!black] at (4.0,-1.41) {$P_1$};
+\node[above, green!45!black] at (3.05,-2.21) {$G_1$};
+\draw[c, arr] (10.05,-6.40) -- (10.05,-1.65) -- (12.95,-1.65);
+\node[below, red] at (12.2,-1.61) {$C_1$};
+\draw[gate] (12.95,-1.18) .. controls (13.299999999999999,-1.18) and (13.549999999999999,-1.33) .. (13.7,-1.50) .. controls (13.549999999999999,-1.67) and (13.299999999999999,-1.82) .. (12.95,-1.82) .. controls (13.129999999999999,-1.62) and (13.129999999999999,-1.38) .. cycle;
+\draw[line width=0.9pt] (12.83,-1.82) .. controls (13.01,-1.62) and (13.01,-1.38) .. (12.83,-1.18);
+\draw[wire, arr] (13.70,-1.50) -- (16.20,-1.50);
+\node[right] at (16.2,-1.50) {$S_1$};
+\draw[wire] (-0.80,-2.98) -- (1.75,-2.98);
+\draw[wire] (-0.80,-3.22) -- (1.75,-3.22);
+\node[left] at (-0.8,-2.88) {$A_2$};
+\node[left] at (-0.8,-3.36) {$B_2$};
+\draw[wire] (0.60,-2.98) -- (0.60,-3.78) -- (1.65,-3.78);
+\fill[black] (0.60,-2.98) circle (2pt);
+\draw[wire] (1.00,-3.22) -- (1.00,-4.02) -- (1.65,-4.02);
+\fill[black] (1.00,-3.22) circle (2pt);
+\draw[gate] (1.65,-2.78) .. controls (2.0,-2.78) and (2.25,-2.93) .. (2.4,-3.10) .. controls (2.25,-3.27) and (2.0,-3.42) .. (1.65,-3.42) .. controls (1.8299999999999998,-3.22) and (1.8299999999999998,-2.98) .. cycle;
+\draw[line width=0.9pt] (1.53,-3.42) .. controls (1.71,-3.22) and (1.71,-2.98) .. (1.53,-2.78);
+\draw[gate] (1.65,-3.60) -- (2.0,-3.60) arc (90:-90:0.3) -- (1.65,-4.20) -- cycle;
+\draw[p] (2.40,-3.10) -- (12.95,-3.10);
+\draw[p, arr] (5.70,-3.10) -- (5.70,-6.40);
+\fill[blue!70!black] (5.70,-3.10) circle (2pt);
+\draw[g, arr] (2.30,-3.90) -- (5.20,-3.90) -- (5.20,-6.40);
+\node[above, blue!70!black] at (4.0,-3.16) {$P_2$};
+\node[above, green!45!black] at (3.05,-3.96) {$G_2$};
+\draw[c, arr] (10.80,-6.40) -- (10.80,-3.40) -- (12.95,-3.40);
+\node[below, red] at (12.2,-3.36) {$C_2$};
+\draw[gate] (12.95,-2.93) .. controls (13.299999999999999,-2.93) and (13.549999999999999,-3.08) .. (13.7,-3.25) .. controls (13.549999999999999,-3.42) and (13.299999999999999,-3.57) .. (12.95,-3.57) .. controls (13.129999999999999,-3.37) and (13.129999999999999,-3.13) .. cycle;
+\draw[line width=0.9pt] (12.83,-3.57) .. controls (13.01,-3.37) and (13.01,-3.13) .. (12.83,-2.93);
+\draw[wire, arr] (13.70,-3.25) -- (16.20,-3.25);
+\node[right] at (16.2,-3.25) {$S_2$};
+\draw[wire] (-0.80,-4.73) -- (1.75,-4.73);
+\draw[wire] (-0.80,-4.97) -- (1.75,-4.97);
+\node[left] at (-0.8,-4.63) {$A_3$};
+\node[left] at (-0.8,-5.11) {$B_3$};
+\draw[wire] (0.60,-4.73) -- (0.60,-5.53) -- (1.65,-5.53);
+\fill[black] (0.60,-4.73) circle (2pt);
+\draw[wire] (1.00,-4.97) -- (1.00,-5.77) -- (1.65,-5.77);
+\fill[black] (1.00,-4.97) circle (2pt);
+\draw[gate] (1.65,-4.53) .. controls (2.0,-4.53) and (2.25,-4.68) .. (2.4,-4.85) .. controls (2.25,-5.02) and (2.0,-5.17) .. (1.65,-5.17) .. controls (1.8299999999999998,-4.97) and (1.8299999999999998,-4.73) .. cycle;
+\draw[line width=0.9pt] (1.53,-5.17) .. controls (1.71,-4.97) and (1.71,-4.73) .. (1.53,-4.53);
+\draw[gate] (1.65,-5.35) -- (2.0,-5.35) arc (90:-90:0.3) -- (1.65,-5.95) -- cycle;
+\draw[p] (2.40,-4.85) -- (12.95,-4.85);
+\draw[p, arr] (4.70,-4.85) -- (4.70,-6.40);
+\fill[blue!70!black] (4.70,-4.85) circle (2pt);
+\draw[g, arr] (2.30,-5.65) -- (4.20,-5.65) -- (4.20,-6.40);
+\node[above, blue!70!black] at (4.0,-4.91) {$P_3$};
+\node[above, green!45!black] at (3.05,-5.71) {$G_3$};
+\draw[c, arr] (11.55,-6.40) -- (11.55,-5.15) -- (12.95,-5.15);
+\node[below, red] at (12.2,-5.11) {$C_3$};
+\draw[gate] (12.95,-4.68) .. controls (13.299999999999999,-4.68) and (13.549999999999999,-4.83) .. (13.7,-5.00) .. controls (13.549999999999999,-5.17) and (13.299999999999999,-5.32) .. (12.95,-5.32) .. controls (13.129999999999999,-5.12) and (13.129999999999999,-4.88) .. cycle;
+\draw[line width=0.9pt] (12.83,-5.32) .. controls (13.01,-5.12) and (13.01,-4.88) .. (12.83,-4.68);
+\draw[wire, arr] (13.70,-5.00) -- (16.20,-5.00);
+\node[right] at (16.2,-5.00) {$S_3$};
+\node[align=left, font=\large] at (8.4,-7.80) {%
+\textbf{Carry Lookahead Logic ($2\tau$)}\\[2pt]
+$C_1 = G_0 + P_0C_0$\\
+$C_2 = G_1 + P_1G_0 + P_1P_0C_0$\\
+$C_3 = G_2 + P_2G_1 + P_2P_1G_0 + P_2P_1P_0C_0$\\
+$C_4 = G_3 + P_3G_2 + P_3P_2G_1 + P_3P_2P_1G_0 + P_3P_2P_1P_0C_0$};
+\draw[c, arr] (2.40,-7.80) -- (3.30,-7.80);
+\node[left] at (2.4,-7.80) {$C_{in}$ ($C_0$)};
+\draw[c, arr] (13.50,-7.80) -- (14.40,-7.80);
+\node[right] at (14.4,-7.80) {$C_{out}$ ($C_4$)};
+\node[font=\large, red] at (8.25,-9.75) {All carries are ready after $3\tau$ and all sums after $4\tau$};
+\end{tikzpicture}
 \end{document}

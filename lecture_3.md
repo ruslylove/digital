@@ -760,8 +760,8 @@ $F = (A ⊕ B ⊕ C)' = Σm(0,3,5,6)$
 
 XOR gates are ideal for error detection circuits. **Parity** is an extra bit added to a binary message to ensure the total number of $1$s is either even (even parity) or odd (odd parity).
 
-<img src="/lect_3_parity_system.svg" class="rounded-lg bg-white p-4 w-full" alt="Parity System">
-<p class="text-sm text-center">Figure 3-25. Parity System.</p>
+<img src="/lect_3_parity_system.svg" class="rounded-lg bg-white w-180 mx-auto mt-2" alt="Even parity example: noise flips one bit and the checker detects the error">
+<p class="text-sm text-center !m-0">Figure 3-25. Parity System.</p>
 
 ---
 layout: two-cols

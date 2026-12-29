@@ -1,0 +1,47 @@
+\documentclass[border=10pt]{standalone}
+\usepackage[american]{circuitikz}
+\usetikzlibrary{calc}
+
+\begin{document}
+\begin{circuitikz}
+    \ctikzset{logic ports=ieee} % Use IEEE standard symbols
+
+    % --- Decoder block ---
+    \draw[thick, fill=blue!10] (0,0) rectangle (3,8);
+    \node at (1.5,8.4) {3-to-8 Decoder};
+
+    % Inputs: x = A (MSB), y = B, z = C_in
+    \foreach \name/\pin/\y in {A/x/5, B/y/4, C_{in}/z/3} {
+        \draw (-1,\y) node[left] {$\name$} -- (0,\y);
+        \node[right] at (0,\y) {$\pin$};
+    }
+
+    % Outputs D0 (top) to D7 (bottom)
+    \foreach \i in {0,...,7} {
+        \node[left] at (3, 7.5-\i) {$D_\i$};
+        \coordinate (D\i) at (3, 7.5-\i);
+    }
+    \draw (D0) -- ++(0.4,0);
+
+    % --- One OR gate per output ---
+    \node[or port, number inputs=4] (S) at (9, 5.5) {};
+    \node[or port, number inputs=4] (C) at (9, 1.5) {};
+
+    % Sum = minterms 1, 2, 4, 7 (blue)
+    \foreach \m/\pin/\x in {1/1/6.6, 2/2/6.2, 4/3/5.8, 7/4/5.4} {
+        \draw[blue, thick] (D\m) -- (\x, 0 |- D\m) |- (S.in \pin);
+    }
+
+    % Carry = minterms 3, 5, 6, 7 (red)
+    \foreach \m/\pin/\x in {3/1/4.2, 5/2/4.6, 6/3/5.0} {
+        \draw[red, thick] (D\m) -- (\x, 0 |- D\m) |- (C.in \pin);
+    }
+    % D7 is shared by both gates
+    \draw[red, thick] (3.8, 0 |- D7) |- (C.in 4);
+    \node[circ] at (3.8, 0 |- D7) {};
+
+    \draw (S.out) -- ++(0.6,0) node[right] {$S$};
+    \draw (C.out) -- ++(0.6,0) node[right] {$C_{out}$};
+
+\end{circuitikz}
+\end{document}

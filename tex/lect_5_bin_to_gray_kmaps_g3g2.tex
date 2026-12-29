@@ -1,0 +1,21 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{karnaugh-map}
+\usepackage{graphicx}
+
+\begin{document}
+\begin{tabular}{cc}
+    \begin{karnaugh-map}[4][4][1][$B_1B_0$][$B_3B_2$]
+        \minterms{8,9,10,11,12,13,14,15}
+        \maxterms{0,1,2,3,4,5,6,7}
+        \implicant{12}{10}
+    \end{karnaugh-map}
+    &
+    \begin{karnaugh-map}[4][4][1][$B_1B_0$][$B_3B_2$]
+        \minterms{4,5,6,7,8,9,10,11}
+        \maxterms{0,1,2,3,12,13,14,15}
+        \implicant{4}{6}
+        \implicant{8}{10}
+    \end{karnaugh-map} \\
+    (a) Map for $G_3 = B_3$ & (b) Map for $G_2 = B_3'B_2 + B_3B_2'$
+\end{tabular}
+\end{document}
