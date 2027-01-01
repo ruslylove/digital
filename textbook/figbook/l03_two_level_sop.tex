@@ -1,0 +1,22 @@
+% Book version: all four two-level circuits of Fig. 3.14 share one grid.
+\documentclass[border=2pt]{standalone}
+\usepackage{circuitikz}
+\ctikzset{logic ports=ieee}
+\begin{document}
+\begin{circuitikz}
+    \def\xin{-2.4}   % left end of every input wire
+    \def\xbend{0.9}  % vertical part of the inter-level wires
+    \path (-2.9,-2) rectangle (7.5,2); % same size for all four panels
+    \node[and port, anchor=out] (T) at (0,1.4) {};
+    \node[and port, anchor=out] (B) at (0,-1.4) {};
+    \node[or port, number inputs=3, anchor=out] (F) at (3,0) {};
+    \draw (T.in 1) -- (\xin,0 |- T.in 1) node[left] {$A$};
+    \draw (T.in 2) -- (\xin,0 |- T.in 2) node[left] {$B$};
+    \draw (B.in 1) -- (\xin,0 |- B.in 1) node[left] {$C$};
+    \draw (B.in 2) -- (\xin,0 |- B.in 2) node[left] {$D$};
+    \draw (T.out) -- (\xbend,0 |- T.out) |- (F.in 1);
+    \draw (B.out) -- (\xbend,0 |- B.out) |- (F.in 3);
+    \draw (F.in 2) -- (\xin,0 |- F.in 2) node[left] {$E$};
+    \draw (F.out) -- ++(0.6,0) node[right] {$F = AB + CD + E$};
+\end{circuitikz}
+\end{document}

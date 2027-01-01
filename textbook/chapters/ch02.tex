@@ -158,21 +158,39 @@ Each basic operation is implemented by an electronic circuit called a \term{logi
 
 \begin{figure}[htbp]
 \centering
-\begin{subfigure}[b]{138.7pt}\centering
-  \includegraphics[width=136.7pt]{l02_and_symbol}\caption{AND}
+\begin{subfigure}[b]{127.4pt}\centering
+  \includegraphics[width=125.4pt]{l02_and_symbol}\caption{AND}
 \end{subfigure}
 \hfill
-\begin{subfigure}[b]{142.4pt}\centering
-  \includegraphics[width=140.4pt]{l02_or_symbol}\caption{OR}
+\begin{subfigure}[b]{131.1pt}\centering
+  \includegraphics[width=129.1pt]{l02_or_symbol}\caption{OR}
 \end{subfigure}
 \hfill
-\begin{subfigure}[b]{99.1pt}\centering
-  \includegraphics[width=97.1pt]{l02_not_symbol}\caption{NOT (inverter)}
+\begin{subfigure}[b]{89.8pt}\centering
+  \includegraphics[width=87.8pt]{l02_not_symbol}\caption{NOT (inverter)}
 \end{subfigure}
 \caption{Graphical symbols of the basic gates.}\label{fig:gate-symbols}
 \end{figure}
 
-\figw{168.6pt}{l02_logic_network}{A logic network for $f=(x_1+x_2)\cdot x_3$: an OR gate feeding an AND gate.}{fig:logic-network}
+\paragraph{Gates as integrated circuits.} In the laboratory these gates come ready-made in \term{dual in-line packages} (DIP) of the 74xx family, made in TTL (74LS) or CMOS (74HC) technology with the same pin arrangement. \Cref{fig:ic-basic} shows each package and its internal structure, seen from the top: pin~1 is next to the dot, the pins are numbered anticlockwise from the notch, and every chip needs a supply on $V_{CC}$ (pin~14) and GND (pin~7). The CMOS 4000 series offers the same functions (CD4081 AND, CD4071 OR, CD4069 NOT); check their data sheets, as their pin arrangements are not those of the 74xx parts.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{347pt}\centering
+  \includegraphics[width=345.0pt]{l02_ic_7408}\caption{74LS08: four 2-input AND gates}
+\end{subfigure}
+\\[8pt]
+\begin{subfigure}[b]{347pt}\centering
+  \includegraphics[width=345.0pt]{l02_ic_7432}\caption{74LS32: four 2-input OR gates}
+\end{subfigure}
+\\[8pt]
+\begin{subfigure}[b]{347pt}\centering
+  \includegraphics[width=345.0pt]{l02_ic_7404}\caption{74LS04: six inverters}
+\end{subfigure}
+\caption{AND, OR and NOT gates as 14-pin ICs: package (left) and internal connections (right, top view).}\label{fig:ic-basic}
+\end{figure}
+
+\figw{157.3pt}{l02_logic_network}{A logic network for $f=(x_1+x_2)\cdot x_3$: an OR gate feeding an AND gate.}{fig:logic-network}
 
 \begin{lstlisting}[caption={VHDL description of $f=(x_1+x_2)\cdot x_3$.},label={lst:logic-function}]
 library IEEE;
@@ -261,12 +279,12 @@ The canonical form needs three 2-input AND gates, two inverters and a 3-input OR
 
 \begin{figure}[htbp]
 \centering
-\begin{subfigure}[b]{215.4pt}\centering
-  \includegraphics[width=213.4pt]{l02_sop_circuit}\caption{canonical form}
+\begin{subfigure}[b]{211.0pt}\centering
+  \includegraphics[width=209.0pt]{l02_sop_circuit}\caption{canonical form}
 \end{subfigure}
 \hfill
-\begin{subfigure}[b]{147.2pt}\centering
-  \includegraphics[width=145.2pt]{l02_simplified_circuit}\caption{simplified form $x_1'+x_2$}
+\begin{subfigure}[b]{143.9pt}\centering
+  \includegraphics[width=141.9pt]{l02_simplified_circuit}\caption{simplified form $x_1'+x_2$}
 \end{subfigure}
 \caption{Two circuits for the same function of \cref{ex:simplify}.}\label{fig:orig-simpl}
 \end{figure}
@@ -376,8 +394,8 @@ $s$&$x_1$&$x_2$&$f$\\ \midrule
 
 \begin{figure}[htbp]
 \centering
-\begin{subfigure}[b]{223.9pt}\centering
-  \includegraphics[width=221.9pt]{l02_mux_2to1}\caption{circuit for $f=s'x_1+sx_2$}
+\begin{subfigure}[b]{219.5pt}\centering
+  \includegraphics[width=217.5pt]{l02_mux_2to1}\caption{circuit for $f=s'x_1+sx_2$}
 \end{subfigure}
 \hfill
 \begin{subfigure}[b]{75.3pt}\centering
@@ -403,8 +421,8 @@ This needs one inverter for $D$, one for $B$, one AND, one OR and one more AND (
   \includegraphics[width=300pt]{l02_car_alarm_sketch}\caption{the system}
 \end{subfigure}
 \\[6pt]
-\begin{subfigure}[b]{239.3pt}\centering
-  \includegraphics[width=237.3pt]{l02_car_alarm}\caption{circuit for $A=K(D'+SB')$}
+\begin{subfigure}[b]{243.1pt}\centering
+  \includegraphics[width=241.1pt]{l02_car_alarm}\caption{circuit for $A=K(D'+SB')$}
 \end{subfigure}
 \caption{The car safety alarm of \cref{ex:car-alarm}.}\label{fig:car-alarm}
 \end{figure}
@@ -446,8 +464,8 @@ The circuit is an XOR gate and an AND gate (\cref{fig:ha}). The half adder is th
 
 \begin{figure}[htbp]
 \centering
-\begin{subfigure}[b]{179.5pt}\centering
-  \includegraphics[width=177.5pt]{l02_half_adder}\caption{gate-level circuit}
+\begin{subfigure}[b]{182.0pt}\centering
+  \includegraphics[width=180.0pt]{l02_half_adder}\caption{gate-level circuit}
 \end{subfigure}
 \hfill
 \begin{subfigure}[b]{183.3pt}\centering

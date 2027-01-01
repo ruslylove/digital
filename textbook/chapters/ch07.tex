@@ -20,7 +20,7 @@ A \term{register} is a group of flip-flops, each of which stores one bit. An $n$
 \subsection{Register with parallel load}
 Transferring new information into a register is called \term{loading}; if all bits are transferred at the same moment it is a \term{parallel load}. A register that loads on every clock pulse cannot hold its data. A \emph{load} control input solves this (\cref{fig:regload}): a 2-to-1 multiplexer at each flip-flop input selects either the external data $I_i$ (when $\mathit{Load}=1$) or the flip-flop's own output (when $\mathit{Load}=0$), so that the register keeps its value through the feedback path. Equivalently, the clock may be \emph{gated}, but this is poor practice in synchronous design because it can introduce clock skew and glitches; a multiplexer (or a flip-flop with a clock-enable input) is preferred.
 
-\figw{342pt}{l07_4bit_register_parallel_load}{A 4-bit register with parallel load. When $\mathit{Load}=0$ the flip-flops recirculate their own outputs.}{fig:regload}
+\figside{509.4pt}{l07_4bit_register_parallel_load}{A 4-bit register with parallel load. When $\mathit{Load}=0$ the flip-flops recirculate their own outputs.}{fig:regload}
 
 \section{Shift Registers}\label{sec:shift}
 A \term{shift register} can move its stored bits to the left or right. The simplest one is a chain of D flip-flops in which the output of each is connected to the input of the next and all flip-flops share a clock (\cref{fig:shift}). At each clock pulse every bit moves one position along the chain, and a new bit enters at the \emph{serial input}. Because all flip-flops change simultaneously, each captures the \emph{old} output of its neighbour, which is why the data moves exactly one position and not through the whole chain.
@@ -97,9 +97,9 @@ $s_1$&$s_0$&Operation&$A_3^+$&$A_2^+$&$A_1^+$&$A_0^+$\\ \midrule
 \end{tabular}
 \end{table}
 
-\figw{362pt}{l07_universal_shift_register_block}{Block diagram of a 4-bit universal shift register.}{fig:usr}
+\figw{230pt}{l07_universal_shift_register_block}{Block diagram of a 4-bit universal shift register.}{fig:usr}
 
-\figw{381pt}{l07_universal_shift_register}{The universal shift register implemented with multiplexers.}{fig:usr-impl}
+\figside{605.0pt}{l07_universal_shift_register}{The universal shift register implemented with multiplexers.}{fig:usr-impl}
 
 \vhdlfile{listings/ch07_universal_shift_register.vhd}{Behavioural VHDL of a 4-bit universal shift register with asynchronous clear.}{lst:usr}
 
@@ -140,8 +140,8 @@ A \term{BCD counter} counts from 0 to 9 ($\bin{0000}$ to $\bin{1001}$) and retur
 
 \begin{figure}[htbp]
 \centering
-\begin{subfigure}[b]{253.3pt}\centering
-  \includegraphics[width=251.3pt]{l07_bcd_state_diagram}\caption{state diagram}\label{fig:bcd-state}
+\begin{subfigure}[b]{394.7pt}\centering
+  \includegraphics[width=392.7pt]{l07_bcd_state_diagram}\caption{state diagram}\label{fig:bcd-state}
 \end{subfigure}
 \\[6pt]
 \begin{subfigure}[b]{412.0pt}\centering
@@ -157,7 +157,7 @@ In a \term{synchronous counter} all flip-flops are clocked together, and combina
 \]
 \Cref{fig:sync} shows the 4-bit counter: the toggle condition of each stage is formed by a chain of AND gates. The delay of a synchronous counter is therefore the flip-flop delay plus the delay of one AND chain, independent of the number of bits if wider AND gates or a lookahead structure are used.
 
-\figw{352pt}{l07_4bit_synchronous_counter}{A 4-bit synchronous binary counter with T flip-flops.}{fig:sync}
+\figside{543.1pt}{l07_4bit_synchronous_counter}{A 4-bit synchronous binary counter with T flip-flops.}{fig:sync}
 
 \subsection{Up/down counter}
 An \term{up/down counter} counts up when $\mathit{Up}=1$ and down when $\mathit{Down}=1$ (\cref{fig:updown-state}). In the down direction a bit toggles when all lower-order bits are 0, so
@@ -166,9 +166,9 @@ An \term{up/down counter} counts up when $\mathit{Up}=1$ and down when $\mathit{
 \]
 \Cref{fig:updown} shows the circuit.
 
-\figw{340pt}{l07_4bit_up_down_counter_state_diagram}{State diagram of the 4-bit up/down counter.}{fig:updown-state}
+\figw{405.0pt}{l07_4bit_up_down_counter_state_diagram}{State diagram of the 4-bit up/down counter.}{fig:updown-state}
 
-\figw{400pt}{l07_4bit_up_down_counter}{A 4-bit synchronous up/down counter.}{fig:updown}
+\figside{543.4pt}{l07_4bit_up_down_counter}{A 4-bit synchronous up/down counter.}{fig:updown}
 
 \subsection{Counter with parallel load}
 Counters in digital systems often need to be preset to a given value as well as counted. \Cref{tab:cnt-load} gives the function table of a counter with \emph{clear}, \emph{load} and \emph{count} controls (\cref{fig:cnt-load}), with a priority order: clear first, then load, then count. \Cref{lst:cnt-load} is the VHDL; the type \code{unsigned} of the package \code{numeric_std} allows the expression \code{count_val + 1}.
@@ -187,7 +187,7 @@ Clear & CLK & Load & Count & Function\\ \midrule
 \end{tabular}
 \end{table}
 
-\figw{410.0pt}{l07_counter_parallel_load}{A 4-bit counter with parallel load.}{fig:cnt-load}
+\figside{430.8pt}{l07_counter_parallel_load}{A 4-bit counter with parallel load.}{fig:cnt-load}
 
 \vhdlfile{listings/ch07_counter_parallel_load.vhd}{VHDL of a 4-bit counter with asynchronous clear, parallel load and count enable.}{lst:cnt-load}
 
@@ -201,12 +201,12 @@ The synchronous method is cleaner. For BCD the detection of 9 needs only $Q_3Q_0
 
 \begin{figure}[htbp]
 \centering
-\begin{subfigure}[b]{203.7pt}\centering
-  \includegraphics[width=201.7pt]{l07_bcd_counter_sync_load}\caption{synchronous load (detect 9)}
+\begin{subfigure}[b]{206.2pt}\centering
+  \includegraphics[width=204.2pt]{l07_bcd_counter_sync_load}\caption{synchronous load (detect 9)}
 \end{subfigure}
 \\[6pt]
-\begin{subfigure}[b]{207.4pt}\centering
-  \includegraphics[width=205.4pt]{l07_bcd_counter_async_clear}\caption{asynchronous clear (detect 10)}
+\begin{subfigure}[b]{208.3pt}\centering
+  \includegraphics[width=206.3pt]{l07_bcd_counter_async_clear}\caption{asynchronous clear (detect 10)}
 \end{subfigure}
 \caption{Two ways of making a BCD counter from a binary counter,.}\label{fig:bcd-load}
 \end{figure}
@@ -228,7 +228,7 @@ $Q_2$&$Q_1$&$Q_0$&$Q_2^+$&$Q_1^+$&$Q_0^+$\\ \midrule
 \end{tabular}
 \end{table}
 
-\figw{172.8pt}{l07_self_correcting_counter}{State diagram of the self-correcting modulo-6 counter.}{fig:selfcorr}
+\figw{270.0pt}{l07_self_correcting_counter}{State diagram of the self-correcting modulo-6 counter.}{fig:selfcorr}
 
 \subsection{Ring counters}
 A \term{ring counter} is a circular shift register in which a single 1 circulates (\cref{fig:ring}): it is initialised to $1000$ and the 1 moves one place at every pulse, producing the sequence of \cref{tab:ring}. An $n$-bit ring counter has $n$ states, and the output of each flip-flop is high for one clock period out of $n$, so the outputs are $n$ non-overlapping timing signals (\cref{fig:timing}) with no decoder needed. Each output has a frequency $f_{clk}/n$. A \term{Johnson} (twisted-ring) counter feeds back the \emph{complement} of the last output instead, which doubles the number of states to $2n$ at the cost of a decoder.

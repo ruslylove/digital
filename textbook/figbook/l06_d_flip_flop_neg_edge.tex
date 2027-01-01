@@ -1,0 +1,21 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{circuitikz}
+
+\begin{document}
+\begin{circuitikz}[american]
+    \ctikzset{logic ports=ieee}
+    
+    % Positive Edge D-FF
+    \node[flipflop D] (DFF1) at (0,0) {};
+    
+    % Negative Edge D-FF
+    \node[flipflop D, flipflop def={n3=1}] (DFF2) at (4,0) {};
+    
+    % Labels (Optional, but helps clarify if just symbols)
+    %\node[below=1cm] at (DFF1) {Positive Edge};
+    %\node[below=1cm] at (DFF2) {Negative Edge};
+    
+    % book: same height in (a) and (b), so the flip-flops of Fig. 6.6 line up
+    \path (0,-1.9) (0,1.4);
+  \end{circuitikz}
+\end{document}

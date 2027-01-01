@@ -1,0 +1,34 @@
+% Book figure: IC package and internal structure (top view).
+\documentclass[border=3pt]{standalone}
+\usepackage{circuitikz}
+\ctikzset{logic ports=ieee}
+\begin{document}
+\begin{circuitikz}[>=stealth, blk/.style={draw,thick,fill=blue!6,align=center,font=\small},
+    pinnum/.style={font=\small},
+    leg/.style={fill=gray!35,draw=gray!70!black,line width=0.4pt}]
+\draw[thick,dashed,gray] (-0.6,-0.4) rectangle (11.6,6.2);
+\node[blk,minimum width=2.4cm,minimum height=1cm] (dec) at (1,4.6) {function\\select\\decoder};
+\foreach \i in {0,...,3} {
+  \node[blk,minimum width=1.5cm,minimum height=1.5cm] (s\i) at (10.2-\i*2.3,2.6) {bit \i\\slice};
+  \draw[->] ([xshift=-3mm]s\i.north |- 0,6.6) node[above,font=\small] {$A_\i$} -- ([xshift=-3mm]s\i.north);
+  \draw[->] ([xshift=3mm]s\i.north |- 0,6.6) node[above,font=\small] {$B_\i$} -- ([xshift=3mm]s\i.north);
+  
+}
+\node[blk,minimum width=8.4cm,minimum height=0.9cm] (cla) at (6.75,0.6) {carry\\lookahead};
+\draw[->] (-1.1,4.9) node[left,font=\small] {$S_2$} -- (dec.west |- 0,4.9);
+\draw[->] (-1.1,4.6) node[left,font=\small] {$S_1$} -- (dec.west);
+\draw[->] (-1.1,4.3) node[left,font=\small] {$S_0$} -- (dec.west |- 0,4.3);
+% control lines to every slice
+\draw[thick] (dec.east) -- (10.2,4.6 |- dec.east) node[pos=0,above right,font=\small] {control};
+\foreach \i in {0,...,3} { \draw[->] (10.2-\i*2.3-1.05,4.6) |- (s\i.west |- 0,2.9); }
+% generate/propagate down, carries up
+\foreach \i in {0,...,3} {
+  \draw[->] ([xshift=-4mm]s\i.south) -- ([xshift=-4mm]s\i.south |- cla.north);
+  \draw[->,red] ([xshift=4mm]s\i.south |- cla.north) -- ([xshift=4mm]s\i.south);
+}
+\draw[->] (-1.1,0.6) node[left,font=\small] {$C_n$} -- (cla.west);
+\draw[->] (cla.east) ++(0,0.2) -- (12.1,0.8) node[right,font=\small] {$\overline{P}$};
+\draw[->] (cla.east) ++(0,-0.2) -- (12.1,0.4) node[right,font=\small] {$\overline{G}$};
+\foreach \i in {0,...,3} { \draw[->,preaction={draw=white,line width=4pt}] (s\i.south) -- (s\i.south |- 0,-0.8) node[below,font=\small] {$F_\i$}; }
+\end{circuitikz}
+\end{document}

@@ -1,0 +1,84 @@
+% Book figure: IC package and internal structure (top view).
+\documentclass[border=3pt]{standalone}
+\usepackage{circuitikz}
+\ctikzset{logic ports=ieee}
+\begin{document}
+\begin{circuitikz}[pinnum/.style={font=\small},
+    leg/.style={fill=gray!35,draw=gray!70!black,line width=0.4pt}]
+\begin{scope}[shift={(-4.79,1.57)}]
+  \draw[leg,fill=gray!55] (0.850,1.067) -- (0.880,1.167) -- (1.010,1.167) -- (1.040,1.067) -- cycle;
+  \draw[leg,fill=gray!55] (1.210,1.067) -- (1.240,1.167) -- (1.370,1.167) -- (1.400,1.067) -- cycle;
+  \draw[leg,fill=gray!55] (1.570,1.067) -- (1.600,1.167) -- (1.730,1.167) -- (1.760,1.067) -- cycle;
+  \draw[leg,fill=gray!55] (1.930,1.067) -- (1.960,1.167) -- (2.090,1.167) -- (2.120,1.067) -- cycle;
+  \draw[leg,fill=gray!55] (2.290,1.067) -- (2.320,1.167) -- (2.450,1.167) -- (2.480,1.067) -- cycle;
+  \draw[leg,fill=gray!55] (2.650,1.067) -- (2.680,1.167) -- (2.810,1.167) -- (2.840,1.067) -- cycle;
+  \draw[leg,fill=gray!55] (3.010,1.067) -- (3.040,1.167) -- (3.170,1.167) -- (3.200,1.067) -- cycle;
+  \fill[black!86] (0,0.38) -- (3.02,0.38) -- (3.57,1.07) -- (0.55,1.07) -- cycle;
+  \fill[black!74] (0,0) rectangle (3.02,0.38);
+  \fill[black!62] (3.02,0) -- (3.57,0.69) -- (3.57,1.07) -- (3.02,0.38) -- cycle;
+  \draw[black!50,line width=0.4pt] (0,0.38) -- (3.02,0.38) -- (3.57,1.07);
+  \begin{scope}[cm={1,0,0.440,0.550,(0,0.38)}]
+    \fill[black!55] (0,0.385) arc (-90:90:0.24) -- cycle;
+    \draw[black!35,line width=0.5pt] (0,0.385) arc (-90:90:0.24);
+    \fill[white!75] (0.34,0.27) circle (0.07);
+  \end{scope}
+  \node[text=white,font=\small\sffamily] at (1.87,0.72) {74LS02};
+  \draw[leg] (0.30,0.08) -- (0.49,0.08) -- (0.49,-0.2) -- (0.440,-0.2) -- (0.440,-0.45) -- (0.350,-0.45) -- (0.350,-0.2) -- (0.30,-0.2) -- cycle;
+  \draw[leg] (0.66,0.08) -- (0.85,0.08) -- (0.85,-0.2) -- (0.800,-0.2) -- (0.800,-0.45) -- (0.710,-0.45) -- (0.710,-0.2) -- (0.66,-0.2) -- cycle;
+  \draw[leg] (1.02,0.08) -- (1.21,0.08) -- (1.21,-0.2) -- (1.160,-0.2) -- (1.160,-0.45) -- (1.070,-0.45) -- (1.070,-0.2) -- (1.02,-0.2) -- cycle;
+  \draw[leg] (1.38,0.08) -- (1.57,0.08) -- (1.57,-0.2) -- (1.520,-0.2) -- (1.520,-0.45) -- (1.430,-0.45) -- (1.430,-0.2) -- (1.38,-0.2) -- cycle;
+  \draw[leg] (1.74,0.08) -- (1.93,0.08) -- (1.93,-0.2) -- (1.880,-0.2) -- (1.880,-0.45) -- (1.790,-0.45) -- (1.790,-0.2) -- (1.74,-0.2) -- cycle;
+  \draw[leg] (2.10,0.08) -- (2.29,0.08) -- (2.29,-0.2) -- (2.240,-0.2) -- (2.240,-0.45) -- (2.150,-0.45) -- (2.150,-0.2) -- (2.10,-0.2) -- cycle;
+  \draw[leg] (2.46,0.08) -- (2.65,0.08) -- (2.65,-0.2) -- (2.600,-0.2) -- (2.600,-0.45) -- (2.510,-0.45) -- (2.510,-0.2) -- (2.46,-0.2) -- cycle;
+\end{scope}
+\draw[thick] (-0.6,0) rectangle (11.10,4.20);
+\fill[white] (-0.62,2.40) rectangle (-0.55,1.80);
+\draw[thick] (-0.6,2.40) arc (90:-90:0.3);
+\draw[leg] (-0.16,0.00) rectangle (0.16,-0.35);
+\node[pinnum] at (0.00,-0.62) {1};
+\draw[leg] (1.59,0.00) rectangle (1.91,-0.35);
+\node[pinnum] at (1.75,-0.62) {2};
+\draw[leg] (3.34,0.00) rectangle (3.66,-0.35);
+\node[pinnum] at (3.50,-0.62) {3};
+\draw[leg] (5.09,0.00) rectangle (5.41,-0.35);
+\node[pinnum] at (5.25,-0.62) {4};
+\draw[leg] (6.84,0.00) rectangle (7.16,-0.35);
+\node[pinnum] at (7.00,-0.62) {5};
+\draw[leg] (8.59,0.00) rectangle (8.91,-0.35);
+\node[pinnum] at (8.75,-0.62) {6};
+\draw[leg] (10.34,0.00) rectangle (10.66,-0.35);
+\node[pinnum] at (10.50,-0.62) {7};
+\draw[leg] (10.34,4.20) rectangle (10.66,4.55);
+\node[pinnum] at (10.50,4.82) {8};
+\draw[leg] (8.59,4.20) rectangle (8.91,4.55);
+\node[pinnum] at (8.75,4.82) {9};
+\draw[leg] (6.84,4.20) rectangle (7.16,4.55);
+\node[pinnum] at (7.00,4.82) {10};
+\draw[leg] (5.09,4.20) rectangle (5.41,4.55);
+\node[pinnum] at (5.25,4.82) {11};
+\draw[leg] (3.34,4.20) rectangle (3.66,4.55);
+\node[pinnum] at (3.50,4.82) {12};
+\draw[leg] (1.59,4.20) rectangle (1.91,4.55);
+\node[pinnum] at (1.75,4.82) {13};
+\draw[leg] (-0.16,4.20) rectangle (0.16,4.55);
+\node[pinnum] at (0.00,4.82) {14};
+\node[pinnum] at (0,3.80) {$V_{CC}$};
+\node[pinnum] at (10.50,0.4) {GND};
+\node[nor port, anchor=out, rotate=180] (g0) at (0.15,1.10) {};
+\draw (g0.out) -- (0.00,0.00 |- g0.out) -- (0.00,0.00);
+\draw (3.50,0.00) |- (g0.in 2);
+\draw (1.75,0.00) |- (g0.in 1);
+\node[nor port, anchor=out, rotate=180] (g1) at (5.40,1.10) {};
+\draw (g1.out) -- (5.25,0.00 |- g1.out) -- (5.25,0.00);
+\draw (8.75,0.00) |- (g1.in 2);
+\draw (7.00,0.00) |- (g1.in 1);
+\node[nor port, anchor=out, rotate=180] (g2) at (1.90,3.10) {};
+\draw (g2.out) -- (1.75,0.00 |- g2.out) -- (1.75,4.20);
+\draw (5.25,4.20) |- (g2.in 1);
+\draw (3.50,4.20) |- (g2.in 2);
+\node[nor port, anchor=out, rotate=180] (g3) at (7.15,3.10) {};
+\draw (g3.out) -- (7.00,0.00 |- g3.out) -- (7.00,4.20);
+\draw (10.50,4.20) |- (g3.in 1);
+\draw (8.75,4.20) |- (g3.in 2);
+\end{circuitikz}
+\end{document}

@@ -55,7 +55,7 @@ $A$&$B$&$C$&$F_2$ (carry)&$F_1$ (sum)\\ \midrule
 \end{tabular}
 \end{table}
 
-\figw{375.6pt}{l05_analysis_example_circuit}{The circuit analysed in \cref{ex:analysis}.}{fig:analysis-circuit}
+\figw{371.2pt}{l05_analysis_example_circuit}{The circuit analysed in \cref{ex:analysis}.}{fig:analysis-circuit}
 
 \section{Design Procedure}\label{sec:design}
 \termx{Design}{design} is the inverse process: from a specification to a circuit.
@@ -107,8 +107,8 @@ Decimal & Binary & Gray & Decimal & Binary & Gray\\ \midrule
   \includegraphics[width=140pt]{l05_bin_to_gray_block}\caption{block diagram}\label{fig:gray-block}
 \end{subfigure}
 \\[6pt]
-\begin{subfigure}[b]{202pt}\centering
-  \includegraphics[width=200pt]{l05_bin_to_gray_circuit}\caption{logic diagram}\label{fig:gray-circuit}
+\begin{subfigure}[b]{175.5pt}\centering
+  \includegraphics[width=173.5pt]{l05_bin_to_gray_circuit}\caption{logic diagram}\label{fig:gray-circuit}
 \end{subfigure}
 \caption{Binary to Gray code converter of \cref{ex:gray}.}
 \end{figure}
@@ -179,8 +179,8 @@ $x$&$y$&$z$&$D_0$&$D_1$&$D_2$&$D_3$&$D_4$&$D_5$&$D_6$&$D_7$\\ \midrule
   \includegraphics[width=167.5pt]{l05_decoder_3to8_block}\caption{block diagram}
 \end{subfigure}
 \hfill
-\begin{subfigure}[b]{236.3pt}\centering
-  \includegraphics[width=234.3pt]{l05_decoder_3to8_circuit}\caption{logic diagram}
+\begin{subfigure}[b]{291.3pt}\centering
+  \includegraphics[width=289.3pt]{l05_decoder_3to8_circuit}\caption{logic diagram}
 \end{subfigure}
 \caption{A 3-to-8-line decoder.}\label{fig:dec38}
 \end{figure}
@@ -211,8 +211,8 @@ $E$&$x$&$y$&$z$&$D_0$&$D_1$&$D_2$&$D_3$&$D_4$&$D_5$&$D_6$&$D_7$\\ \midrule
 
 \begin{figure}[htbp]
 \centering
-\begin{subfigure}[b]{229.3pt}\centering
-  \includegraphics[width=227.3pt]{l05_decoder_3to8_enable_circuit}\caption{3-to-8 decoder with enable}\label{fig:dec-en}
+\begin{subfigure}[b]{224.9pt}\centering
+  \includegraphics[width=222.9pt]{l05_decoder_3to8_enable_circuit}\caption{3-to-8 decoder with enable}\label{fig:dec-en}
 \end{subfigure}
 \caption{Decoder with enable input and cascading.}
 \end{figure}
@@ -244,7 +244,7 @@ $D$&0&0&$D$&0&0&0\\ $D$&0&1&0&$D$&0&0\\ $D$&1&0&0&0&$D$&0\\ $D$&1&1&0&0&0&$D$\\ 
 \end{tabular}
 \end{table}
 
-\figw{317.8pt}{l05_demux_1to4}{A 1-to-4 demultiplexer.}{fig:demux}
+\figw{395.3pt}{l05_demux_1to4}{A 1-to-4 demultiplexer.}{fig:demux}
 
 \section{Encoders}\label{sec:encoders}
 An \term{encoder} performs the inverse of a decoder: it has $2^n$ (or fewer) input lines and $n$ output lines, and produces the binary code of the input line that is active. It is assumed that only one input is active at a time. For the octal-to-binary encoder with inputs $D_0,\dots,D_7$ and outputs $xyz$ (\cref{fig:enc83}),
@@ -253,7 +253,7 @@ An \term{encoder} performs the inverse of a decoder: it has $2^n$ (or fewer) inp
 \]
 Each output is the OR of the inputs whose code has a 1 in that bit position. The simple encoder has two defects: the output is undefined if more than one input is active, and the all-zero output code is produced both by $D_0$ and by no input at all.
 
-\figw{267.2pt}{l05_encoder_8to3_circuit}{An octal-to-binary (8-to-3) encoder.}{fig:enc83}
+\figw{262.8pt}{l05_encoder_8to3_circuit}{An octal-to-binary (8-to-3) encoder.}{fig:enc83}
 
 \subsection{Priority encoders}
 A \term{priority encoder} gives each input a priority and outputs the code of the active input with the \emph{highest priority}. It also has a \emph{valid} output $V$ that shows whether any input is active, which resolves the second defect. \Cref{tab:prio} is the truth table of a 4-input priority encoder in which $D_3$ has the highest priority; X means don't-care. From it,
@@ -273,7 +273,7 @@ $D_3$&$D_2$&$D_1$&$D_0$&$x$&$y$&$V$\\ \midrule
 \end{tabular}
 \end{table}
 
-\figw{237.0pt}{l05_priority_encoder_circuit}{A 4-to-2 priority encoder.}{fig:prio}
+\figw{232.6pt}{l05_priority_encoder_circuit}{A 4-to-2 priority encoder.}{fig:prio}
 
 \section{Multiplexers}\label{sec:mux}
 A \term{multiplexer} (MUX, or data selector) selects one of $2^n$ data inputs and connects it to a single output; $n$ \emph{select} lines determine which. We met the 2-to-1 multiplexer in \cref{ex:mux}. For the 4-to-1 multiplexer (\cref{tab:mux4}, \cref{fig:mux4}),
@@ -291,7 +291,7 @@ A \term{multiplexer} (MUX, or data selector) selects one of $2^n$ data inputs an
 \end{tabular}
 \end{table}
 
-\figw{262.8pt}{l05_mux_4to1_logic}{Logic diagram of a 4-to-1 multiplexer.}{fig:mux4}
+\figw{258.4pt}{l05_mux_4to1_logic}{Logic diagram of a 4-to-1 multiplexer.}{fig:mux4}
 
 \vhdlfile{listings/ch05_mux_4to1_behav.vhd}{4-to-1 multiplexer, behavioural architecture.}{lst:mux-b}
 \vhdlfile{listings/ch05_mux_4to1_struct.vhd}{4-to-1 multiplexer, dataflow architecture (a Boolean expression).}{lst:mux-s}
@@ -365,7 +365,7 @@ A \term{three-state gate} (tri-state buffer) has three output states: logic 0, l
 
 Three-state gates make it possible to connect several devices to a common wire, a \term{bus}, so long as \emph{only one device drives the bus at a time}. Two ordinary gates cannot drive the same wire: if one outputs 1 and the other 0 there is a low-resistance path between the supply and ground through the two output stages, a condition called \emph{bus contention} that causes a large current and an undefined voltage. \Cref{lst:tristate} shows the buffer in VHDL; the value \code{'Z'} of \code{std_logic} stands for high impedance. A three-state output can only be described behaviourally, because high impedance is a property of the output driver and cannot be formed from AND/OR/NOT gates.
 
-\figw{147.7pt}{l05_tri_state_buffer}{A three-state buffer with enable input $C$.}{fig:tristate}
+\figw{127.3pt}{l05_tri_state_buffer}{A three-state buffer with enable input $C$.}{fig:tristate}
 
 \vhdlfile{listings/ch05_tri_state_buffer.vhd}{A three-state buffer.}{lst:tristate}
 

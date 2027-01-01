@@ -1,0 +1,104 @@
+% Book figure: IC package and internal structure (top view).
+\documentclass[border=3pt]{standalone}
+\usepackage{circuitikz}
+\ctikzset{logic ports=ieee}
+\begin{document}
+\begin{circuitikz}[pinnum/.style={font=\small},
+    leg/.style={fill=gray!35,draw=gray!70!black,line width=0.4pt}]
+\begin{scope}[shift={(-6.32,2.57)}]
+  \draw[leg,fill=gray!55] (0.850,1.067) -- (0.880,1.167) -- (1.010,1.167) -- (1.040,1.067) -- cycle;
+  \draw[leg,fill=gray!55] (1.210,1.067) -- (1.240,1.167) -- (1.370,1.167) -- (1.400,1.067) -- cycle;
+  \draw[leg,fill=gray!55] (1.570,1.067) -- (1.600,1.167) -- (1.730,1.167) -- (1.760,1.067) -- cycle;
+  \draw[leg,fill=gray!55] (1.930,1.067) -- (1.960,1.167) -- (2.090,1.167) -- (2.120,1.067) -- cycle;
+  \draw[leg,fill=gray!55] (2.290,1.067) -- (2.320,1.167) -- (2.450,1.167) -- (2.480,1.067) -- cycle;
+  \draw[leg,fill=gray!55] (2.650,1.067) -- (2.680,1.167) -- (2.810,1.167) -- (2.840,1.067) -- cycle;
+  \draw[leg,fill=gray!55] (3.010,1.067) -- (3.040,1.167) -- (3.170,1.167) -- (3.200,1.067) -- cycle;
+  \draw[leg,fill=gray!55] (3.370,1.067) -- (3.400,1.167) -- (3.530,1.167) -- (3.560,1.067) -- cycle;
+  \draw[leg,fill=gray!55] (3.730,1.067) -- (3.760,1.167) -- (3.890,1.167) -- (3.920,1.067) -- cycle;
+  \draw[leg,fill=gray!55] (4.090,1.067) -- (4.120,1.167) -- (4.250,1.167) -- (4.280,1.067) -- cycle;
+  \fill[black!86] (0,0.38) -- (4.10,0.38) -- (4.65,1.07) -- (0.55,1.07) -- cycle;
+  \fill[black!74] (0,0) rectangle (4.10,0.38);
+  \fill[black!62] (4.10,0) -- (4.65,0.69) -- (4.65,1.07) -- (4.10,0.38) -- cycle;
+  \draw[black!50,line width=0.4pt] (0,0.38) -- (4.10,0.38) -- (4.65,1.07);
+  \begin{scope}[cm={1,0,0.440,0.550,(0,0.38)}]
+    \fill[black!55] (0,0.385) arc (-90:90:0.24) -- cycle;
+    \draw[black!35,line width=0.5pt] (0,0.385) arc (-90:90:0.24);
+    \fill[white!75] (0.34,0.27) circle (0.07);
+  \end{scope}
+  \node[text=white,font=\small\sffamily] at (2.40,0.72) {74F381};
+  \draw[leg] (0.30,0.08) -- (0.49,0.08) -- (0.49,-0.2) -- (0.440,-0.2) -- (0.440,-0.45) -- (0.350,-0.45) -- (0.350,-0.2) -- (0.30,-0.2) -- cycle;
+  \draw[leg] (0.66,0.08) -- (0.85,0.08) -- (0.85,-0.2) -- (0.800,-0.2) -- (0.800,-0.45) -- (0.710,-0.45) -- (0.710,-0.2) -- (0.66,-0.2) -- cycle;
+  \draw[leg] (1.02,0.08) -- (1.21,0.08) -- (1.21,-0.2) -- (1.160,-0.2) -- (1.160,-0.45) -- (1.070,-0.45) -- (1.070,-0.2) -- (1.02,-0.2) -- cycle;
+  \draw[leg] (1.38,0.08) -- (1.57,0.08) -- (1.57,-0.2) -- (1.520,-0.2) -- (1.520,-0.45) -- (1.430,-0.45) -- (1.430,-0.2) -- (1.38,-0.2) -- cycle;
+  \draw[leg] (1.74,0.08) -- (1.93,0.08) -- (1.93,-0.2) -- (1.880,-0.2) -- (1.880,-0.45) -- (1.790,-0.45) -- (1.790,-0.2) -- (1.74,-0.2) -- cycle;
+  \draw[leg] (2.10,0.08) -- (2.29,0.08) -- (2.29,-0.2) -- (2.240,-0.2) -- (2.240,-0.45) -- (2.150,-0.45) -- (2.150,-0.2) -- (2.10,-0.2) -- cycle;
+  \draw[leg] (2.46,0.08) -- (2.65,0.08) -- (2.65,-0.2) -- (2.600,-0.2) -- (2.600,-0.45) -- (2.510,-0.45) -- (2.510,-0.2) -- (2.46,-0.2) -- cycle;
+  \draw[leg] (2.82,0.08) -- (3.01,0.08) -- (3.01,-0.2) -- (2.960,-0.2) -- (2.960,-0.45) -- (2.870,-0.45) -- (2.870,-0.2) -- (2.82,-0.2) -- cycle;
+  \draw[leg] (3.18,0.08) -- (3.37,0.08) -- (3.37,-0.2) -- (3.320,-0.2) -- (3.320,-0.45) -- (3.230,-0.45) -- (3.230,-0.2) -- (3.18,-0.2) -- cycle;
+  \draw[leg] (3.54,0.08) -- (3.73,0.08) -- (3.73,-0.2) -- (3.680,-0.2) -- (3.680,-0.45) -- (3.590,-0.45) -- (3.590,-0.2) -- (3.54,-0.2) -- cycle;
+\end{scope}
+\draw[thick] (0,0) rectangle (3.4,6.2);
+\draw[thick] (1.4,6.2) arc (180:360:0.3);
+\node at (1.7,3.1) {74381};
+\draw[leg] (0.00,5.56) rectangle (-0.35,5.84);
+\node[pinnum] at (-0.65,5.70) {1};
+\node[pinnum,anchor=west] at (0.10,5.70) {$A_1$};
+\draw[leg] (0.00,4.99) rectangle (-0.35,5.27);
+\node[pinnum] at (-0.65,5.13) {2};
+\node[pinnum,anchor=west] at (0.10,5.13) {$B_1$};
+\draw[leg] (0.00,4.42) rectangle (-0.35,4.70);
+\node[pinnum] at (-0.65,4.56) {3};
+\node[pinnum,anchor=west] at (0.10,4.56) {$A_0$};
+\draw[leg] (0.00,3.85) rectangle (-0.35,4.13);
+\node[pinnum] at (-0.65,3.99) {4};
+\node[pinnum,anchor=west] at (0.10,3.99) {$B_0$};
+\draw[leg] (0.00,3.28) rectangle (-0.35,3.56);
+\node[pinnum] at (-0.65,3.42) {5};
+\node[pinnum,anchor=west] at (0.10,3.42) {$S_0$};
+\draw[leg] (0.00,2.71) rectangle (-0.35,2.99);
+\node[pinnum] at (-0.65,2.85) {6};
+\node[pinnum,anchor=west] at (0.10,2.85) {$S_1$};
+\draw[leg] (0.00,2.14) rectangle (-0.35,2.42);
+\node[pinnum] at (-0.65,2.28) {7};
+\node[pinnum,anchor=west] at (0.10,2.28) {$S_2$};
+\draw[leg] (0.00,1.57) rectangle (-0.35,1.85);
+\node[pinnum] at (-0.65,1.71) {8};
+\node[pinnum,anchor=west] at (0.10,1.71) {$F_0$};
+\draw[leg] (0.00,1.00) rectangle (-0.35,1.28);
+\node[pinnum] at (-0.65,1.14) {9};
+\node[pinnum,anchor=west] at (0.10,1.14) {$F_1$};
+\draw[leg] (0.00,0.43) rectangle (-0.35,0.71);
+\node[pinnum] at (-0.65,0.57) {10};
+\node[pinnum,anchor=west] at (0.10,0.57) {GND};
+\draw[leg] (3.40,0.43) rectangle (3.75,0.71);
+\node[pinnum] at (4.05,0.57) {11};
+\node[pinnum,anchor=east] at (3.30,0.57) {$F_2$};
+\draw[leg] (3.40,1.00) rectangle (3.75,1.28);
+\node[pinnum] at (4.05,1.14) {12};
+\node[pinnum,anchor=east] at (3.30,1.14) {$F_3$};
+\draw[leg] (3.40,1.57) rectangle (3.75,1.85);
+\node[pinnum] at (4.05,1.71) {13};
+\node[pinnum,anchor=east] at (3.30,1.71) {$\overline{G}$};
+\draw[leg] (3.40,2.14) rectangle (3.75,2.42);
+\node[pinnum] at (4.05,2.28) {14};
+\node[pinnum,anchor=east] at (3.30,2.28) {$\overline{P}$};
+\draw[leg] (3.40,2.71) rectangle (3.75,2.99);
+\node[pinnum] at (4.05,2.85) {15};
+\node[pinnum,anchor=east] at (3.30,2.85) {$C_n$};
+\draw[leg] (3.40,3.28) rectangle (3.75,3.56);
+\node[pinnum] at (4.05,3.42) {16};
+\node[pinnum,anchor=east] at (3.30,3.42) {$B_3$};
+\draw[leg] (3.40,3.85) rectangle (3.75,4.13);
+\node[pinnum] at (4.05,3.99) {17};
+\node[pinnum,anchor=east] at (3.30,3.99) {$A_3$};
+\draw[leg] (3.40,4.42) rectangle (3.75,4.70);
+\node[pinnum] at (4.05,4.56) {18};
+\node[pinnum,anchor=east] at (3.30,4.56) {$B_2$};
+\draw[leg] (3.40,4.99) rectangle (3.75,5.27);
+\node[pinnum] at (4.05,5.13) {19};
+\node[pinnum,anchor=east] at (3.30,5.13) {$A_2$};
+\draw[leg] (3.40,5.56) rectangle (3.75,5.84);
+\node[pinnum] at (4.05,5.70) {20};
+\node[pinnum,anchor=east] at (3.30,5.70) {$V_{CC}$};
+\end{circuitikz}
+\end{document}

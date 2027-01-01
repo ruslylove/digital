@@ -246,30 +246,44 @@ The NAND gate ($(xy)'$) and the NOR gate ($(x+y)'$) are called \term{universal g
 
 \begin{figure}[htbp]
 \centering
-\begin{subfigure}[b]{130.0pt}\centering
-  \includegraphics[width=128.0pt]{l03_nand_as_not}\caption{NOT}
+\begin{subfigure}[b]{132.5pt}\centering
+  \includegraphics[width=130.5pt]{l03_nand_as_not}\caption{NOT}
 \end{subfigure}
 \hfill
-\begin{subfigure}[b]{183.5pt}\centering
-  \includegraphics[width=181.5pt]{l03_nand_as_and}\caption{AND}
+\begin{subfigure}[b]{186.0pt}\centering
+  \includegraphics[width=184.0pt]{l03_nand_as_and}\caption{AND}
 \end{subfigure}
 \\[6pt]
-\begin{subfigure}[b]{208.5pt}\centering
-  \includegraphics[width=206.5pt]{l03_nand_as_or}\caption{OR}
+\begin{subfigure}[b]{211.0pt}\centering
+  \includegraphics[width=209.0pt]{l03_nand_as_or}\caption{OR}
 \end{subfigure}
 \hfill
-\begin{subfigure}[b]{144.9pt}\centering
-  \includegraphics[width=142.9pt]{l03_nor_as_not}\caption{NOT}
+\begin{subfigure}[b]{147.4pt}\centering
+  \includegraphics[width=145.4pt]{l03_nor_as_not}\caption{NOT}
 \end{subfigure}
 \\[6pt]
-\begin{subfigure}[b]{187.2pt}\centering
-  \includegraphics[width=185.2pt]{l03_nor_as_or}\caption{OR}
+\begin{subfigure}[b]{189.7pt}\centering
+  \includegraphics[width=187.7pt]{l03_nor_as_or}\caption{OR}
 \end{subfigure}
 \hfill
-\begin{subfigure}[b]{204.7pt}\centering
-  \includegraphics[width=202.7pt]{l03_nor_as_and}\caption{AND}
+\begin{subfigure}[b]{207.2pt}\centering
+  \includegraphics[width=205.2pt]{l03_nor_as_and}\caption{AND}
 \end{subfigure}
 \caption{Universal gates: NOT, AND and OR built from NAND gates only (top row) or from NOR gates only (bottom row).}\label{fig:universal}
+\end{figure}
+
+\paragraph{NAND and NOR chips.} The 74LS00 holds four 2-input NAND gates and the 74LS02 four 2-input NOR gates (\cref{fig:ic-universal}); the CMOS 4000-series equivalents are the CD4011 and CD4001. Note that the 7402 places the output of each gate \emph{before} its inputs, unlike the 7400.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{347pt}\centering
+  \includegraphics[width=345.0pt]{l03_ic_7400}\caption{74LS00: four 2-input NAND gates}
+\end{subfigure}
+\\[8pt]
+\begin{subfigure}[b]{347pt}\centering
+  \includegraphics[width=345.0pt]{l03_ic_7402}\caption{74LS02: four 2-input NOR gates}
+\end{subfigure}
+\caption{NAND and NOR ICs: package (left) and internal connections (right, top view).}\label{fig:ic-universal}
 \end{figure}
 
 \subsection{Two-level NAND--NAND implementation of an SOP}
@@ -288,27 +302,22 @@ This is the standard implementation when the expression was found by grouping 0s
 
 \begin{figure}[htbp]
 \centering
-\begin{subfigure}[b]{236.0pt}\centering
-  \includegraphics[width=234.0pt]{l03_two_level_sop}\caption{AND--OR}
+\begin{subfigure}[b]{229.5pt}\centering
+  \includegraphics[width=227.5pt]{l03_two_level_sop}\caption{AND--OR}
 \end{subfigure}
 \\[6pt]
-\begin{subfigure}[b]{236.0pt}\centering
-  \includegraphics[width=234.0pt]{l03_two_level_sop_nand}\caption{NAND--NAND}
+\begin{subfigure}[b]{229.5pt}\centering
+  \includegraphics[width=227.5pt]{l03_two_level_sop_nand}\caption{NAND--NAND}
 \end{subfigure}
 \\[6pt]
-\begin{subfigure}[b]{247.6pt}\centering
-  \includegraphics[width=245.6pt]{l03_two_level_pos}\caption{OR--AND}
+\begin{subfigure}[b]{229.5pt}\centering
+  \includegraphics[width=227.5pt]{l03_two_level_pos}\caption{OR--AND}
+\end{subfigure}
+\\[6pt]
+\begin{subfigure}[b]{229.5pt}\centering
+  \includegraphics[width=227.5pt]{l03_two_level_pos_nor}\caption{NOR--NOR}
 \end{subfigure}
 \caption{Two-level circuits: an SOP as AND--OR and as NAND--NAND (a, b); a POS as OR--AND and as NOR--NOR (c, d).}\label{fig:twolevel}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\ContinuedFloat
-\begin{subfigure}[b]{247.6pt}\centering
-  \includegraphics[width=245.6pt]{l03_two_level_pos_nor}\caption{NOR--NOR}
-\end{subfigure}
-\caption[]{Two-level circuits: an SOP as AND--OR and as NAND--NAND (a, b); a POS as OR--AND and as NOR--NOR (c, d).}
 \end{figure}
 
 \section{Exclusive-OR and Exclusive-NOR}
@@ -320,14 +329,28 @@ and XOR is commutative and associative, $A\xor B = B\xor A$ and $(A\xor B)\xor C
 
 \begin{figure}[htbp]
 \centering
-\begin{subfigure}[b]{144.7pt}\centering
-  \includegraphics[width=142.7pt]{l03_xor_symbol}\caption{XOR}
+\begin{subfigure}[b]{147.2pt}\centering
+  \includegraphics[width=145.2pt]{l03_xor_symbol}\caption{XOR}
 \end{subfigure}
 \hfill
-\begin{subfigure}[b]{144.7pt}\centering
-  \includegraphics[width=142.7pt]{l03_xnor_symbol}\caption{XNOR}
+\begin{subfigure}[b]{147.2pt}\centering
+  \includegraphics[width=145.2pt]{l03_xnor_symbol}\caption{XNOR}
 \end{subfigure}
 \caption{Symbols and truth tables of XOR and XNOR.}\label{fig:xor}
+\end{figure}
+
+\paragraph{XOR and XNOR chips.} The 74LS86 holds four XOR gates and the 74LS266 four XNOR gates (\cref{fig:ic-xor}); the CMOS 4000-series equivalents are the CD4070 and CD4077. The outputs of the 74LS266 are \term{open collector}, so each needs a pull-up resistor to $V_{CC}$.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{347pt}\centering
+  \includegraphics[width=345.0pt]{l03_ic_7486}\caption{74LS86: four XOR gates}
+\end{subfigure}
+\\[8pt]
+\begin{subfigure}[b]{347pt}\centering
+  \includegraphics[width=345.0pt]{l03_ic_74266}\caption{74LS266: four XNOR gates}
+\end{subfigure}
+\caption{XOR and XNOR ICs: package (left) and internal connections (right, top view).}\label{fig:ic-xor}
 \end{figure}
 
 \subsection{Odd and even functions}
@@ -342,16 +365,16 @@ The XOR of several variables is 1 when an \emph{odd} number of its inputs are 1;
   \includegraphics[width=181.5pt]{l03_kmap_odd}\caption{K-map of the odd function $A\xor B\xor C$}
 \end{subfigure}
 \hfill
-\begin{subfigure}[b]{173.5pt}\centering
-  \includegraphics[width=171.5pt]{l03_logic_odd}\caption{logic diagram of the odd function}
+\begin{subfigure}[b]{162.2pt}\centering
+  \includegraphics[width=160.2pt]{l03_logic_odd}\caption{logic diagram of the odd function}
 \end{subfigure}
 \\[6pt]
 \begin{subfigure}[b]{183.5pt}\centering
   \includegraphics[width=181.5pt]{l03_kmap_even}\caption{K-map of the even function $(A\xor B\xor C)'$}
 \end{subfigure}
 \hfill
-\begin{subfigure}[b]{173.5pt}\centering
-  \includegraphics[width=171.5pt]{l03_logic_even}\caption{logic diagram of the even function}
+\begin{subfigure}[b]{162.2pt}\centering
+  \includegraphics[width=160.2pt]{l03_logic_even}\caption{logic diagram of the even function}
 \end{subfigure}
 \caption{Odd and even functions of three variables: K-maps and logic diagrams.}\label{fig:oddeven}
 \end{figure}
@@ -367,12 +390,12 @@ XOR gates are ideal for detecting errors in data transmission. A \term{parity bi
 
 \begin{figure}[htbp]
 \centering
-\begin{subfigure}[b]{261.7pt}\centering
-  \includegraphics[width=259.7pt]{l03_logic_parity_generator}\caption{generator $P=x\xor y\xor z$}
+\begin{subfigure}[b]{250.4pt}\centering
+  \includegraphics[width=248.4pt]{l03_logic_parity_generator}\caption{generator $P=x\xor y\xor z$}
 \end{subfigure}
 \\[6pt]
-\begin{subfigure}[b]{320.8pt}\centering
-  \includegraphics[width=318.8pt]{l03_logic_parity_checker}\caption{checker $C=x\xor y\xor z\xor P$}
+\begin{subfigure}[b]{309.5pt}\centering
+  \includegraphics[width=307.5pt]{l03_logic_parity_checker}\caption{checker $C=x\xor y\xor z\xor P$}
 \end{subfigure}
 \caption{Even-parity generator and checker for a 3-bit message.}\label{fig:parity}
 \end{figure}

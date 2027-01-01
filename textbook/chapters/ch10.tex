@@ -117,8 +117,8 @@ The EC-1 uses a \emph{synchronous} ROM: it samples the address at the clock edge
 
 \begin{figure}[htbp]
 \centering
-\begin{subfigure}[b]{396.7pt}\centering
-  \includegraphics[width=394.7pt]{l10_ec1_fsm_no_wait}\caption{without wait state}\label{fig:ec1-fsm-nowait}
+\begin{subfigure}[b]{407.0pt}\centering
+  \includegraphics[width=405.0pt]{l10_ec1_fsm_no_wait}\caption{without wait state}\label{fig:ec1-fsm-nowait}
 \end{subfigure}
 \caption{State diagram of the EC-1 control unit.}
 \end{figure}
@@ -126,8 +126,8 @@ The EC-1 uses a \emph{synchronous} ROM: it samples the address at the clock edge
 \begin{figure}[htbp]
 \centering
 \ContinuedFloat
-\begin{subfigure}[b]{396.7pt}\centering
-  \includegraphics[width=394.7pt]{l10_ec1_fsm}\caption{with wait state}\label{fig:ec1-fsm}
+\begin{subfigure}[b]{407.0pt}\centering
+  \includegraphics[width=405.0pt]{l10_ec1_fsm}\caption{with wait state}\label{fig:ec1-fsm}
 \end{subfigure}
 \caption[]{State diagram of the EC-1 control unit.}
 \end{figure}
@@ -283,12 +283,12 @@ Halt & 1001 & 0 & 0 & 0 & 0 & -- & 0 & 0 & 0 & 1\\ \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{sidewaysfigure}
 \centering
-\includegraphics[max width=0.9\linewidth, max height=9cm]{l10_ec2_fsm}
+\includegraphics[width=\linewidth, height=380pt, keepaspectratio]{l10_ec2_fsm}
 \caption{State diagram of the EC-2 control unit.}
 \label{fig:ec2-fsm}
-\end{figure}
+\end{sidewaysfigure}
 
 With the state codes of \cref{tab:ec2-cs}, and the opcode $O_2O_1O_0$ examined in the decode state, the next-state equations are
 \begin{align*}
@@ -306,7 +306,7 @@ As a check of $D_2$: Add ($010\to0100$), Sub ($011\to0101$), In ($100\to0110$) a
 \subsection{Memory wait states and timing}
 EC-2 is a \emph{multi-cycle} processor: every instruction takes several clock cycles, and some states act as wait states for the memory (\cref{fig:ec2-wait}). The whole \textbf{fetch} cycle is a wait for the instruction to be read. The execution states of the memory-reading instructions (\texttt{LOAD}, \texttt{ADD}, \texttt{SUB}) drive the address bus and wait for the RAM data, which is captured in $A$ at the end of the cycle (asynchronous read). A \texttt{STORE} sets up the address and data and asserts \textit{MemWr}, and the RAM writes on the clock edge (synchronous write). Waiting for one cycle guarantees that the signals are stable through the chain address multiplexer $\to$ RAM $\to$ data out.
 
-\figw{250.3pt}{l10_ec2_wait_state}{Multi-cycle memory access in the EC-2.}{fig:ec2-wait}
+\figw{391.1pt}{l10_ec2_wait_state}{Multi-cycle memory access in the EC-2.}{fig:ec2-wait}
 
 \subsection{Programming example: GCD}
 The program of \cref{tab:ec2-gcd} implements Euclid's algorithm of \cref{ex:gcd}: \texttt{while (X != Y) \{ if (X > Y) X -= Y; else Y -= X; \}}. The variables occupy memory locations 30 ($X$) and 31 ($Y$), which are initialised to 15 and 25. Because EC-2 has only \texttt{JZ} and \texttt{JPOS}, the compare is done by subtraction: $A=X-Y$ is zero if they are equal (jump to the end) and positive if $X>Y$; a \texttt{JPOS} after a result that is known to be positive acts as an unconditional jump.

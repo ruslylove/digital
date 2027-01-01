@@ -151,12 +151,12 @@ Equation~\eqref{eq:fa} shows that a full adder can be built from \emph{two half 
 
 \begin{figure}[htbp]
 \centering
-\begin{subfigure}[b]{324.2pt}\centering
-  \includegraphics[width=322.2pt]{l04_circuit_full_adder}\caption{gate-level circuit}
+\begin{subfigure}[b]{306.0pt}\centering
+  \includegraphics[width=304.0pt]{l04_circuit_full_adder}\caption{gate-level circuit}
 \end{subfigure}
 \\[6pt]
-\begin{subfigure}[b]{299.2pt}\centering
-  \includegraphics[width=297.2pt]{l04_circuit_full_adder_from_ha}\caption{from two half adders}
+\begin{subfigure}[b]{375.1pt}\centering
+  \includegraphics[width=373.1pt]{l04_circuit_full_adder_from_ha}\caption{from two half adders}
 \end{subfigure}
 \caption{Two implementations of the full adder.}\label{fig:fa}
 \end{figure}
@@ -166,7 +166,7 @@ Equation~\eqref{eq:fa} shows that a full adder can be built from \emph{two half 
 \subsection{Ripple-carry adder}
 To add two $n$-bit numbers we cascade $n$ full adders: the carry-out of stage $i$ becomes the carry-in of stage $i+1$. The first carry-in $C_0$ is 0 for ordinary addition. \Cref{fig:ripple} shows a 4-bit \term{ripple-carry adder}, so called because the carry ``ripples'' from the least significant to the most significant stage. \Cref{lst:ripple} describes it in VHDL using a \code{std_logic_vector}, which is an array of bits written with an index range such as \code{(3 downto 0)}, and an internal vector of carries.
 
-\figw{301.8pt}{l04_circuit_ripple_adder}{A 4-bit ripple-carry adder built from four full adders.}{fig:ripple}
+\figside{500pt}{l04_circuit_ripple_adder}{A 4-bit ripple-carry adder built from four full adders.}{fig:ripple}
 
 \vhdlfile{../vhdl/ripple_adder_4bit.vhd}{Structural VHDL of a 4-bit ripple-carry adder.}{lst:ripple}
 
@@ -198,7 +198,7 @@ Since $A-B = A+(-B) = A+\NOT{B}+1$ in two's complement, the same adder performs 
 \subsection{Delay of the ripple-carry adder}
 The \term{critical path}, the longest delay between an input change and a stable output, of a ripple-carry adder passes through the carry chain. The worst case, for example $\bin{1111}+\bin{0001}$, requires the carry generated in the first stage to travel through every later stage. If each full adder adds two gate delays on the carry path, an $n$-bit adder has a delay of about $2n$ gate delays, so a 16-bit adder needs about $32$ gate delays (\cref{fig:rcdelay}). The delay grows linearly with $n$, which is unacceptable in a fast processor.
 
-\figw{345pt}{l04_ripple_carry_delay}{The carry must ripple through every stage in the worst case.}{fig:rcdelay}
+\figside{571.0pt}{l04_ripple_carry_delay}{The carry must ripple through every stage in the worst case.}{fig:rcdelay}
 
 \subsection{Generate and propagate}
 A \term{carry-lookahead adder} (CLA) computes all the carries in parallel directly from the inputs, which removes the long dependency chain. The key is to re-express the full adder in terms of two signals for each bit position $i$:
@@ -220,7 +220,7 @@ Substituting repeatedly removes the dependence on the previous carry:
 \end{align*}
 Each carry is a two-level AND--OR expression of the $P_i$, $G_i$ and $C_0$ only, and all four are computed at the same time (\cref{fig:cla4}).
 
-\figw{364.8pt}{l04_circuit_cla_4bit}{Block diagram of a 4-bit carry-lookahead adder: a P/G generator for each bit, the lookahead logic, and sum XOR gates.}{fig:cla4}
+\figside{531.0pt}{l04_circuit_cla_4bit}{Block diagram of a 4-bit carry-lookahead adder: a P/G generator for each bit, the lookahead logic, and sum XOR gates.}{fig:cla4}
 
 \Cref{lst:cla-logic} is the lookahead logic block in VHDL and \cref{lst:cla4} is the top-level design, which instantiates the P/G units, the lookahead block and the sum gates.
 
@@ -241,7 +241,7 @@ and similarly $P^*_1,G^*_1$ for bits 4--7, $P^*_2,G^*_2$ for bits 8--11 and $P^*
 \end{align*}
 The structure is shown in \cref{fig:cla16}.
 
-\figw{\linewidth}{l04_16_bit_cla}{A 16-bit adder with four 4-bit carry-lookahead blocks and a second-level lookahead unit.}{fig:cla16}
+\figside{501.5pt}{l04_16_bit_cla}{A 16-bit adder with four 4-bit carry-lookahead blocks and a second-level lookahead unit.}{fig:cla16}
 
 \begin{example}{Delay comparison for 16 bits}{cladelay}
 Take one gate delay as $t$.
@@ -356,6 +356,20 @@ Subtraction uses two's complement ($A+\NOT{B}+1$, \cref{sec:adders}).
 \centering
 \includegraphics[width=225.6pt]{l05_alu_74381_block}
 \caption{The 74381 ALU: block symbol.}\label{fig:alu-block}
+\end{figure}
+
+\Cref{fig:ic-alu} shows the chip as a 20-pin DIP (here the fast TTL version, 74F381) and a simplified view of what is inside. A decoder turns $S_2S_1S_0$ into internal control signals that are shared by four identical bit slices, and a carry-lookahead block computes the carry into every slice at once. $\overline{P}$ and $\overline{G}$ are active low.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{233pt}\centering
+  \includegraphics[width=230.9pt]{l04_ic_74381}\caption{package (left) and pin assignment (top view)}
+\end{subfigure}
+\\[8pt]
+\begin{subfigure}[b]{311pt}\centering
+  \includegraphics[width=309.5pt]{l04_ic_74381_internal}\caption{internal structure (simplified)}
+\end{subfigure}
+\caption{The 74381 ALU integrated circuit.}\label{fig:ic-alu}
 \end{figure}
 
 \section{Fractions and Floating Point}\label{sec:fixfloat}

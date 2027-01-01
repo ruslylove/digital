@@ -84,7 +84,7 @@ $A=A+3$ & 1 & 1\\ $A=B+C$ & 1 & 0\\ \bottomrule
 \subsection{Status signals and conditional operations}
 To implement a conditional such as \textbf{IF} $(A=0)$ the datapath must produce a \emph{status signal} for the control unit. An equality comparator can compare a register with a constant (\cref{fig:dp-if}a). For $A=0$ in an 8-bit register there is a cheaper solution: a single 8-input NOR gate, whose output is 1 only if every bit of $A$ is 0 (\cref{fig:dp-if}b). Similarly, a magnitude comparator (\cref{sec:comparator}) produces $A>B$.
 
-\figw{332.0pt}{l09_datapath_if}{Generating the status signal $(A=0)$: (a)~comparator with the constant $0$; (b)~8-input NOR gate.}{fig:dp-if}
+\figw{334.4pt}{l09_datapath_if}{Generating the status signal $(A=0)$: (a)~comparator with the constant $0$; (b)~8-input NOR gate.}{fig:dp-if}
 
 \subsection{An if-then-else datapath}
 Consider the algorithm
@@ -93,7 +93,7 @@ INPUT A;\quad IF (A = 5) THEN B = 8 ELSE B = 13; \quad OUTPUT B
 \end{center}
 The datapath of \cref{fig:ite-dp} has register $A$ (the input), register $B$ (the result), a multiplexer selecting the constant 8 or 13, an AND gate that generates the status signal $(A=5)$ by decoding the bit pattern $0101$ (the inputs for $A_3$ and $A_1$ are inverted), and an output buffer controlled by $Out$. The control signals are $ALoad$, $BLoad$, $Muxsel$ ($1$ selects 8, $0$ selects 13) and $Out$. The algorithm is converted into a sequence of control words (\cref{tab:cw-ite}); the control unit decides between control words 2 and 3 using the status signal $(A=5)$.
 
-\figw{282.1pt}{l09_datapath_if_then_else}{Datapath for the if-then-else algorithm.}{fig:ite-dp}
+\figw{284.5pt}{l09_datapath_if_then_else}{Datapath for the if-then-else algorithm.}{fig:ite-dp}
 
 \begin{table}[htbp]
 \centering
@@ -113,7 +113,7 @@ Sum = 0\\ i = 1\\ DO \{\\ \quad Sum = Sum + i\\ \quad i = i + 1\\ \} WHILE (i !=
 \end{center}
 The datapath needs two registers, $Sum$ and $i$, an adder, and a gate that signals when $i\neq11$. We build it (\cref{fig:sum-dp}) with \emph{one} adder, whose first input is always $i$ and whose second input is chosen by $\mathit{addMux}$: $Sum$ (0) or the constant 1 (1). The adder output $R$ goes to both registers through input multiplexers: $\mathit{sumMux}$ chooses between $R$ (0) and the constant 0 (1), and $\mathit{iMux}$ between $R$ (0) and the constant 1 (1). With these selections each instruction of the algorithm is one control word (\cref{tab:cw-sum}): $Sum=0$ is $sumLoad=1$, $sumMux=1$; $i=1$ is $iLoad=1$, $iMux=1$; $Sum=Sum+i$ is $sumLoad=1$, $sumMux=0$, $addMux=0$; $i=i+1$ is $iLoad=1$, $iMux=0$, $addMux=1$; and the output is $OE=1$. The loop is made by the control unit (\cref{sec:cu-design}).
 
-\figw{370.5pt}{l09_datapath_sum_1_to_10}{A datapath for summing the numbers from 1 to 10 with one adder and three multiplexers. The status signal $(i\neq11)$ is a NAND gate whose inputs for the zero bits of $11=00001011_2$ are inverted; the output $Sum$ is enabled by $OE$.}{fig:sum-dp}
+\figw{373.0pt}{l09_datapath_sum_1_to_10}{A datapath for summing the numbers from 1 to 10 with one adder and three multiplexers. The status signal $(i\neq11)$ is a NAND gate whose inputs for the zero bits of $11=00001011_2$ are inverted; the output $Sum$ is enabled by $OE$.}{fig:sum-dp}
 
 \begin{table}[htbp]
 \centering
@@ -161,16 +161,16 @@ The control logic is \cref{fig:cnt-logic}; connected to the datapath it forms th
 
 \begin{figure}[htbp]
 \centering
-\begin{subfigure}[b]{174.9pt}\centering
-  \includegraphics[width=172.9pt]{l09_counter_fsm}\caption{control FSM}\label{fig:cnt-fsm}
+\begin{subfigure}[b]{272.2pt}\centering
+  \includegraphics[width=270.2pt]{l09_counter_fsm}\caption{control FSM}\label{fig:cnt-fsm}
 \end{subfigure}
 \hfill
 \begin{subfigure}[b]{202.6pt}\centering
   \includegraphics[width=200.6pt]{l09_counter_datapath}\caption{datapath}\label{fig:cnt-dp}
 \end{subfigure}
 \\[6pt]
-\begin{subfigure}[b]{300.0pt}\centering
-  \includegraphics[width=298.0pt]{l09_counter_logic}\caption{control logic}\label{fig:cnt-logic}
+\begin{subfigure}[b]{300.2pt}\centering
+  \includegraphics[width=298.2pt]{l09_counter_logic}\caption{control logic}\label{fig:cnt-logic}
 \end{subfigure}
 \caption{The counter processor of \cref{ex:cu1}.}
 \end{figure}
@@ -178,8 +178,8 @@ The control logic is \cref{fig:cnt-logic}; connected to the datapath it forms th
 \begin{figure}[htbp]
 \centering
 \ContinuedFloat
-\begin{subfigure}[b]{409.4pt}\centering
-  \includegraphics[width=407.4pt]{l09_counter_combined}\caption{complete processor}\label{fig:cnt-comb}
+\begin{subfigure}[b]{411.9pt}\centering
+  \includegraphics[width=409.9pt]{l09_counter_combined}\caption{complete processor}\label{fig:cnt-comb}
 \end{subfigure}
 \caption[]{The counter processor of \cref{ex:cu1}.}
 \end{figure}
@@ -215,12 +215,12 @@ Muxsel is 1 in $S_{equal}$ (select 8) and 0 in $S_{notequal}$ (select 13); in $S
 
 \begin{figure}[htbp]
 \centering
-\begin{subfigure}[b]{259.9pt}\centering
-  \includegraphics[width=257.9pt]{l09_if_then_else_fsm_no_extra}\caption{without wait state}\label{fig:ite-fsm-noextra}
+\begin{subfigure}[b]{404.9pt}\centering
+  \includegraphics[width=402.9pt]{l09_if_then_else_fsm_no_extra}\caption{without wait state}\label{fig:ite-fsm-noextra}
 \end{subfigure}
 \\[6pt]
-\begin{subfigure}[b]{271.2pt}\centering
-  \includegraphics[width=269.2pt]{l09_if_then_else_fsm}\caption{with wait state}\label{fig:ite-fsm}
+\begin{subfigure}[b]{407.0pt}\centering
+  \includegraphics[width=405.0pt]{l09_if_then_else_fsm}\caption{with wait state}\label{fig:ite-fsm}
 \end{subfigure}
 \caption{Control-unit state diagrams for the if-then-else algorithm.}
 \end{figure}
@@ -254,8 +254,8 @@ For $X=25$, $Y=15$: $X>Y$, so $X=10$; $X<Y$, so $Y=5$; $X>Y$, so $X=5$; now $X=Y
 
 \begin{figure}[htbp]
 \centering
-\begin{subfigure}[b]{412.0pt}\centering
-  \includegraphics[width=399.0pt]{l09_gcd_datapath}\caption{datapath}\label{fig:gcd-dp}
+\begin{subfigure}[b]{403.6pt}\centering
+  \includegraphics[width=401.6pt]{l09_gcd_datapath}\caption{datapath}\label{fig:gcd-dp}
 \end{subfigure}
 \caption{The GCD processor.}
 \end{figure}
@@ -263,8 +263,8 @@ For $X=25$, $Y=15$: $X>Y$, so $X=10$; $X<Y$, so $Y=5$; $X>Y$, so $X=5$; now $X=Y
 \begin{figure}[htbp]
 \centering
 \ContinuedFloat
-\begin{subfigure}[b]{219.0pt}\centering
-  \includegraphics[width=217.0pt]{l09_gcd_fsm}\caption{control FSM}\label{fig:gcd-fsm}
+\begin{subfigure}[b]{341.1pt}\centering
+  \includegraphics[width=339.1pt]{l09_gcd_fsm}\caption{control FSM}\label{fig:gcd-fsm}
 \end{subfigure}
 \caption[]{The GCD processor.}
 \end{figure}
