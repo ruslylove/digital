@@ -33,9 +33,7 @@
         \draw (FF\i.pin 4) -- ++(0, 0) coordinate (Qbar\i_out);
     }
     
-    % FF0 Logic: T=1
-    \draw (FF0.pin 1) -- ++(-0.5, 0) coordinate (T0_stub);
-    \draw (T0_stub) -- ++(-0.5,0) node[left] (logic_1) {'1'};
+    % FF0: T0 = Up + Down (drawn after the first-stage gates below)
     
     % Cascading Carry/Borrow Logic
     % We need to generate T inputs for FF1, FF2, FF3.
@@ -86,21 +84,21 @@
             % Interlock: Down signal to AND_DOWN is (Down AND NOT Up)
             
             % Up Input
-            \draw (AND_UP_0.in 1) -- ++(-3.5, 0) node[left] (up_in) {Up};
+            \draw (AND_UP_0.in 1) -- ++(-5.0, 0) node[left] (up_in) {Up};
             
             % NOT Up
-            \node[not port, scale=0.6, rotate=-90] (NOT_UP) at ($(up_in) + (1.0, -1.0)$) {};
+            \node[not port, scale=0.6, rotate=-90] (NOT_UP) at ($(up_in) + (2.0, -1.0)$) {};
             \draw (up_in-|NOT_UP.in) |- (NOT_UP.in);
             \draw node[circ] at (up_in-|NOT_UP.in) {};
             
             % Interlock AND gate
-            \node[and port, scale=0.7] (AND_INTERLOCK) at ($(AND_DOWN_0.in 2) + (-1.5, 0)$) {};
+            \node[and port, scale=0.7] (AND_INTERLOCK) at ($(AND_DOWN_0.in 2) + (-2.1, 0)$) {};
             
             % Inputs to Interlock AND
             % In 1: NOT Up
             \draw (NOT_UP.out) |- (AND_INTERLOCK.in 1);
             % In 2: Down Input
-            \draw (AND_INTERLOCK.in 2) -- ++(-1.0, 0) node[left] (down_in) {Down};
+            \draw (AND_INTERLOCK.in 2) -- (AND_INTERLOCK.in 2 -| up_in.east) node[left] (down_in) {Down};
             
             % Output to AND_DOWN_0
             \draw (AND_INTERLOCK.out) -- (AND_DOWN_0.in 2);
@@ -135,6 +133,12 @@
         \draw (OR_\i.out) -- ++(0.2, 0) |- (FF\next.pin 1);
     }
     
+    % T0 = Up + (Down and not Up): A0 toggles only while counting
+    \node[or port, scale=0.7] (OR_T0) at (-1.6, 0 |- FF0.pin 1) {};
+    \draw (OR_T0.out) -- (FF0.pin 1);
+    \draw (-2.6, 0 |- AND_UP_0.in 1) node[circ] {} |- (OR_T0.in 1);
+    \draw (AND_INTERLOCK.out) ++(0.1, 0) node[circ] {} -- ++(0, -0.8) -| (-2.35, 1.0) |- (OR_T0.in 2);
+
     % Clock Distribution
     \draw (clk_in) -| (FF3.pin 3);
     

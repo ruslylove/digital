@@ -198,7 +198,7 @@ Since $A-B = A+(-B) = A+\NOT{B}+1$ in two's complement, the same adder performs 
 \subsection{Delay of the ripple-carry adder}
 The \term{critical path}, the longest delay between an input change and a stable output, of a ripple-carry adder passes through the carry chain. The worst case, for example $\bin{1111}+\bin{0001}$, requires the carry generated in the first stage to travel through every later stage. If each full adder adds two gate delays on the carry path, an $n$-bit adder has a delay of about $2n$ gate delays, so a 16-bit adder needs about $32$ gate delays (\cref{fig:rcdelay}). The delay grows linearly with $n$, which is unacceptable in a fast processor.
 
-\figside{605pt}{lect_4_ripple_carry_delay}{The carry must ripple through every stage in the worst case.}{fig:rcdelay}
+\figw{345pt}{lect_4_ripple_carry_delay}{The carry must ripple through every stage in the worst case.}{fig:rcdelay}
 
 \subsection{Generate and propagate}
 A \term{carry-lookahead adder} (CLA) computes all the carries in parallel directly from the inputs, which removes the long dependency chain. The key is to re-express the full adder in terms of two signals for each bit position $i$:
@@ -241,7 +241,7 @@ and similarly $P^*_1,G^*_1$ for bits 4--7, $P^*_2,G^*_2$ for bits 8--11 and $P^*
 \end{align*}
 The structure is shown in \cref{fig:cla16}.
 
-\figside{501.5pt}{lect_4_16-bit_cla}{A 16-bit adder with four 4-bit carry-lookahead blocks and a second-level lookahead unit.}{fig:cla16}
+\figw{\linewidth}{lect_4_16-bit_cla}{A 16-bit adder with four 4-bit carry-lookahead blocks and a second-level lookahead unit.}{fig:cla16}
 
 \begin{example}{Delay comparison for 16 bits}{cladelay}
 Take one gate delay as $t$.
@@ -381,7 +381,7 @@ Floating point represents a number as a sign, a significand (mantissa) and a pow
 \end{equation}
 The exponent values $E=0$ and $E=255$ are reserved for zero and subnormal numbers, and for infinity and \emph{not-a-number} (NaN). Normal single-precision numbers range from about $1.2\times10^{-38}$ to $3.4\times10^{38}$ with about seven significant decimal digits. A useful discussion of the pitfalls of floating-point arithmetic is given by Goldberg~\cite{goldberg1991}.
 
-\figside{448.1pt}{lect_4_floating_point_32bit}{The IEEE~754 single-precision format.}{fig:fp32}
+\figw{\linewidth}{lect_4_floating_point_32bit}{The IEEE~754 single-precision format.}{fig:fp32}
 
 \begin{example}{Encoding $3.5$ and $-6.25$}{ieee}
 \textbf{(a)} $3.5=\bin{11.1}=\bin{1.11}\times2^1$. $S=0$; $E=1+127=128=\bin{10000000}$; $M=\bin{11}$ followed by 21 zeros. The word is $\bin{0\ 10000000\ 11000000000000000000000}$, or $\mathrm{40600000}_{16}$.

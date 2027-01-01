@@ -1,0 +1,47 @@
+% Book-only layout (upright page) of ../tex/lect_7_4bit_synchronous_counter.tex; the slides use the original.
+\documentclass[border=10pt]{standalone}
+\usepackage{circuitikz}
+\usetikzlibrary{calc}
+
+\begin{document}
+\begin{circuitikz}[american, scale=1.0]
+    \ctikzset{logic ports=ieee}
+    \ctikzset{flipflops/scale=0.85}
+    
+
+    \def\ffdist{6}
+    \def\rowdist{5.6}
+    \def\gatey{1.8}
+    \foreach \i/\c/\r in {0/0/0, 1/1/0, 2/0/1, 3/1/1} {
+        \node[flipflop JK] (FF\i) at (\c*\ffdist, -\r*\rowdist) {};
+        \node[above] at (FF\i.n) {$Q_\i$};
+        \draw (FF\i.pin 6) -- ++(0.5, 0) coordinate (Q\i_out);
+        \draw (Q\i_out) -- ++(0.5, 0) node[label={right:$A_\i$}] {};
+        \draw (FF\i.pin 1) -- ++(-0.5, 0) coordinate (J\i);
+        \draw (FF\i.pin 3) -- ++(-0.5, 0) coordinate (K\i);
+        \node[and port, scale=0.8] (AND\i) at ($(FF\i) + (2.9, \gatey)$) {};
+        % J = K = carry into this stage
+        \draw (K\i) to[short, -*] (J\i |- AND\i.in 1);
+        \node[circ] at (J\i) {};
+        \draw (J\i |- AND\i.in 1) -- (AND\i.in 1);
+        \draw (Q\i_out) ++(0.2, 0) node[circ] {} |- (AND\i.in 2);
+    }
+    \node[left] (en) at (-2.6, 0 |- AND0.in 1) {Enable};
+    \draw (en) -- (J0 |- AND0.in 1);
+    % carry chain
+    \draw (AND0.out) -- ++(0.15, 0) |- (J1 |- AND1.in 1);
+    \draw (AND1.out) -- ++(0.35, 0) -- ++(0, -4.35) coordinate (c1) -- (-2.0, 0 |- c1) |- (J2 |- AND2.in 1);
+    \draw (AND2.out) -- ++(0.15, 0) |- (J3 |- AND3.in 1);
+    \draw (AND3.out) -- ++(0.3, 0) node[right] {TC};
+    % common clock
+    \coordinate (C0) at (-1.6, -1.7);
+    \coordinate (C1) at (-1.6, -1.7-\rowdist);
+    \node[left] (clk) at (-2.6, -1.7) {Clock};
+    \draw (clk) -- (C0) node[circ] {} -- (C1);
+    \draw (C0) -| (FF1.pin 2);
+    \draw (FF0.pin 2) -- (FF0.pin 2 |- C0) node[circ] {};
+    \draw (C1) -| (FF3.pin 2);
+    \draw (FF2.pin 2) -- (FF2.pin 2 |- C1) node[circ] {};
+
+\end{circuitikz}
+\end{document}

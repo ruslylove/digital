@@ -399,7 +399,7 @@ An up-down counter is capable of counting in both ascending and descending order
 :: right ::
 
 <div class="flex justify-center mt-2">
-    <img src="/lect_7_4bit_up_down_counter_state_diagram.svg" class="rounded-lg bg-white w-80" alt="State Diagram of 4-bit Up-Down Counter">
+    <img src="/lect_7_4bit_up_down_counter_state_diagram.svg" class="rounded-lg bg-white h-80" alt="State Diagram of 4-bit Up-Down Counter">
 </div>
 <div class="text-center text-sm opacity-50 mt-2">Figure 7-15: State Diagram of 4-Bit Up/Down Counter</div>
 

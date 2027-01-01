@@ -1,59 +1,48 @@
-\documentclass[border=10pt]{standalone}
+\documentclass[border=6pt]{standalone}
 \usepackage{tikz}
-\usetikzlibrary{automata, positioning, arrows.meta, calc}
+\usetikzlibrary{arrows.meta}
 
 \begin{document}
 \begin{tikzpicture}[
-    ->, >=Stealth, 
-    shorten >=1pt, 
-    auto, 
-    node distance=2.5cm, 
-    thick
+    >={Stealth[length=3.4mm, width=2.8mm]},
+    line width=1.3pt,
+    st/.style={circle, draw, thick, minimum size=2.5cm, inner sep=0pt, align=center},
 ]
+    \def\R{5.0}
 
-    % Circular layout for states 0-15
-    \def\radius{6.0cm}
-    \def\n{16} % Number of states
-    
-    \foreach \i in {0,...,15} {
-        % Angle: 90 degrees is top (0), clockwise is negative angle
-        % 360/16 = 22.5 degrees per step
-        % Start at 90 (Top) -> 0
-        \pgfmathsetmacro{\angle}{90 - \i * 22.5}
-        \node[state, font=\LARGE] (s\i) at (\angle:\radius) {\i};
-    }
-    
-    % Transitions
-    % UP Count (Clockwise, Red) - Inner Arcs or standard edges
-    % DOWN Count (Counter-Clockwise, Blue) - Outer Arcs
-    
-    % Loop for edges
-    \foreach \i in {0,...,15} {
-        \pgfmathsetmacro{\next}{int(mod(\i+1,16))}
-        \pgfmathsetmacro{\prev}{int(mod(\i-1+16,16))}
-        
-        % Up Count: i -> next
-        \path[red] (s\i) edge [bend left=15] node[font=\small, text=red, swap] {} (s\next);
-        
-        % Down Count: i -> prev
-        \path[blue] (s\i) edge [bend left=15] node[font=\small, text=blue, swap] {} (s\prev);
-    }
-    
-    % Labels for Up/Down legend or annotation
-    %\node[red, font=\Large] at (0, 1.0) {Up Count};
-    %\node[blue, font=\Large] at (0, -1.0) {Down Count};
-    
-    % Binary Values
-    \foreach \i/\bin in {
-        0/0000, 1/0001, 2/0010, 3/0011, 
-        4/0100, 5/0101, 6/0110, 7/0111, 
-        8/1000, 9/1001, 10/1010, 11/1011, 
-        12/1100, 13/1101, 14/1110, 15/1111
+    % Six of the 16 states are shown, clockwise from the top.
+    \foreach \a/\i/\bin in {
+        90/0/0000, 45/1/0001, 0/2/0010, -90/8/1000, -180/14/1110, -225/15/1111%
     } {
-        \pgfmathsetmacro{\angle}{90 - \i * 22.5}
-        % Position label radially outside
-        \node[font=\large, color=gray] at (\angle:\radius+1cm) {\bin};
+        \node[st] at (\a:\R) {{\Huge\bfseries \i}\\[2pt]{\LARGE\ttfamily \bin}};
     }
 
+    % The hidden states 3--7 and 9--13.
+    \foreach \a in {-45, -135} {
+        \foreach \d in {-6, 0, 6} {
+            \fill (\a+\d:\R) circle (2.4pt);
+        }
+    }
+
+    % Up count (red, outer, clockwise).  Down count (blue, inner).
+    % from/to are the angles where each arc starts and ends.
+    \foreach \from/\to in {
+        74/61,       % 0 -- 1
+        29/16,       % 1 -- 2
+        -16/-34,     % 2 -- ...
+        -56/-74,     % ... -- 8
+        -106/-124,   % 8 -- ...
+        -146/-164,   % ... -- 14
+        -196/-209,   % 14 -- 15
+        -241/-254    % 15 -- 0
+    } {
+        \draw[->, red]  (\from:\R+0.38) arc (\from:\to:\R+0.38);
+        \draw[->, blue] (\to:\R-0.38)   arc (\to:\from:\R-0.38);
+    }
+
+    % Legend in the middle
+    \draw[->, red]  (-2.1, 0.6) -- ++(1.3,0) node[right, black, font=\huge] {Up $=1$};
+    \draw[->, blue] (-0.8,-0.6) -- ++(-1.3,0);
+    \node[right, font=\huge] at (-0.8,-0.6) {Down $=1$};
 \end{tikzpicture}
 \end{document}

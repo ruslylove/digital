@@ -1,0 +1,68 @@
+% Book-only layout (upright page) of ../tex/lect_7_4bit_up_down_counter.tex; the slides use the original.
+\documentclass[border=10pt]{standalone}
+\usepackage{circuitikz}
+\usetikzlibrary{calc}
+
+\begin{document}
+\begin{circuitikz}[american, scale=1.0]
+    \ctikzset{logic ports=ieee}
+    \ctikzset{flipflops/scale=0.85}
+    
+
+    \def\ffdist{6}
+    \def\rowdist{8.6}
+    \foreach \i/\c/\r in {0/0/0, 1/1/0, 2/0/1, 3/1/1} {
+        \node[flipflop T] (FF\i) at (\c*\ffdist, -\r*\rowdist) {};
+        \node[above] at (FF\i.n) {$T_\i$};
+        \coordinate (Q\i_out) at (FF\i.pin 6);
+        \draw (Q\i_out) -- ++(0.5, 0) node[label={right:$A_\i$}] {};
+    }
+    % carry (up) and borrow (down) gates after stages 0, 1 and 2
+    \foreach \i/\x/\y in {0/2.5/0, 1/8.5/0, 2/2.5/1} {
+        \node[and port, scale=0.7] (AU\i) at (\x, 4.0-\y*\rowdist) {};
+        \node[and port, scale=0.7] (AD\i) at (\x, 2.5-\y*\rowdist) {};
+        \node[or port, scale=0.7] (OR\i) at (\x+1.5, 3.25-\y*\rowdist) {};
+        \draw (AU\i.out) |- (OR\i.in 1);
+        \draw (AD\i.out) |- (OR\i.in 2);
+        \draw (Q\i_out) ++(0.2, 0) node[circ] {} |- (AU\i.in 2);
+        \draw (FF\i.pin 4) |- (AD\i.in 1);
+    }
+    % T inputs
+    \draw (OR0.out) -- ++(0.2, 0) |- (FF1.pin 1);
+    \draw (OR2.out) -- ++(0.2, 0) |- (FF3.pin 1);
+    % second stage of the carry chains
+    \draw (AU0.out) node[circ] {} -- ++(0.2, 0) |- (AU1.in 1);
+    \draw (AD0.out) node[circ] {} -- ++(0.2, 0) |- (AD1.in 2);
+    % to the second row: carry, borrow and T2
+    \draw (AU1.out) node[circ] {} -- ++(0, 0.9) -| (11.1, -2.2) -- (-0.2, -2.2) |- (AU2.in 1);
+    \draw (AD1.out) node[circ] {} -- ++(0, -0.8) -| (10.7, -2.6) -- (0.2, -2.6) |- (AD2.in 2);
+    \draw (OR1.out) -- ++(0.15, 0) |- (-1.3, -3.0) |- (FF2.pin 1);
+
+    % Up and Down inputs; Down is ignored while Up = 1
+    \node[left] (up) at (-4.6, 0 |- AU0.in 1) {Up};
+    \draw (up) -- (AU0.in 1);
+    \node[not port, scale=0.6, rotate=-90] (NOTUP) at (-2.2, 3.2) {};
+    \draw (NOTUP.in) -- (NOTUP.in |- AU0.in 1) node[circ] {};
+    \node[and port, scale=0.7] (INT) at ($(AD0.in 2) + (-2.1, 0)$) {};
+    \draw (NOTUP.out) |- (INT.in 1);
+    \node[left] (down) at (-4.6, 0 |- INT.in 2) {Down};
+    \draw (down) -- (INT.in 2);
+    \draw (INT.out) -- (AD0.in 2);
+    % T0 = Up + Down
+    \node[or port, scale=0.7] (OR_T0) at (-1.9, 0 |- FF0.pin 1) {};
+    \draw (OR_T0.out) -- (FF0.pin 1);
+    \draw (-3.8, 0 |- AU0.in 1) node[circ] {} |- (OR_T0.in 1);
+    \draw (INT.out) ++(0.1, 0) node[circ] {} -- ++(0, -0.8) -| (-3.4, 1.0) |- (OR_T0.in 2);
+
+    % common clock
+    \coordinate (C0) at (-3.0, -1.7);
+    \coordinate (C1) at (-3.0, -1.7-\rowdist);
+    \node[left] (clk) at (-4.6, -1.7) {Clock};
+    \draw (clk) -- (C0) node[circ] {} -- (C1);
+    \draw (C0) -| (FF1.pin 3);
+    \draw (FF0.pin 3) -- (FF0.pin 3 |- C0) node[circ] {};
+    \draw (C1) -| (FF3.pin 3);
+    \draw (FF2.pin 3) -- (FF2.pin 3 |- C1) node[circ] {};
+
+\end{circuitikz}
+\end{document}

@@ -20,7 +20,7 @@ A \term{register} is a group of flip-flops, each of which stores one bit. An $n$
 \subsection{Register with parallel load}
 Transferring new information into a register is called \term{loading}; if all bits are transferred at the same moment it is a \term{parallel load}. A register that loads on every clock pulse cannot hold its data. A \emph{load} control input solves this (\cref{fig:regload}): a 2-to-1 multiplexer at each flip-flop input selects either the external data $I_i$ (when $\mathit{Load}=1$) or the flip-flop's own output (when $\mathit{Load}=0$), so that the register keeps its value through the feedback path. Equivalently, the clock may be \emph{gated}, but this is poor practice in synchronous design because it can introduce clock skew and glitches; a multiplexer (or a flip-flop with a clock-enable input) is preferred.
 
-\figside{509.4pt}{lect_7_4bit_register_parallel_load}{A 4-bit register with parallel load. When $\mathit{Load}=0$ the flip-flops recirculate their own outputs.}{fig:regload}
+\figw{342pt}{lect_7_4bit_register_parallel_load}{A 4-bit register with parallel load. When $\mathit{Load}=0$ the flip-flops recirculate their own outputs.}{fig:regload}
 
 \section{Shift Registers}\label{sec:shift}
 A \term{shift register} can move its stored bits to the left or right. The simplest one is a chain of D flip-flops in which the output of each is connected to the input of the next and all flip-flops share a clock (\cref{fig:shift}). At each clock pulse every bit moves one position along the chain, and a new bit enters at the \emph{serial input}. Because all flip-flops change simultaneously, each captures the \emph{old} output of its neighbour, which is why the data moves exactly one position and not through the whole chain.
@@ -97,22 +97,9 @@ $s_1$&$s_0$&Operation&$A_3^+$&$A_2^+$&$A_1^+$&$A_0^+$\\ \midrule
 \end{tabular}
 \end{table}
 
-\begin{sidewaysfigure}[htbp]
-\centering
-\begin{subfigure}[b]{363.5pt}\centering
-  \includegraphics[width=361.5pt]{lect_7_universal_shift_register_block}\caption{block diagram}
-\end{subfigure}
-\caption{A 4-bit universal shift register.}\label{fig:usr}
-\end{sidewaysfigure}
+\figw{362pt}{lect_7_universal_shift_register_block}{Block diagram of a 4-bit universal shift register.}{fig:usr}
 
-\begin{sidewaysfigure}[htbp]
-\centering
-\ContinuedFloat
-\begin{subfigure}[b]{602.0pt}\centering
-  \includegraphics[width=600.0pt]{lect_7_universal_shift_register}\caption{implementation with multiplexers}
-\end{subfigure}
-\caption[]{A 4-bit universal shift register.}
-\end{sidewaysfigure}
+\figw{381pt}{lect_7_universal_shift_register}{The universal shift register implemented with multiplexers.}{fig:usr-impl}
 
 \vhdlfile{listings/ch07_universal_shift_register.vhd}{Behavioural VHDL of a 4-bit universal shift register with asynchronous clear.}{lst:usr}
 
@@ -170,7 +157,7 @@ In a \term{synchronous counter} all flip-flops are clocked together, and combina
 \]
 \Cref{fig:sync} shows the 4-bit counter: the toggle condition of each stage is formed by a chain of AND gates. The delay of a synchronous counter is therefore the flip-flop delay plus the delay of one AND chain, independent of the number of bits if wider AND gates or a lookahead structure are used.
 
-\figside{542.9pt}{lect_7_4bit_synchronous_counter}{A 4-bit synchronous binary counter with T flip-flops.}{fig:sync}
+\figw{352pt}{lect_7_4bit_synchronous_counter}{A 4-bit synchronous binary counter with T flip-flops.}{fig:sync}
 
 \subsection{Up/down counter}
 An \term{up/down counter} counts up when $\mathit{Up}=1$ and down when $\mathit{Down}=1$ (\cref{fig:updown-state}). In the down direction a bit toggles when all lower-order bits are 0, so
@@ -179,22 +166,9 @@ An \term{up/down counter} counts up when $\mathit{Up}=1$ and down when $\mathit{
 \]
 \Cref{fig:updown} shows the circuit.
 
-\begin{sidewaysfigure}[htbp]
-\centering
-\begin{subfigure}[b]{359.5pt}\centering
-  \includegraphics[width=357.5pt]{lect_7_4bit_up_down_counter_state_diagram}\caption{state diagram}\label{fig:updown-state}
-\end{subfigure}
-\caption{Up/down counter.}
-\end{sidewaysfigure}
+\figw{340pt}{lect_7_4bit_up_down_counter_state_diagram}{State diagram of the 4-bit up/down counter.}{fig:updown-state}
 
-\begin{sidewaysfigure}[htbp]
-\centering
-\ContinuedFloat
-\begin{subfigure}[b]{514.6pt}\centering
-  \includegraphics[width=512.6pt]{lect_7_4bit_up_down_counter}\caption{4-bit synchronous up/down counter}\label{fig:updown}
-\end{subfigure}
-\caption[]{Up/down counter.}
-\end{sidewaysfigure}
+\figw{400pt}{lect_7_4bit_up_down_counter}{A 4-bit synchronous up/down counter.}{fig:updown}
 
 \subsection{Counter with parallel load}
 Counters in digital systems often need to be preset to a given value as well as counted. \Cref{tab:cnt-load} gives the function table of a counter with \emph{clear}, \emph{load} and \emph{count} controls (\cref{fig:cnt-load}), with a priority order: clear first, then load, then count. \Cref{lst:cnt-load} is the VHDL; the type \code{unsigned} of the package \code{numeric_std} allows the expression \code{count_val + 1}.

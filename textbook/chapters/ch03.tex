@@ -359,7 +359,7 @@ The XOR of several variables is 1 when an \emph{odd} number of its inputs are 1;
 \section{Application: Parity Generation and Checking}\label{sec:parity}
 XOR gates are ideal for detecting errors in data transmission. A \term{parity bit} is an extra bit appended to a message so that the total number of 1s is always even (\term{even parity}) or always odd (\term{odd parity}). \Cref{fig:parity-system} shows the system: a parity generator at the transmitter, the channel, and a parity checker at the receiver.
 
-\figside{481.9pt}{lect_3_parity_system}{A parity system: the generator appends a parity bit; the checker at the receiver signals an error.}{fig:parity-system}
+\figw{\linewidth}{lect_3_parity_system}{A parity system: the generator appends a parity bit; the checker at the receiver signals an error.}{fig:parity-system}
 
 \paragraph{Even-parity generator.} For a 3-bit message $x,y,z$ the parity bit $P$ must make the number of 1s in $(x,y,z,P)$ even. This is true if and only if $P$ is the odd function of the message: $P=x\xor y\xor z$.
 

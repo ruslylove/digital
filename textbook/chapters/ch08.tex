@@ -20,7 +20,7 @@ A \term{finite state machine} (FSM) is a computational model with a finite numbe
   \item \textbf{output logic}, a combinational circuit that generates the outputs.
 \end{enumerate}
 
-\figside{461.1pt}{lect_8_fsm_general_block_diagram}{General structure of an FSM: next-state logic, state register and output logic.}{fig:fsm-general}
+\figw{\linewidth}{lect_8_fsm_general_block_diagram}{General structure of an FSM: next-state logic, state register and output logic.}{fig:fsm-general}
 
 \section{Moore and Mealy Machines}\label{sec:models}
 The two FSM models differ in their output logic (\cref{fig:mealy-moore}).
@@ -247,40 +247,30 @@ $S_0$ (00)&00&01&1\\ $S_1$ (01)&10&10&0\\ $S_2$ (10)&00&10&0\\ unused (11)&00&00
 \end{tabular}
 \end{table}
 
-\begin{sidewaysfigure}[htbp]
+\begin{figure}[htbp]
 \centering
 \begin{subfigure}[b]{244.7pt}\centering
   \includegraphics[width=242.7pt]{lect_8_one_shot_fsm}\caption{state diagram}\label{fig:os-fsm}
 \end{subfigure}
-\caption{The Mealy one-shot circuit.}
-\end{sidewaysfigure}
-
-\begin{sidewaysfigure}[htbp]
-\centering
-\ContinuedFloat
-\begin{subfigure}[b]{499.7pt}\centering
-  \includegraphics[width=497.7pt]{lect_8_one_shot_kmaps}\caption{K-maps}\label{fig:os-km}
+\\[6pt]
+\begin{subfigure}[b]{\linewidth}\centering
+  \includegraphics[width=\linewidth]{lect_8_one_shot_kmaps}\caption{K-maps}\label{fig:os-km}
 \end{subfigure}
-\caption[]{The Mealy one-shot circuit.}
-\end{sidewaysfigure}
+\caption{The Mealy one-shot circuit.}
+\end{figure}
 
-\begin{sidewaysfigure}[htbp]
+\begin{figure}[htbp]
 \centering
 \ContinuedFloat
 \begin{subfigure}[b]{313.1pt}\centering
   \includegraphics[width=311.1pt]{lect_8_one_shot_circuit}\caption{logic diagram}\label{fig:os-circ}
 \end{subfigure}
-\caption[]{The Mealy one-shot circuit.}
-\end{sidewaysfigure}
-
-\begin{sidewaysfigure}[htbp]
-\centering
-\ContinuedFloat
-\begin{subfigure}[b]{463.4pt}\centering
-  \includegraphics[width=461.4pt]{lect_8_one_shot_timing}\caption{response to a long press}\label{fig:os-timing}
+\\[6pt]
+\begin{subfigure}[b]{\linewidth}\centering
+  \includegraphics[width=\linewidth]{lect_8_one_shot_timing}\caption{response to a long press}\label{fig:os-timing}
 \end{subfigure}
 \caption[]{The Mealy one-shot circuit.}
-\end{sidewaysfigure}
+\end{figure}
 
 \vhdlfile{listings/ch08_oneshot_mealy.vhd}{VHDL of the Mealy one-shot.}{lst:os-mealy}
 
@@ -386,22 +376,9 @@ With $Q=0$ (floor 1) and $f_2$ pressed the motor runs upwards until $at_2$ arriv
 \section{Moore versus Mealy Timing}\label{sec:moore-mealy}
 The essential difference is the timing of the outputs (\cref{fig:mm-timing}). A Moore output changes only just after a clock edge, because it is a function of the state register, so it is synchronous and stable for the whole period. A Mealy output can change at any time during the period when an input changes: it \emph{reacts one clock period earlier} than the equivalent Moore output, but it can also show glitches if the inputs change at different times, and in a chain of Mealy machines such combinational paths from input to output add up. The elevator timing diagram, \cref{fig:elev-timing}, shows a complete trip with the two versions.
 
-\begin{sidewaysfigure}[htbp]
-\centering
-\begin{subfigure}[b]{544.8pt}\centering
-  \includegraphics[width=542.8pt]{lect_8_moore_vs_mealy_timing}\caption{generic timing comparison}\label{fig:mm-timing}
-\end{subfigure}
-\caption{Moore and Mealy output timing.}
-\end{sidewaysfigure}
+\figw{\linewidth}{lect_8_moore_vs_mealy_timing}{Moore and Mealy output timing.}{fig:mm-timing}
 
-\begin{sidewaysfigure}[htbp]
-\centering
-\ContinuedFloat
-\begin{subfigure}[b]{602.0pt}\centering
-  \includegraphics[width=600.0pt]{lect_8_elevator_timing}\caption{elevator, up and down}\label{fig:elev-timing}
-\end{subfigure}
-\caption[]{Moore and Mealy output timing.}
-\end{sidewaysfigure}
+\figw{360pt}{lect_8_elevator_timing}{Timing of the elevator controller, up and down.}{fig:elev-timing}
 
 \begin{keypoint}[Choosing between Moore and Mealy]
 Use a \textbf{Moore} machine when the outputs must be glitch-free and aligned with the clock, or drive other synchronous logic (the usual choice). Use a \textbf{Mealy} machine when you need the fastest reaction or the smallest number of states, and take care that the inputs are synchronised. Any Mealy machine has an equivalent Moore machine, usually with more states.

@@ -7,10 +7,12 @@ Edit FF_SCALE or add rules in PATCHES to change the look of all figures at once.
 import os,re,sys
 FF_SCALE='0.85'
 src='../tex'; dst='figsrc'
+book='figbook'   # book-only layouts that replace the ../tex file of the same name
 os.makedirs(dst,exist_ok=True)
 for fn in sorted(os.listdir(src)):
     if not fn.endswith('.tex') or fn=='live.main.tex': continue
-    t=open(os.path.join(src,fn)).read()
+    own=os.path.join(book,fn)
+    t=open(own if os.path.exists(own) else os.path.join(src,fn)).read()
     o=t
     t=re.sub(r'^[ \t]*\\ctikzset\{flipflops/scale=[0-9.]+\}[ \t]*\n','',t,flags=re.M)
     body=re.sub(r'%.*','',t)
