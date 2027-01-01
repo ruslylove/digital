@@ -20,7 +20,7 @@ layout: intro
 ## Instructors
 
 - **Section 1:** Asst. Prof. Dr. Noppadol Charbkaew (Leader)
-- **Section 2:** Asst. Prof. Dr. Ruslee Sutthaweekul
+- **Section 2:** Asst. Prof. Ruslee Sutthaweekul, PhD
 - **Section 3:** Assoc. Prof. Chatchai Sermpongpan
 
 ---

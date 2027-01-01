@@ -14,7 +14,7 @@ mdc: true
 #  ogImage: https://cover.sli.dev
 # lineNumbers: true
 favicon: '/img/60348.jpg'
-author: Dr. Ruslee Sutthaweekul
+author: Ruslee Sutthaweekul, PhD
 semester: auto   # auto = from today's date (Jul-Oct: 1/year, Nov-Dec: 2/year, Jan-Jun: 2/year-1); or fix e.g. 2/2025
 subject: 010113025 Digital Circuit & Logic Design
 hideInToc: true
