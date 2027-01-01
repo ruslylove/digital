@@ -59,7 +59,7 @@ For the fraction: $0.6875\times2=1.375\to1$; $0.375\times2=0.75\to0$; $0.75\time
 \section{Signed Integer Representations}\label{sec:signed}
 To represent negative numbers in binary, the most significant bit (MSB) is used as a \term{sign bit}: 0 means positive and 1 means negative (\cref{fig:msb}). Three schemes differ in how the remaining bits represent a negative value.
 
-\figw{213.3pt}{lect_4_8bit_msb_lsb}{An 8-bit signed number: the MSB is the sign bit, the LSB is bit 0.}{fig:msb}
+\figw{213.3pt}{l04_8bit_msb_lsb}{An 8-bit signed number: the MSB is the sign bit, the LSB is bit 0.}{fig:msb}
 
 \paragraph{Sign-magnitude.} The remaining $n-1$ bits hold the magnitude. The range is $\pm(2^{n-1}-1)$ and there are \emph{two zeros}, $\bin{0000}$ ($+0$) and $\bin{1000}$ ($-0$). Arithmetic is awkward, since the signs and magnitudes must be compared first.
 
@@ -124,7 +124,7 @@ Let $c_{n-1}$ be the carry into the sign-bit position and $c_n$ the carry out of
 
 In the first example, $c_4=0$ and $c_3=1$; in the second, $c_4=1$ and $c_3=0$. In both cases the two carries differ, so overflow is signalled. \Cref{fig:overflow} compares these two cases with one that does not overflow.
 
-\figw{370pt}{lect_4_overflow_carries}{Overflow detection: the carries into and out of the sign bit differ only when the result overflows.}{fig:overflow}
+\figw{370pt}{l04_overflow_carries}{Overflow detection: the carries into and out of the sign bit differ only when the result overflows.}{fig:overflow}
 
 \section{Adders}\label{sec:adders}
 \subsection{Half adder and full adder}
@@ -152,11 +152,11 @@ Equation~\eqref{eq:fa} shows that a full adder can be built from \emph{two half 
 \begin{figure}[htbp]
 \centering
 \begin{subfigure}[b]{324.2pt}\centering
-  \includegraphics[width=322.2pt]{lect_4_circuit_full_adder}\caption{gate-level circuit}
+  \includegraphics[width=322.2pt]{l04_circuit_full_adder}\caption{gate-level circuit}
 \end{subfigure}
 \\[6pt]
 \begin{subfigure}[b]{299.2pt}\centering
-  \includegraphics[width=297.2pt]{lect_4_circuit_full_adder_from_ha}\caption{from two half adders}
+  \includegraphics[width=297.2pt]{l04_circuit_full_adder_from_ha}\caption{from two half adders}
 \end{subfigure}
 \caption{Two implementations of the full adder.}\label{fig:fa}
 \end{figure}
@@ -166,7 +166,7 @@ Equation~\eqref{eq:fa} shows that a full adder can be built from \emph{two half 
 \subsection{Ripple-carry adder}
 To add two $n$-bit numbers we cascade $n$ full adders: the carry-out of stage $i$ becomes the carry-in of stage $i+1$. The first carry-in $C_0$ is 0 for ordinary addition. \Cref{fig:ripple} shows a 4-bit \term{ripple-carry adder}, so called because the carry ``ripples'' from the least significant to the most significant stage. \Cref{lst:ripple} describes it in VHDL using a \code{std_logic_vector}, which is an array of bits written with an index range such as \code{(3 downto 0)}, and an internal vector of carries.
 
-\figw{301.8pt}{lect_4_circuit_ripple_adder}{A 4-bit ripple-carry adder built from four full adders.}{fig:ripple}
+\figw{301.8pt}{l04_circuit_ripple_adder}{A 4-bit ripple-carry adder built from four full adders.}{fig:ripple}
 
 \vhdlfile{../vhdl/ripple_adder_4bit.vhd}{Structural VHDL of a 4-bit ripple-carry adder.}{lst:ripple}
 
@@ -174,8 +174,8 @@ To add two $n$-bit numbers we cascade $n$ full adders: the carry-out of stage $i
 
 \begin{figure}[htbp]
 \centering
-\wavesplit{lect_4_sim_result_RA}{3}\vspace{4pt}
-\includegraphics[width=\linewidth]{lect_4_rtl_viewer_RA}
+\wavesplit{l04_sim_result_ra}{3}\vspace{4pt}
+\includegraphics[width=\linewidth]{l04_rtl_viewer_ra}
 \caption{Ripple-carry adder: ModelSim simulation of the testbench (top) and the RTL viewer schematic produced by Quartus (bottom), author's screenshots.}
 \label{fig:sim-ra}
 \end{figure}
@@ -183,13 +183,13 @@ To add two $n$-bit numbers we cascade $n$ full adders: the carry-out of stage $i
 \subsection{Adder/subtractor}
 Since $A-B = A+(-B) = A+\NOT{B}+1$ in two's complement, the same adder performs subtraction if the bits of $B$ are inverted and the initial carry-in is 1. An XOR gate works as a \emph{controllable inverter}: $B_i\xor 0=B_i$ and $B_i\xor 1=B_i'$. With a control input $\mathit{sub}$ ($0$ = add, $1$ = subtract) connected both to the XOR gates and to $C_0$ we obtain the adder/subtractor of \cref{fig:addsub}. When $\mathit{sub}=0$ the circuit computes $A+B$, and when $\mathit{sub}=1$ it computes $A+\NOT{B}+1=A-B$. The overflow signal is $c_{n-1}\xor c_n$.
 
-\figw{290pt}{lect_4_circuit_adder_subtractor}{A 4-bit adder/subtractor. The XOR gates conditionally complement $B$, and the control input is also the initial carry.}{fig:addsub}
+\figw{290pt}{l04_circuit_adder_subtractor}{A 4-bit adder/subtractor. The XOR gates conditionally complement $B$, and the control input is also the initial carry.}{fig:addsub}
 
 \vhdlfile{../vhdl/adder_subtractor_4bit.vhd}{VHDL of the 4-bit adder/subtractor, reusing the ripple-carry adder.}{lst:addsub}
 
 \begin{figure}[htbp]
 \centering
-\wavesplit{lect_4_sim_result_AS}{4}
+\wavesplit{l04_sim_result_as}{4}
 \caption{ModelSim simulation of the adder/subtractor: $5+3=8$, $5-3=2$, $3-5=-2$ ($\bin{1110}$), $7+2$ (overflow, $\bin{1001}$) and $-8-1$ (overflow, $\bin{0111}$). Author's screenshot.}
 \label{fig:sim-as}
 \end{figure}
@@ -198,7 +198,7 @@ Since $A-B = A+(-B) = A+\NOT{B}+1$ in two's complement, the same adder performs 
 \subsection{Delay of the ripple-carry adder}
 The \term{critical path}, the longest delay between an input change and a stable output, of a ripple-carry adder passes through the carry chain. The worst case, for example $\bin{1111}+\bin{0001}$, requires the carry generated in the first stage to travel through every later stage. If each full adder adds two gate delays on the carry path, an $n$-bit adder has a delay of about $2n$ gate delays, so a 16-bit adder needs about $32$ gate delays (\cref{fig:rcdelay}). The delay grows linearly with $n$, which is unacceptable in a fast processor.
 
-\figw{345pt}{lect_4_ripple_carry_delay}{The carry must ripple through every stage in the worst case.}{fig:rcdelay}
+\figw{345pt}{l04_ripple_carry_delay}{The carry must ripple through every stage in the worst case.}{fig:rcdelay}
 
 \subsection{Generate and propagate}
 A \term{carry-lookahead adder} (CLA) computes all the carries in parallel directly from the inputs, which removes the long dependency chain. The key is to re-express the full adder in terms of two signals for each bit position $i$:
@@ -220,7 +220,7 @@ Substituting repeatedly removes the dependence on the previous carry:
 \end{align*}
 Each carry is a two-level AND--OR expression of the $P_i$, $G_i$ and $C_0$ only, and all four are computed at the same time (\cref{fig:cla4}).
 
-\figw{364.8pt}{lect_4_circuit_cla_4bit}{Block diagram of a 4-bit carry-lookahead adder: a P/G generator for each bit, the lookahead logic, and sum XOR gates.}{fig:cla4}
+\figw{364.8pt}{l04_circuit_cla_4bit}{Block diagram of a 4-bit carry-lookahead adder: a P/G generator for each bit, the lookahead logic, and sum XOR gates.}{fig:cla4}
 
 \Cref{lst:cla-logic} is the lookahead logic block in VHDL and \cref{lst:cla4} is the top-level design, which instantiates the P/G units, the lookahead block and the sum gates.
 
@@ -241,7 +241,7 @@ and similarly $P^*_1,G^*_1$ for bits 4--7, $P^*_2,G^*_2$ for bits 8--11 and $P^*
 \end{align*}
 The structure is shown in \cref{fig:cla16}.
 
-\figw{\linewidth}{lect_4_16-bit_cla}{A 16-bit adder with four 4-bit carry-lookahead blocks and a second-level lookahead unit.}{fig:cla16}
+\figw{\linewidth}{l04_16_bit_cla}{A 16-bit adder with four 4-bit carry-lookahead blocks and a second-level lookahead unit.}{fig:cla16}
 
 \begin{example}{Delay comparison for 16 bits}{cladelay}
 Take one gate delay as $t$.
@@ -253,8 +253,8 @@ Take one gate delay as $t$.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{lect_4_rtl_viewer_cla_16bit}\\[4pt]
-\wavesplit{lect_4_sim_result_cla_16bit}{3}
+\includegraphics[width=\linewidth]{l04_rtl_viewer_cla_16bit}\\[4pt]
+\wavesplit{l04_sim_result_cla_16bit}{3}
 \caption{16-bit carry-lookahead adder: RTL viewer (top) and ModelSim simulation (bottom). Author's screenshots. The VHDL files \code{cla_4bit_block}, \code{cla_group_logic} and \code{cla_16bit_adder} accompany the book.}
 \label{fig:cla16-sim}
 \end{figure}
@@ -280,14 +280,14 @@ The partial products are $A\times B_0$, $A\times B_1$ (shifted one place), and s
 
 An \term{array multiplier} implements this directly. An AND gate forms each bit of the partial products, $A_iB_j$, and an array of adders adds them with the correct shifts. For a $4\times4$ multiplier (\cref{fig:mult4}) we need 16 AND gates and 12 adders (3 half adders and 9 full adders in the design of \cref{lst:mult}). \Cref{lst:mult} also shows the VHDL \code{generate} statement, which replicates hardware: here it creates the 16 AND gates.
 
-\figw{410.0pt}{lect_4_multiplier_4x4}{A $4\times4$ array multiplier: partial products are formed by AND gates and summed by rows of adders.}{fig:mult4}
+\figw{410.0pt}{l04_multiplier_4x4}{A $4\times4$ array multiplier: partial products are formed by AND gates and summed by rows of adders.}{fig:mult4}
 
 \vhdlfile[firstline=1, lastline=62]{../vhdl/multiplier_4x4.vhd}{VHDL of the $4\times4$ array multiplier (first part: declarations, partial products and the first adder row). The remaining rows follow the same pattern.}{lst:mult}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{lect_4_rtl_viewer_mul_4x4}\\[4pt]
-\wavesplit{lect_4_sim_result_mul_4x4}{3}
+\includegraphics[width=\linewidth]{l04_rtl_viewer_mul_4x4}\\[4pt]
+\wavesplit{l04_sim_result_mul_4x4}{3}
 \caption{$4\times4$ multiplier: RTL viewer (top) and ModelSim simulation (bottom). Author's screenshots.}
 \label{fig:mult-sim}
 \end{figure}
@@ -298,7 +298,7 @@ An \term{arithmetic logic unit} (ALU) is a combinational circuit that performs a
 \subsection{Designing a simple ALU}
 The ALU is the part of a microprocessor that does the computing: registers supply the operands, the control unit chooses the operation and the result is written back to a register. A small ALU can be built from blocks met already (\cref{fig:alu-simple}): an adder/subtractor, a few logic gates per bit, a multiplexer that picks the result (\cref{sec:mux}) and some logic for the \term{status flags}. An $n$-bit ALU repeats the same logic for each bit, with the carry passed from bit to bit. The three select lines $S_{2..0}$ choose one of the operations of \cref{tab:alu-simple}.
 
-\figw{300pt}{lect_4_alu_simple}{Block diagram of a simple 4-bit ALU.}{fig:alu-simple}
+\figw{300pt}{l04_alu_simple}{Block diagram of a simple 4-bit ALU.}{fig:alu-simple}
 
 \begin{table}[htbp]
 \centering
@@ -354,7 +354,7 @@ Subtraction uses two's complement ($A+\NOT{B}+1$, \cref{sec:adders}).
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=225.6pt]{lect_5_alu_74381_block}
+\includegraphics[width=225.6pt]{l05_alu_74381_block}
 \caption{The 74381 ALU: block symbol.}\label{fig:alu-block}
 \end{figure}
 
@@ -381,7 +381,7 @@ Floating point represents a number as a sign, a significand (mantissa) and a pow
 \end{equation}
 The exponent values $E=0$ and $E=255$ are reserved for zero and subnormal numbers, and for infinity and \emph{not-a-number} (NaN). Normal single-precision numbers range from about $1.2\times10^{-38}$ to $3.4\times10^{38}$ with about seven significant decimal digits. A useful discussion of the pitfalls of floating-point arithmetic is given by Goldberg~\cite{goldberg1991}.
 
-\figw{\linewidth}{lect_4_floating_point_32bit}{The IEEE~754 single-precision format.}{fig:fp32}
+\figw{\linewidth}{l04_floating_point_32bit}{The IEEE~754 single-precision format.}{fig:fp32}
 
 \begin{example}{Encoding $3.5$ and $-6.25$}{ieee}
 \textbf{(a)} $3.5=\bin{11.1}=\bin{1.11}\times2^1$. $S=0$; $E=1+127=128=\bin{10000000}$; $M=\bin{11}$ followed by 21 zeros. The word is $\bin{0\ 10000000\ 11000000000000000000000}$, or $\mathrm{40600000}_{16}$.
@@ -392,7 +392,7 @@ The exponent values $E=0$ and $E=255$ are reserved for zero and subnormal number
 \section{Codes for Decimal Digits and Characters}\label{sec:codes}
 \paragraph{Binary-coded decimal (BCD).} \term{BCD} encodes each decimal digit in four bits: $0=\bin{0000}$ up to $9=\bin{1001}$; the codes $\bin{1010}$ to $\bin{1111}$ are unused (and are natural don't-cares in a K-map). For example $78_{10}=\bin{0111\,1000}_{\mathrm{BCD}}$, whereas the binary value of 78 is $\bin{0100\,1110}$. BCD wastes some codes and needs special adders (\cref{ch:blocks}), but it makes conversion to a display trivial, which is why it is used in calculators and digital clocks (\cref{fig:bcdclock}).
 
-\figw{218.6pt}{lect_4_bcd_clock}{BCD digits drive the displays of a digital clock.}{fig:bcdclock}
+\figw{218.6pt}{l04_bcd_clock}{BCD digits drive the displays of a digital clock.}{fig:bcdclock}
 
 \paragraph{ASCII.} The \term{American Standard Code for Information Interchange}~\cite{ansix34} assigns 7-bit codes to 128 characters: codes 0--31 (and 127) are non-printing control characters, and codes 32--126 are the space, punctuation, the digits and the upper- and lower-case letters. Most modern systems use 8-bit extensions, and ASCII is the first 128 code points of Unicode and UTF-8. Some codes are listed in \cref{tab:ascii}. Note that lower-case letters differ from the corresponding upper-case letters by exactly one bit (bit~5: $\mathrm{a}=\mathrm{A}+32$), and that the digit characters have the decimal value in their low nibble ($\texttt{'7'}=\mathrm{37}_{16}$).
 

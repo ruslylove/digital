@@ -67,7 +67,7 @@ hideInToc: false
 * A **digital signal** is discrete, representing information with a finite set of values (like 0s and 1s). It moves in distinct steps.
  
  
-<img src="/lect_1_analog_vs_digital.svg" class="rounded-lg bg-white p-4 w-135 mt-2 mx-auto" alt="Analog vs Digital Waveforms">
+<img src="/figures/lec01/l01_analog_vs_digital.svg" class="rounded-lg bg-white p-4 w-135 mt-2 mx-auto" alt="Analog vs Digital Waveforms">
 <p class="text-sm text-center">Figure 1-2. An analog signal has continuous values, while a digital signal has discrete, step-like values.</p>
 
 
@@ -79,7 +79,7 @@ layout: two-cols-header
 
 The most common digital signals are those that can have one of only two possible values, like `on` or `off` (`0` and `1`) => switch => a binary representation.
 
-<img src="/lect_1_switch_binary.svg" class="w-120 mx-auto"/>
+<img src="/figures/lec01/l01_switch_binary.svg" class="w-120 mx-auto"/>
 <p class="text-sm text-center">Figure 1-3. Switch and Binary Representation.</p>
 
 
@@ -91,7 +91,7 @@ A binary `1001111` is representing the number 79:
 
 <div class="text-center">
 
-<img src="/lect_1_binary_rep.svg" class="mx-auto mt-4 w-200 p-5"/>
+<img src="/figures/lec01/l01_binary_rep.svg" class="mx-auto mt-4 w-200 p-5"/>
 <p class="text-sm text-center">Figure 1-4. Binary representation of 79.</p>
 
 </div>
@@ -109,7 +109,7 @@ The shift from analog to digital technology has revolutionized how we create, st
 *   **Physical Medium:** Audio stored as magnetic patterns on a plastic tape.
 *   **Signal Degradation:** Prone to hiss, wow and flutter, and demagnetization over time.
 *   **Sequential Access:** Finding a specific track requires fast-forwarding or rewinding.
-<img src="/lect_1_Compactcassette.jpg" class="rounded-lg mt-4 w-40 mx-auto" alt="Cassette Tape">
+<img src="/photos/lec01/l01_compactcassette.jpg" class="rounded-lg mt-4 w-40 mx-auto" alt="Cassette Tape">
 <p class="text-sm text-center">Figure 1-5. Cassette Tape.</p>
 
 ::right::
@@ -118,7 +118,7 @@ The shift from analog to digital technology has revolutionized how we create, st
 *   **Abstract Data:** Audio stored as binary data (pits and lands) on a polycarbonate disc.
 *   **High Fidelity & Durability:** Offers clear, consistent sound quality, less susceptible to wear than tape.
 *   **Random Access:** Tracks can be accessed instantly.
-<img src="/lect_1_100517_tbt_sony_cdp-101_0.jpg" class="rounded-lg mt-4 w-60 mx-auto" alt="CD Audio Disc">
+<img src="/photos/lec01/l01_100517_tbt_sony_cdp_101_0.jpg" class="rounded-lg mt-4 w-60 mx-auto" alt="CD Audio Disc">
 <p class="text-sm text-center">Figure 1-6. CD Audio Disc.</p>
 
 ---
@@ -132,7 +132,7 @@ The evolution from analog to digital sensors has been a cornerstone of modern au
 ### Analog Sensor (e.g., Pressure Gauge)
 <div class="text-base pt-2">
 
-<img src="/lect_1_MAXIMATOR-High-Pressure-Manometer-01a.jpg" class="rounded-lg mt-4 w-20" alt="Analog Pressure Gauge" style="float: left; margin-right: 25px; width: 150px;">
+<img src="/photos/lec01/l01_maximator_high_pressure_manometer_01a.jpg" class="rounded-lg mt-4 w-20" alt="Analog Pressure Gauge" style="float: left; margin-right: 25px; width: 150px;">
 
 *   **Continuous Signal:** Outputs a varying voltage or current (e.g., 4-20mA) that is proportional to the measured property (like pressure).
 *   **Noise Susceptibility:** The signal can be degraded by electrical noise, affecting accuracy.
@@ -144,7 +144,7 @@ The evolution from analog to digital sensors has been a cornerstone of modern au
 ### Digital Sensor (e.g., Smart Sensor)
 <div class="text-base pt-2">
 
-<img src="/lect_1_pg_gedreht.png" class="rounded-lg w-60" alt="Digital Smart Sensor" style="float: left; margin-right: 25px; width: 150px;">
+<img src="/photos/lec01/l01_pg_gedreht.png" class="rounded-lg w-60" alt="Digital Smart Sensor" style="float: left; margin-right: 25px; width: 150px;">
 
 *   **Discrete Data:** An internal ADC converts the measurement into a digital format. The sensor communicates this data via a digital protocol (e.g., IO-Link, I2C).
 *   **Noise Immunity:** Digital communication is highly resistant to electrical noise.
@@ -164,9 +164,9 @@ To convert an analog signal to digital, we perform two key steps:
 
 :: right ::
 
-<img src="/lect_1_adc.png" class="mt-4 w-80 mx-auto"/>
+<img src="/photos/lec01/l01_adc.png" class="mt-4 w-80 mx-auto"/>
 <p class="text-sm text-center">Figure 1-7. Sampling process.</p>
-<img src="/lect_1_adc.svg" class="mt-4 w-80 mx-auto"/>
+<img src="/figures/lec01/l01_adc.svg" class="mt-4 w-80 mx-auto"/>
 <p class="text-sm text-center">Figure 1-8. Quantization levels.</p>
 
 
@@ -187,7 +187,7 @@ A keypad is organized as a matrix of rows and columns. When a key is pressed, it
 
 ::right::
 
-<img src="/lect_1_4x4-matrix-keypad.gif" class="rounded-lg bg-white p-4" alt="Keypad Matrix Diagram">
+<img src="/photos/lec01/l01_4x4_matrix_keypad.gif" class="rounded-lg bg-white p-4" alt="Keypad Matrix Diagram">
 <p class="text-sm text-center">Figure 1-9. Keypad Matrix Diagram.</p>
 
 
@@ -207,7 +207,7 @@ An ideal switch is a perfect, theoretical component, while real-world switches l
 *   **Zero** resistance when closed (ON).
 *   **Infinite** resistance when open (OFF).
 *   Consumes **no power**.
-<img src="/lect_1_circuit_switch.png" class="rounded-lg mt-4 w-70"/>
+<img src="/photos/lec01/l01_circuit_switch.png" class="rounded-lg mt-4 w-70"/>
 <p class="text-sm text-center">Figure 1-10. Ideal Switch Model.</p>
 
 </div>
@@ -221,8 +221,8 @@ An ideal switch is a perfect, theoretical component, while real-world switches l
 *   Very high, but **not infinite**, resistance when OFF.
 *   `Transistors` are the physical basis for digital logic.
 <div class="grid grid-cols-2 gap-4">
-<img src="/lect_1_circuit_transistor.png" class="rounded-lg w-80"/>
-<img src="/lect_1_transistor.jpg?resize=768%2C476&ssl=1" class=" w-80 pt-7"/>
+<img src="/photos/lec01/l01_circuit_transistor.png" class="rounded-lg w-80"/>
+<img src="/photos/lec01/l01_transistor.jpg?resize=768%2C476&ssl=1" class=" w-80 pt-7"/>
 </div>
 <p class="text-sm text-center">Figure 1-11. Real Transistor.</p>
 
@@ -235,18 +235,18 @@ layout: two-cols
 ## Digital Hardware
 
 *   1930's Relays
-<img src="/lect_1_understanding-relay-pinouts-and-contacts.jpg" class="w-90"/>
+<img src="/photos/lec01/l01_understanding_relay_pinouts_and_contacts.jpg" class="w-90"/>
 <p class="text-sm text-center">Figure 1-12. Electrical Relay.</p>
 
 :: right ::
 *   1940's VacuumTube – No moving part, Faster than Relays
 <div class="grid grid-cols-2 gap-4 items-center">
 <div>
-<img src="/lect_1_37069392422_56b2c8d7b3_b.jpg" class="w-50 mt-5"/>
+<img src="/photos/lec01/l01_37069392422_56b2c8d7b3_b.jpg" class="w-50 mt-5"/>
 <p class="text-sm text-center">Figure 1-13. Vacuum Tubes.</p>
 </div>
 <div>
-<img src="/lect_1_b3b6fa_502a0c330cf045a7a2ea85854d96cf69_mv2.jpg" class="w-100 mt-5" />
+<img src="/photos/lec01/l01_b3b6fa_502a0c330cf045a7a2ea85854d96cf69_mv2.jpg" class="w-100 mt-5" />
 <p class="text-sm text-center">Figure 1-14. Vacuum Tubes in ENIAC.</p>
 </div>
 </div>
@@ -266,7 +266,7 @@ layout: two-cols
 
 <div class="col-span-5">
 
-<img src="/lect_1_combined_logic.png" class="rounded-lg w-95 mx-auto"/>
+<img src="/photos/lec01/l01_combined_logic.png" class="rounded-lg w-95 mx-auto"/>
 <p class="text-sm text-center">Figure 1-15. Evolution of Digital Logic: From discrete transistors to complex ICs.</p>
 
 </div>
@@ -281,10 +281,10 @@ layout: two-cols
 
 <div class="col-span-1">
 
-<img src="/lect_1_eniac_fixed.png" class="rounded-lg h-40 mt-1 mx-auto"  />
+<img src="/photos/lec01/l01_eniac_fixed.png" class="rounded-lg h-40 mt-1 mx-auto"  />
 <p class="text-sm text-center">Figure 1-16. ENIAC Computer (1946).</p>
 
-<img src="/lect_1_eniac_programming_fixed.jpg" class="rounded-lg h-40 mt-1 mx-auto" />
+<img src="/photos/lec01/l01_eniac_programming_fixed.jpg" class="rounded-lg h-40 mt-1 mx-auto" />
 <p class="text-sm text-center">Figure 1-17. ENIAC Programming.</p>
 
 </div>
@@ -325,10 +325,10 @@ layout: two-cols-header
 
 :: right ::
 
-<img src="/lect_1_First_Computer_Bug__1947.jpg" class="rounded-lg mx-auto w-60"/>
+<img src="/photos/lec01/l01_first_computer_bug_1947.jpg" class="rounded-lg mx-auto w-60"/>
 <p class="text-sm text-center">Figure 1-18. The First Computer Bug Log.</p>
 
-<img src="/first_bug.jpg" class="rounded-lg mt-4 mx-auto w-40" />
+<img src="/photos/lec01/l01_first_bug.jpg" class="rounded-lg mt-4 mx-auto w-40" />
 <p class="text-sm text-center">Figure 1-19. Grace Hopper's Moth.</p>
 ---
 
@@ -337,7 +337,7 @@ layout: two-cols-header
 <div class="grid grid-cols-2 gap-4 text-base">
 <div>
 
-<img src="/lect_1_NV_0419_Steber_Figure07.jpg" class="rounded-lg" />
+<img src="/photos/lec01/l01_nv_0419_steber_figure07.jpg" class="rounded-lg" />
 <p class="text-sm text-center">Figure 1-20. The First Point-Contact Transistor.</p>
 
 *   The first **point-contact transistor**, invented at Bell Labs.
@@ -346,7 +346,7 @@ layout: two-cols-header
 </div>
 <div>
 
-<img src="/lect_1_NV_0419_Steber_Figure09.jpg" class="rounded-lg w-70 mx-auto"/>
+<img src="/photos/lec01/l01_nv_0419_steber_figure09.jpg" class="rounded-lg w-70 mx-auto"/>
 <p class="text-sm text-center">Figure 1-21. Bardeen, Shockley, and Brattain.</p>
 
 *   Inventors **John Bardeen, William Shockley, and Walter Brattain** were awarded the **Nobel Prize in Physics in 1956**.
@@ -361,7 +361,7 @@ layout: two-cols-header
 <div class="grid grid-cols-2 gap-4 text-base">
 <div>
 
-<img src="/lect_1_Kilbys-Germanium-Integrated-Circuit.jpg" class="rounded-lg w-80 mx-auto pt-5" />
+<img src="/photos/lec01/l01_kilbys_germanium_integrated_circuit.jpg" class="rounded-lg w-80 mx-auto pt-5" />
 
 <p class="text-sm text-center">
 Figure 1-22. Jack Kilby's first hybrid IC (1958). It was made of germanium and measured 7/16" x 1/16".
@@ -374,7 +374,7 @@ Figure 1-22. Jack Kilby's first hybrid IC (1958). It was made of germanium and m
 <div>
 
 
-<img src="/lect_1_NV_0222_Steber_Figure10.jpg" class="rounded-lg w-60 mx-auto"/>
+<img src="/photos/lec01/l01_nv_0222_steber_figure10.jpg" class="rounded-lg w-60 mx-auto"/>
 <p class="text-sm text-center">Figure 1-23. Early Monolithic Integrated Circuit.</p>
 
 *   Kilby built the first hybrid IC, while Noyce created the first monolithic IC, which was more practical for manufacturing.
@@ -393,7 +393,7 @@ Figure 1-22. Jack Kilby's first hybrid IC (1958). It was made of germanium and m
 
 **1961:** TI and Fairchild introduced the first logic IC's (cost ~$50 in quantity!). This is a dual flip-flop with 4 transistors.
 
-<img src="/lect_1_ic1.png" class="mt-4 w-50 mx-auto"/>
+<img src="/photos/lec01/l01_ic1.png" class="mt-4 w-50 mx-auto"/>
 <p class="text-sm text-center">Figure 1-24. First Logic IC (Dual Flip-Flop).</p>
 
 </div>
@@ -401,7 +401,7 @@ Figure 1-22. Jack Kilby's first hybrid IC (1958). It was made of germanium and m
 
 **1963:** Densities and yields are improving. This circuit has four flip flops.
 
-<img src="/lect_1_ic2.png" class="mt-4 w-50 mx-auto"/>
+<img src="/photos/lec01/l01_ic2.png" class="mt-4 w-50 mx-auto"/>
 <p class="text-sm text-center">Figure 1-25. Four Flip-Flop IC.</p>
 
 </div>
@@ -409,7 +409,7 @@ Figure 1-22. Jack Kilby's first hybrid IC (1958). It was made of germanium and m
 
 **1967:** Fairchild markets the semi-custom chip shown below. Transistors could be easily rewired using a two-layer interconnect to create different circuits. This circuit contains ~150 logic gates.
 
-<img src="/lect_1_ic3.png" class="mt-4 w-50 mx-auto"/>
+<img src="/photos/lec01/l01_ic3.png" class="mt-4 w-50 mx-auto"/>
 <p class="text-sm text-center">Figure 1-26. Fairchild Semi-Custom Chip.</p>
 
 </div>
@@ -428,7 +428,7 @@ layout: two-cols
 
 ::right::
 <div class="flex flex-col items-center justify-center h-full">
-  <img src="/lect_1_Andy_Grove_Robert_Noyce_Gordon_Moore_1978_edit.jpg" class="rounded-lg w-70"/>
+  <img src="/photos/lec01/l01_andy_grove_robert_noyce_gordon_moore_1978.jpg" class="rounded-lg w-70"/>
   <p class="text-sm text-center">Figure 1-27. Gordon Moore (right), Robert Noyce (center), and Andy Grove (left). Noyce and Moore founded Intel, with Grove joining as the first employee. All three were instrumental in the company's growth.</p>
 </div>
 
@@ -454,16 +454,16 @@ The invention of the microprocessor on a single chip led to the personal compute
 ::right::
 <div class="flex items-center gap-4 text-sm text-center">
 <div>
-<img src="/lect_1_1200px-Intel_C4004.jpg" class="rounded-lg w-40 mt-1 mx-auto"/>
+<img src="/photos/lec01/l01_1200px_intel_c4004.jpg" class="rounded-lg w-40 mt-1 mx-auto"/>
 <p>Figure 1-28. Intel 4004.</p>
 </div>
 <div>
-<img src="/lect_1_Busicom_141_PF_1.jpg" class="rounded-lg w-30 mt-1 mx-auto" />
+<img src="/photos/lec01/l01_busicom_141_pf_1.jpg" class="rounded-lg w-30 mt-1 mx-auto" />
 <p>Figure 1-29. Busicom Calculator.</p>
 </div>
 </div>
 
-<img src="/lect_1_ibm_pc.jpg" class="rounded-lg w-40 mt-1 mx-auto"/>
+<img src="/photos/lec01/l01_ibm_pc.jpg" class="rounded-lg w-40 mt-1 mx-auto"/>
 <p class="text-sm text-center">Figure 1-30. The IBM PC, powered by an Intel 8088.</p>
 
 ---
@@ -493,11 +493,11 @@ Processor design has evolved from simply increasing clock speed to focusing on a
 
 <div class="grid grid-cols-2">
 <div>
-<img src="/lect_1_Intel_80386_IV_die.JPG" class="rounded-lg w-35 mt-2 mx-auto"/>
+<img src="/photos/lec01/l01_intel_80386_iv_die.jpg" class="rounded-lg w-35 mt-2 mx-auto"/>
 <p class="text-sm text-center">Figure 1-31. The 80386 die.</p>
 </div>
 <div>
-<img src="/lect_1_die-large.jpg" class="rounded-lg w-40 mt-3 mx-auto"/>
+<img src="/photos/lec01/l01_die_large.jpg" class="rounded-lg w-40 mt-3 mx-auto"/>
 <p class="text-sm text-center">Figure 1-32. A Core 2 Duo.</p>
 </div>
 </div>
@@ -555,7 +555,7 @@ layout: two-cols-header
 </div>
 <div class="col-span-3">
 
-![Moore's Law Graph](/lect_1_Moore_s_Law_Transistor_Count_1970-2020.png)
+![Moore's Law Graph](/photos/lec01/l01_moore_s_law_transistor_count_1970_2020.png)
 <p class="text-sm text-center">Figure 1-33. Moore's Law Graph.</p>
 
 </div>
@@ -581,17 +581,17 @@ layout: two-cols-header
 
 <div>
 
-<img src="/lect_1_IC-74HC00-2-INPUT-NAND-Gate-7400-1.jpg" class="rounded-lg w-35 mx-auto" alt="7400 NAND Gate IC">
+<img src="/photos/lec01/l01_ic_74hc00_2_input_nand_gate_7400_1.jpg" class="rounded-lg w-35 mx-auto" alt="7400 NAND Gate IC">
 <p class="text-sm text-center">Figure 1-34. 74HC00 NAND Gate IC.</p>
 </div>
 <div>
-<img src="/lect_1_7400-Quad-NAND-Gate-Pinout-Diagram.webp" class="rounded-lg bg-white p-2 mt-5 w-40" alt="7400 Logic Diagram">
+<img src="/photos/lec01/l01_7400_quad_nand_gate_pinout_diagram.webp" class="rounded-lg bg-white p-2 mt-5 w-40" alt="7400 Logic Diagram">
 <p class="text-sm text-center">Figure 1-35. 7400 Internal Diagram.</p>
 </div>
 
 </div>
 
-<img src="/lect_1_breadboard800.jpg"  class="rounded-lg w-80 mx-auto"/>
+<img src="/photos/lec01/l01_breadboard800.jpg"  class="rounded-lg w-80 mx-auto"/>
 <p class="text-sm text-center">Figure 1-36. A 74xx 24H Digital Quartz Clock.</p>
 
 
@@ -611,11 +611,11 @@ layout: two-cols-header
 
 ::right::
 
-<img src="/lect_1_fpga_die.jpg" class="rounded-lg w-35 mt-4 mx-auto" alt="FPGA Die">
+<img src="/photos/lec01/l01_fpga_die.jpg" class="rounded-lg w-35 mt-4 mx-auto" alt="FPGA Die">
 <p class="text-sm text-center">Figure 1-37. Die of an FPGA showing logic cells and interconnection wires.</p>
 
 
-<img src="/lect_1__HDLS.GIF" class="rounded-lg w-65 mt-4 mx-auto" alt="HDL languages"/>
+<img src="/photos/lec01/l01_hdls.gif" class="rounded-lg w-65 mt-4 mx-auto" alt="HDL languages"/>
 <p class="text-sm text-center">Figure 1-38. VHDL and Verilog are the most popular HDLs.</p>
 
 
@@ -635,7 +635,7 @@ layout: two-cols-header
 
 ::right::
 
-<img src="/lect_1_image7.jpg" class="rounded-lg mt-4 w-80 mx-auto" alt="ASIC Die">
+<img src="/photos/lec01/l01_image7.jpg" class="rounded-lg mt-4 w-80 mx-auto" alt="ASIC Die">
 <p class="text-sm text-center">Figure 1-39. An example of a complex ASIC: NVIDIA's Turing GPU.</p>
 
 
@@ -658,7 +658,7 @@ This phase transforms the abstract design into a physical, manufacturable layout
 
 :: right ::
 
-<img src="/lect_1_design_implementation_flow.svg" class="rounded-lg mt-4 w-80 mx-auto" alt="Design and Implementation Flow">
+<img src="/figures/lec01/l01_design_implementation_flow.svg" class="rounded-lg mt-4 w-80 mx-auto" alt="Design and Implementation Flow">
 <p class="text-sm text-center">Figure 1-40. A Development Flow of Digtial Circuit.</p>
 
 

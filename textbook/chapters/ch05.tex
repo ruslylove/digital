@@ -17,7 +17,7 @@ Digital circuits are of two kinds. In a \term{combinational circuit} the outputs
 
 The combinational circuits of this chapter are so frequently needed that they are provided as standard functions: as medium-scale-integration (MSI) chips in the 74xx series, as library cells, and as ready-made components in any HDL design tool. We study them in order to use them and to understand what a synthesis tool produces. \Cref{fig:comb-block} shows a combinational circuit as a block with $n$ inputs and $m$ outputs.
 
-\figw{238.3pt}{lect_5_combinational_logic_circuit}{A combinational circuit has $n$ input variables and $m$ output variables.}{fig:comb-block}
+\figw{238.3pt}{l05_combinational_logic_circuit}{A combinational circuit has $n$ input variables and $m$ output variables.}{fig:comb-block}
 
 \section{Analysis of a Combinational Circuit}\label{sec:analysis}
 \termx{Analysis}{analysis} determines what function a given circuit implements.
@@ -55,7 +55,7 @@ $A$&$B$&$C$&$F_2$ (carry)&$F_1$ (sum)\\ \midrule
 \end{tabular}
 \end{table}
 
-\figw{375.6pt}{lect_5_analysis_example_circuit}{The circuit analysed in \cref{ex:analysis}.}{fig:analysis-circuit}
+\figw{375.6pt}{l05_analysis_example_circuit}{The circuit analysed in \cref{ex:analysis}.}{fig:analysis-circuit}
 
 \section{Design Procedure}\label{sec:design}
 \termx{Design}{design} is the inverse process: from a specification to a circuit.
@@ -104,11 +104,11 @@ Decimal & Binary & Gray & Decimal & Binary & Gray\\ \midrule
 \begin{figure}[!t]
 \centering
 \begin{subfigure}[b]{142pt}\centering
-  \includegraphics[width=140pt]{lect_5_bin_to_gray_block}\caption{block diagram}\label{fig:gray-block}
+  \includegraphics[width=140pt]{l05_bin_to_gray_block}\caption{block diagram}\label{fig:gray-block}
 \end{subfigure}
 \\[6pt]
 \begin{subfigure}[b]{202pt}\centering
-  \includegraphics[width=200pt]{lect_5_bin_to_gray_circuit}\caption{logic diagram}\label{fig:gray-circuit}
+  \includegraphics[width=200pt]{l05_bin_to_gray_circuit}\caption{logic diagram}\label{fig:gray-circuit}
 \end{subfigure}
 \caption{Binary to Gray code converter of \cref{ex:gray}.}
 \end{figure}
@@ -116,11 +116,11 @@ Decimal & Binary & Gray & Decimal & Binary & Gray\\ \midrule
 \begin{figure}[!t]
 \centering
 \begin{subfigure}[b]{322pt}\centering
-  \includegraphics[width=320pt]{lect_5_bin_to_gray_kmaps_g3g2}\caption{K-maps for $G_3$ and $G_2$}
+  \includegraphics[width=320pt]{l05_bin_to_gray_kmaps_g3g2}\caption{K-maps for $G_3$ and $G_2$}
 \end{subfigure}
 \\[6pt]
 \begin{subfigure}[b]{322pt}\centering
-  \includegraphics[width=320pt]{lect_5_bin_to_gray_kmaps_g1g0}\caption{K-maps for $G_1$ and $G_0$}
+  \includegraphics[width=320pt]{l05_bin_to_gray_kmaps_g1g0}\caption{K-maps for $G_1$ and $G_0$}
 \end{subfigure}
 \caption{K-maps for the outputs of the binary to Gray code converter.}\label{fig:gray-kmaps}
 \end{figure}
@@ -146,7 +146,7 @@ $7+5$: the binary sum is $\bin{0111}+\bin{0101}=\bin{1100}=12>9$, so add $\bin{0
 $9+8+1$: $\bin{1001}+\bin{1000}+1=\bin{1\,0010}$, so $K=1$; adding 6 gives $\bin{1\,1000}$, the digit $\bin{1000}=8$ and carry 1, i.e.\ $18$.
 \end{example}
 
-\figw{255pt}{lect_5_bcd_adder}{A one-digit BCD adder: a binary adder, the correction-detection logic and a second adder that adds 6.}{fig:bcd-adder}
+\figw{255pt}{l05_bcd_adder}{A one-digit BCD adder: a binary adder, the correction-detection logic and a second adder that adds 6.}{fig:bcd-adder}
 
 \Needspace{12\baselineskip}
 \vhdlfile{listings/ch05_bcd_adder.vhd}{Behavioural VHDL of a one-digit BCD adder. The package \code{numeric_std} provides the type \code{unsigned} and arithmetic on it.}{lst:bcdadder}
@@ -176,11 +176,11 @@ $x$&$y$&$z$&$D_0$&$D_1$&$D_2$&$D_3$&$D_4$&$D_5$&$D_6$&$D_7$\\ \midrule
 \begin{figure}[htbp]
 \centering
 \begin{subfigure}[b]{169.5pt}\centering
-  \includegraphics[width=167.5pt]{lect_5_decoder_3to8_block}\caption{block diagram}
+  \includegraphics[width=167.5pt]{l05_decoder_3to8_block}\caption{block diagram}
 \end{subfigure}
 \hfill
 \begin{subfigure}[b]{236.3pt}\centering
-  \includegraphics[width=234.3pt]{lect_5_decoder_3to8_circuit}\caption{logic diagram}
+  \includegraphics[width=234.3pt]{l05_decoder_3to8_circuit}\caption{logic diagram}
 \end{subfigure}
 \caption{A 3-to-8-line decoder.}\label{fig:dec38}
 \end{figure}
@@ -212,7 +212,7 @@ $E$&$x$&$y$&$z$&$D_0$&$D_1$&$D_2$&$D_3$&$D_4$&$D_5$&$D_6$&$D_7$\\ \midrule
 \begin{figure}[htbp]
 \centering
 \begin{subfigure}[b]{229.3pt}\centering
-  \includegraphics[width=227.3pt]{lect_5_decoder_3to8_enable_circuit}\caption{3-to-8 decoder with enable}\label{fig:dec-en}
+  \includegraphics[width=227.3pt]{l05_decoder_3to8_enable_circuit}\caption{3-to-8 decoder with enable}\label{fig:dec-en}
 \end{subfigure}
 \caption{Decoder with enable input and cascading.}
 \end{figure}
@@ -221,7 +221,7 @@ $E$&$x$&$y$&$z$&$D_0$&$D_1$&$D_2$&$D_3$&$D_4$&$D_5$&$D_6$&$D_7$\\ \midrule
 \centering
 \ContinuedFloat
 \begin{subfigure}[b]{186.7pt}\centering
-  \includegraphics[width=184.7pt]{lect_5_decoder_4to16_block}\caption{4-to-16 decoder from two 3-to-8 decoders}\label{fig:dec416}
+  \includegraphics[width=184.7pt]{l05_decoder_4to16_block}\caption{4-to-16 decoder from two 3-to-8 decoders}\label{fig:dec416}
 \end{subfigure}
 \caption[]{Decoder with enable input and cascading.}
 \end{figure}
@@ -244,7 +244,7 @@ $D$&0&0&$D$&0&0&0\\ $D$&0&1&0&$D$&0&0\\ $D$&1&0&0&0&$D$&0\\ $D$&1&1&0&0&0&$D$\\ 
 \end{tabular}
 \end{table}
 
-\figw{317.8pt}{lect_5_demux_1to4}{A 1-to-4 demultiplexer.}{fig:demux}
+\figw{317.8pt}{l05_demux_1to4}{A 1-to-4 demultiplexer.}{fig:demux}
 
 \section{Encoders}\label{sec:encoders}
 An \term{encoder} performs the inverse of a decoder: it has $2^n$ (or fewer) input lines and $n$ output lines, and produces the binary code of the input line that is active. It is assumed that only one input is active at a time. For the octal-to-binary encoder with inputs $D_0,\dots,D_7$ and outputs $xyz$ (\cref{fig:enc83}),
@@ -253,7 +253,7 @@ An \term{encoder} performs the inverse of a decoder: it has $2^n$ (or fewer) inp
 \]
 Each output is the OR of the inputs whose code has a 1 in that bit position. The simple encoder has two defects: the output is undefined if more than one input is active, and the all-zero output code is produced both by $D_0$ and by no input at all.
 
-\figw{267.2pt}{lect_5_encoder_8to3_circuit}{An octal-to-binary (8-to-3) encoder.}{fig:enc83}
+\figw{267.2pt}{l05_encoder_8to3_circuit}{An octal-to-binary (8-to-3) encoder.}{fig:enc83}
 
 \subsection{Priority encoders}
 A \term{priority encoder} gives each input a priority and outputs the code of the active input with the \emph{highest priority}. It also has a \emph{valid} output $V$ that shows whether any input is active, which resolves the second defect. \Cref{tab:prio} is the truth table of a 4-input priority encoder in which $D_3$ has the highest priority; X means don't-care. From it,
@@ -273,7 +273,7 @@ $D_3$&$D_2$&$D_1$&$D_0$&$x$&$y$&$V$\\ \midrule
 \end{tabular}
 \end{table}
 
-\figw{237.0pt}{lect_5_priority_encoder_circuit}{A 4-to-2 priority encoder.}{fig:prio}
+\figw{237.0pt}{l05_priority_encoder_circuit}{A 4-to-2 priority encoder.}{fig:prio}
 
 \section{Multiplexers}\label{sec:mux}
 A \term{multiplexer} (MUX, or data selector) selects one of $2^n$ data inputs and connects it to a single output; $n$ \emph{select} lines determine which. We met the 2-to-1 multiplexer in \cref{ex:mux}. For the 4-to-1 multiplexer (\cref{tab:mux4}, \cref{fig:mux4}),
@@ -291,7 +291,7 @@ A \term{multiplexer} (MUX, or data selector) selects one of $2^n$ data inputs an
 \end{tabular}
 \end{table}
 
-\figw{262.8pt}{lect_5_mux_4to1_logic}{Logic diagram of a 4-to-1 multiplexer.}{fig:mux4}
+\figw{262.8pt}{l05_mux_4to1_logic}{Logic diagram of a 4-to-1 multiplexer.}{fig:mux4}
 
 \vhdlfile{listings/ch05_mux_4to1_behav.vhd}{4-to-1 multiplexer, behavioural architecture.}{lst:mux-b}
 \vhdlfile{listings/ch05_mux_4to1_struct.vhd}{4-to-1 multiplexer, dataflow architecture (a Boolean expression).}{lst:mux-s}
@@ -342,7 +342,7 @@ $S_2$&$S_1$&$S_0$&$D$&$F$&MUX input\\ \hline
 \end{tabular}
 \end{table}
 
-\figw{202.2pt}{lect_5_mux_8to1_func}{\Cref{ex:muxfunc}: a four-variable function with an 8-to-1 multiplexer.}{fig:mux8}
+\figw{202.2pt}{l05_mux_8to1_func}{\Cref{ex:muxfunc}: a four-variable function with an 8-to-1 multiplexer.}{fig:mux8}
 
 \subsection{Shannon's expansion theorem}
 \term{Shannon's expansion theorem} states that any Boolean function can be split about any variable $x_i$:
@@ -358,14 +358,14 @@ Implement $F(A,B,C)=AB+C$ with 2-to-1 multiplexers.
 \textbf{Solution.} Expanding on $A$: $F_{A'}=C$ and $F_A=B+C$. Expanding $F_A$ on $B$: $F_{AB'}=C$ and $F_{AB}=1$. Hence one multiplexer selected by $B$ with inputs $(C,1)$ produces $F_A$, and a second one selected by $A$ with inputs $(C, F_A)$ produces $F$ (\cref{fig:mux-tree}); two multiplexers suffice.
 \end{example}
 
-\figw{188.9pt}{lect_5_mux_tree_3var}{Multiplexer tree for a function of three variables.}{fig:mux-tree}
+\figw{188.9pt}{l05_mux_tree_3var}{Multiplexer tree for a function of three variables.}{fig:mux-tree}
 
 \section{Three-State Gates and Buses}\label{sec:tristate}
 A \term{three-state gate} (tri-state buffer) has three output states: logic 0, logic 1 and \term{high impedance} (Hi-Z), in which the output is effectively disconnected, like an open circuit. A control input $C$ selects the state: if $C=1$ the buffer is enabled and $\mathrm{Output}=\mathrm{Input}$; if $C=0$ the output is Hi-Z (\cref{fig:tristate}).
 
 Three-state gates make it possible to connect several devices to a common wire, a \term{bus}, so long as \emph{only one device drives the bus at a time}. Two ordinary gates cannot drive the same wire: if one outputs 1 and the other 0 there is a low-resistance path between the supply and ground through the two output stages, a condition called \emph{bus contention} that causes a large current and an undefined voltage. \Cref{lst:tristate} shows the buffer in VHDL; the value \code{'Z'} of \code{std_logic} stands for high impedance. A three-state output can only be described behaviourally, because high impedance is a property of the output driver and cannot be formed from AND/OR/NOT gates.
 
-\figw{147.7pt}{lect_5_tri_state_buffer}{A three-state buffer with enable input $C$.}{fig:tristate}
+\figw{147.7pt}{l05_tri_state_buffer}{A three-state buffer with enable input $C$.}{fig:tristate}
 
 \vhdlfile{listings/ch05_tri_state_buffer.vhd}{A three-state buffer.}{lst:tristate}
 
@@ -378,7 +378,7 @@ A \term{magnitude comparator} compares two binary numbers $A$ and $B$ and produc
 \end{align*}
 $A>B$ if at some position $A_i=1$, $B_i=0$ and all more significant bits are equal. The circuit is \cref{fig:comparator}; \cref{lst:comp-b,lst:comp-s} describe it behaviourally, and structurally with the equations above.
 
-\figw{410.0pt}{lect_5_magnitude_comparator}{A 4-bit magnitude comparator.}{fig:comparator}
+\figw{410.0pt}{l05_magnitude_comparator}{A 4-bit magnitude comparator.}{fig:comparator}
 
 \vhdlfile{listings/ch05_magnitude_comparator_behav.vhd}{Behavioural description of the comparator using the relational operators.}{lst:comp-b}
 \vhdlfile{listings/ch05_magnitude_comparator_struct.vhd}{Gate-level description of the comparator.}{lst:comp-s}

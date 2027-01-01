@@ -15,16 +15,16 @@ After studying this chapter you will be able to:
 \section{The Need for Optimisation}
 In the design flow of \cref{fig:comb-flow}, the step after deriving a Boolean expression from a truth table (for example with minterms, \cref{sec:synthesis}) is \emph{optimisation}. A simpler expression gives a circuit with fewer gates, which is cheaper, usually faster and consumes less power. Algebraic manipulation, as in \cref{ex:simplify}, can do the job, but it follows no fixed rule: it is not obvious which identity to apply next, nor when to stop. The \term{Karnaugh map} turns simplification into a pattern-recognition task that a person can perform reliably for up to about five variables.
 
-\figw{405pt}{lect_3_combinational_design_flow}{Design flow of a combinational circuit. The optimisation step is optional: skipping it (dashed arrow) still gives a correct circuit, but a larger one (9 gates instead of 3 for this example).}{fig:comb-flow}
+\figw{405pt}{l03_combinational_design_flow}{Design flow of a combinational circuit. The optimisation step is optional: skipping it (dashed arrow) still gives a correct circuit, but a larger one (9 gates instead of 3 for this example).}{fig:comb-flow}
 
 \section{The Karnaugh Map}
 The Karnaugh map (K-map), introduced by Maurice Karnaugh in 1953~\cite{karnaugh1953}, is a pictorial form of the truth table. It is a diagram made up of squares, \emph{each square representing one minterm}. It is arranged so that squares that are \emph{adjacent}, horizontally or vertically, represent minterms that differ in exactly one variable. Two such minterms can be combined by the combining identity $xy+xy'=x$, which removes the variable that changes. The map thus displays, at a glance, all the pairs of minterms that can be merged.
 
-\figw{180.0pt}{lect_3_kmap_example}{A Karnaugh map is a truth table rearranged so that neighbouring squares differ in one variable.}{fig:kmap-example}
+\figw{180.0pt}{l03_kmap_example}{A Karnaugh map is a truth table rearranged so that neighbouring squares differ in one variable.}{fig:kmap-example}
 
 \Cref{fig:kmap-method} shows the whole map method in four steps: write the truth table, copy each value of $f$ into its square, group adjacent 1s, and read one product term per group.
 
-\figw{330pt}{lect_3_kmap_method}{The map method in four steps for $f=\Sm(0,1,4,5,7)=y'+xz$.}{fig:kmap-method}
+\figw{330pt}{l03_kmap_method}{The map method in four steps for $f=\Sm(0,1,4,5,7)=y'+xz$.}{fig:kmap-method}
 
 \subsection{The two-variable map}
 A function of two variables has $2^2=4$ minterms, so its map has four squares (\cref{fig:kmap2}). The rows correspond to the values of $x$ and the columns to the values of $y$. To plot a function, write a 1 in the square of every minterm of the function. For instance $f=xy$ is the single minterm $m_3$, while $f=x+y=m_1+m_2+m_3$ has three 1s.
@@ -32,19 +32,19 @@ A function of two variables has $2^2=4$ minterms, so its map has four squares (\
 \begin{figure}[htbp]
 \centering
 \begin{subfigure}[b]{128.7pt}\centering
-  \includegraphics[width=126.7pt]{lect_3_kmap_2var_minterm}\caption{minterms}
+  \includegraphics[width=126.7pt]{l03_kmap_2var_minterm}\caption{minterms}
 \end{subfigure}
 \hfill
 \begin{subfigure}[b]{128.7pt}\centering
-  \includegraphics[width=126.7pt]{lect_3_kmap_2var_variable}\caption{variables}
+  \includegraphics[width=126.7pt]{l03_kmap_2var_variable}\caption{variables}
 \end{subfigure}
 \hfill
 \begin{subfigure}[b]{128.7pt}\centering
-  \includegraphics[width=126.7pt]{lect_3_kmap_x_and_y}\caption{$f=xy$}
+  \includegraphics[width=126.7pt]{l03_kmap_x_and_y}\caption{$f=xy$}
 \end{subfigure}
 \\[6pt]
 \begin{subfigure}[b]{128.7pt}\centering
-  \includegraphics[width=126.7pt]{lect_3_kmap_x_or_y}\caption{$f=x+y$}
+  \includegraphics[width=126.7pt]{l03_kmap_x_or_y}\caption{$f=x+y$}
 \end{subfigure}
 \caption{Two-variable K-maps: the layout of minterms and variables, and two plotted functions.}\label{fig:kmap2}
 \end{figure}
@@ -54,7 +54,7 @@ Three variables give $2^3 = 8$ squares, arranged in two rows and four columns (\
 
 Two adjacent 1s can be merged to remove one variable. For example $m_5$ and $m_7$ are adjacent: $xy'z + xyz = xz(y'+y) = xz$.
 
-\figw{180.0pt}{lect_3_kmap_3var_structure}{Structure of the three-variable K-map. Columns follow a Gray code and wrap around.}{fig:kmap3}
+\figw{180.0pt}{l03_kmap_3var_structure}{Structure of the three-variable K-map. Columns follow a Gray code and wrap around.}{fig:kmap3}
 
 \subsection{Rules for simplification}
 \begin{keypoint}[Rules for grouping on a K-map]
@@ -87,7 +87,7 @@ An \term{implicant} of a function is a product term that covers one or more mint
 
 \Cref{fig:implicants} shows these terms on one map, for $f=\Sm(0,1,5,7)$.
 
-\figw{185pt}{lect_3_kmap_implicants}{Implicants on a K-map: $x'y'$ and $xz$ are essential prime implicants, $y'z$ is prime but not essential, and $m_0$ and $m_7$ are essential minterms.}{fig:implicants}
+\figw{185pt}{l03_kmap_implicants}{Implicants on a K-map: $x'y'$ and $xz$ are essential prime implicants, $y'z$ is prime but not essential, and $m_0$ and $m_7$ are essential minterms.}{fig:implicants}
 
 
 
@@ -119,19 +119,19 @@ Simplify $F(x,y,z)=\Sm(0,2,4,5,6)$.
 \begin{figure}[htbp]
 \centering
 \begin{subfigure}[b]{182.0pt}\centering
-  \includegraphics[width=180.0pt]{kmap_3var_ex1}\caption{\cref{ex:kmap1}}\label{fig:ex31}
+  \includegraphics[width=180.0pt]{l03_kmap_3var_ex1}\caption{\cref{ex:kmap1}}\label{fig:ex31}
 \end{subfigure}
 \hfill
 \begin{subfigure}[b]{182.0pt}\centering
-  \includegraphics[width=180.0pt]{lect_3_kmap_3var_ex2}\caption{\cref{ex:kmap2}}\label{fig:ex32}
+  \includegraphics[width=180.0pt]{l03_kmap_3var_ex2}\caption{\cref{ex:kmap2}}\label{fig:ex32}
 \end{subfigure}
 \\[6pt]
 \begin{subfigure}[b]{182.0pt}\centering
-  \includegraphics[width=180.0pt]{lect_3_kmap_3var_ex3}\caption{\cref{ex:kmap3}}\label{fig:ex33}
+  \includegraphics[width=180.0pt]{l03_kmap_3var_ex3}\caption{\cref{ex:kmap3}}\label{fig:ex33}
 \end{subfigure}
 \hfill
 \begin{subfigure}[b]{182.0pt}\centering
-  \includegraphics[width=180.0pt]{kmap_3var_ex4}\caption{\cref{ex:kmap4}}\label{fig:ex34}
+  \includegraphics[width=180.0pt]{l03_kmap_3var_ex4}\caption{\cref{ex:kmap4}}\label{fig:ex34}
 \end{subfigure}
 \caption{K-maps for \cref{ex:kmap1,ex:kmap2,ex:kmap3,ex:kmap4}.}\label{fig:ex3x}
 \end{figure}
@@ -139,7 +139,7 @@ Simplify $F(x,y,z)=\Sm(0,2,4,5,6)$.
 \section{The Four-Variable Map}
 A function of four variables has 16 minterms and a $4\times4$ map (\cref{fig:kmap4}). Both the rows (variables $w,x$) and the columns (variables $y,z$) are in Gray-code order $00,01,11,10$. Wrap-around applies in both directions: the top row is adjacent to the bottom row, and the left column to the right column; in effect the map is a torus. The four corners are therefore adjacent to one another.
 
-\figw{186.2pt}{lect_3_kmap_4x4_structure}{Structure of the four-variable K-map.}{fig:kmap4}
+\figw{186.2pt}{l03_kmap_4x4_structure}{Structure of the four-variable K-map.}{fig:kmap4}
 
 \begin{example}{Four-variable simplification}{kmap5}
 Simplify $F(w,x,y,z)=\Sm(0,1,2,4,5,6,8,9,12,13,14)$.
@@ -165,19 +165,19 @@ They have the same cost; the choice may depend on which signals are already avai
 \begin{figure}[htbp]
 \centering
 \begin{subfigure}[b]{188.2pt}\centering
-  \includegraphics[width=186.2pt]{lect_3_kmap_4x4_ex5}\caption{\cref{ex:kmap5}}\label{fig:ex35}
+  \includegraphics[width=186.2pt]{l03_kmap_4x4_ex5}\caption{\cref{ex:kmap5}}\label{fig:ex35}
 \end{subfigure}
 \hfill
 \begin{subfigure}[b]{190.2pt}\centering
-  \includegraphics[width=188.2pt]{lect_3_kmap_4x4_ex6_1}\caption{plotted $F$}
+  \includegraphics[width=188.2pt]{l03_kmap_4x4_ex6_1}\caption{plotted $F$}
 \end{subfigure}
 \\[6pt]
 \begin{subfigure}[b]{190.2pt}\centering
-  \includegraphics[width=188.2pt]{lect_3_kmap_4x4_ex6_sol_1}\caption{solution 1}
+  \includegraphics[width=188.2pt]{l03_kmap_4x4_ex6_sol_1}\caption{solution 1}
 \end{subfigure}
 \hfill
 \begin{subfigure}[b]{190.2pt}\centering
-  \includegraphics[width=188.2pt]{lect_3_kmap_4x4_ex6_sol_2}\caption{solution 2}
+  \includegraphics[width=188.2pt]{l03_kmap_4x4_ex6_sol_2}\caption{solution 2}
 \end{subfigure}
 \caption{(a)~\Cref{ex:kmap5}. (b--d)~\Cref{ex:kmap6}: the map and its two minimal covers.}\label{fig:ex36}
 \end{figure}
@@ -198,7 +198,7 @@ Simplify $F(w,x,y,z) = \Sm(1,3,7,11,15) + d(0,2,5)$.
 Without don't-cares, $m_1$ could be combined only with $m_3$, giving a less simple term $w'x'z$.
 \end{example}
 
-\figw{357.4pt}{lect_3_kmap_dontcare}{K-map with don't-care conditions for \cref{ex:dontcare}.}{fig:dontcare}
+\figw{357.4pt}{l03_kmap_dontcare}{K-map with don't-care conditions for \cref{ex:dontcare}.}{fig:dontcare}
 
 \section{Five- and Six-Variable Maps}
 For more than four variables the method still works but becomes harder to apply. A \textbf{five-variable} map consists of two four-variable maps, one for $a=0$ and one for $a=1$, imagined to be stacked (\cref{fig:kmap56}a). Squares are adjacent if they are adjacent within one four-variable map \emph{or} are in the same position in the two maps; thus $m_0$ and $m_{16}$ are adjacent. A \textbf{six-variable} map has four such maps, arranged in a $2\times2$ grid according to $ab$ (\cref{fig:kmap56}b). Beyond six variables, a K-map is no longer practical, and tabular methods such as the \term{Quine--McCluskey algorithm}~\cite{mccluskey1956}, which can be programmed, are used; the logic-synthesis tools used in practice are based on more efficient heuristics of the same kind.
@@ -206,7 +206,7 @@ For more than four variables the method still works but becomes harder to apply.
 \begin{figure}[htbp]
 \centering
 \begin{subfigure}[b]{294.1pt}\centering
-  \includegraphics[width=292.1pt]{lect_3_kmap_5var}\caption{five variables}
+  \includegraphics[width=292.1pt]{l03_kmap_5var}\caption{five variables}
 \end{subfigure}
 \caption{K-maps for five and six variables.}\label{fig:kmap56}
 \end{figure}
@@ -215,7 +215,7 @@ For more than four variables the method still works but becomes harder to apply.
 \centering
 \ContinuedFloat
 \begin{subfigure}[b]{294.8pt}\centering
-  \includegraphics[width=292.8pt]{lect_3_kmap_6var}\caption{six variables}
+  \includegraphics[width=292.8pt]{l03_kmap_6var}\caption{six variables}
 \end{subfigure}
 \caption[]{K-maps for five and six variables.}
 \end{figure}
@@ -239,7 +239,7 @@ Find the minimal POS of $F(A,B,C,D)=\Sm(0,1,2,5,8,9,10)$.
 Hence $F=(A'+B')(C'+D')(B'+D)$.
 \end{example}
 
-\figw{188.2pt}{lect_3_kmap_pos}{Grouping the 0s of \cref{ex:pos}.}{fig:pos}
+\figw{188.2pt}{l03_kmap_pos}{Grouping the 0s of \cref{ex:pos}.}{fig:pos}
 
 \section{NAND and NOR as Universal Gates}
 The NAND gate ($(xy)'$) and the NOR gate ($(x+y)'$) are called \term{universal gates}: every other gate can be built from NANDs alone, or from NORs alone, so any digital circuit can be built from just one type of gate. This is useful because in many technologies NAND and NOR gates are smaller and faster than AND and OR gates. \Cref{fig:universal} shows the constructions; each follows from De~Morgan's theorem. A NAND with its inputs tied together is a NOT: $(xx)'=x'$. An AND is a NAND followed by a NAND used as an inverter. An OR is built from inverted inputs: $x+y=(x'y')'$. The NOR constructions are the duals.
@@ -247,27 +247,27 @@ The NAND gate ($(xy)'$) and the NOR gate ($(x+y)'$) are called \term{universal g
 \begin{figure}[htbp]
 \centering
 \begin{subfigure}[b]{130.0pt}\centering
-  \includegraphics[width=128.0pt]{lect_3_nand_as_not}\caption{NOT}
+  \includegraphics[width=128.0pt]{l03_nand_as_not}\caption{NOT}
 \end{subfigure}
 \hfill
 \begin{subfigure}[b]{183.5pt}\centering
-  \includegraphics[width=181.5pt]{lect_3_nand_as_and}\caption{AND}
+  \includegraphics[width=181.5pt]{l03_nand_as_and}\caption{AND}
 \end{subfigure}
 \\[6pt]
 \begin{subfigure}[b]{208.5pt}\centering
-  \includegraphics[width=206.5pt]{lect_3_nand_as_or}\caption{OR}
+  \includegraphics[width=206.5pt]{l03_nand_as_or}\caption{OR}
 \end{subfigure}
 \hfill
 \begin{subfigure}[b]{144.9pt}\centering
-  \includegraphics[width=142.9pt]{lect_3_nor_as_not}\caption{NOT}
+  \includegraphics[width=142.9pt]{l03_nor_as_not}\caption{NOT}
 \end{subfigure}
 \\[6pt]
 \begin{subfigure}[b]{187.2pt}\centering
-  \includegraphics[width=185.2pt]{lect_3_nor_as_or}\caption{OR}
+  \includegraphics[width=185.2pt]{l03_nor_as_or}\caption{OR}
 \end{subfigure}
 \hfill
 \begin{subfigure}[b]{204.7pt}\centering
-  \includegraphics[width=202.7pt]{lect_3_nor_as_and}\caption{AND}
+  \includegraphics[width=202.7pt]{l03_nor_as_and}\caption{AND}
 \end{subfigure}
 \caption{Universal gates: NOT, AND and OR built from NAND gates only (top row) or from NOR gates only (bottom row).}\label{fig:universal}
 \end{figure}
@@ -289,15 +289,15 @@ This is the standard implementation when the expression was found by grouping 0s
 \begin{figure}[htbp]
 \centering
 \begin{subfigure}[b]{236.0pt}\centering
-  \includegraphics[width=234.0pt]{lect_3_two_level_sop}\caption{AND--OR}
+  \includegraphics[width=234.0pt]{l03_two_level_sop}\caption{AND--OR}
 \end{subfigure}
 \\[6pt]
 \begin{subfigure}[b]{236.0pt}\centering
-  \includegraphics[width=234.0pt]{lect_3_two_level_sop_nand}\caption{NAND--NAND}
+  \includegraphics[width=234.0pt]{l03_two_level_sop_nand}\caption{NAND--NAND}
 \end{subfigure}
 \\[6pt]
 \begin{subfigure}[b]{247.6pt}\centering
-  \includegraphics[width=245.6pt]{lect_3_two_level_pos}\caption{OR--AND}
+  \includegraphics[width=245.6pt]{l03_two_level_pos}\caption{OR--AND}
 \end{subfigure}
 \caption{Two-level circuits: an SOP as AND--OR and as NAND--NAND (a, b); a POS as OR--AND and as NOR--NOR (c, d).}\label{fig:twolevel}
 \end{figure}
@@ -306,7 +306,7 @@ This is the standard implementation when the expression was found by grouping 0s
 \centering
 \ContinuedFloat
 \begin{subfigure}[b]{247.6pt}\centering
-  \includegraphics[width=245.6pt]{lect_3_two_level_pos_nor}\caption{NOR--NOR}
+  \includegraphics[width=245.6pt]{l03_two_level_pos_nor}\caption{NOR--NOR}
 \end{subfigure}
 \caption[]{Two-level circuits: an SOP as AND--OR and as NAND--NAND (a, b); a POS as OR--AND and as NOR--NOR (c, d).}
 \end{figure}
@@ -321,11 +321,11 @@ and XOR is commutative and associative, $A\xor B = B\xor A$ and $(A\xor B)\xor C
 \begin{figure}[htbp]
 \centering
 \begin{subfigure}[b]{144.7pt}\centering
-  \includegraphics[width=142.7pt]{lect_3_xor_symbol}\caption{XOR}
+  \includegraphics[width=142.7pt]{l03_xor_symbol}\caption{XOR}
 \end{subfigure}
 \hfill
 \begin{subfigure}[b]{144.7pt}\centering
-  \includegraphics[width=142.7pt]{lect_3_xnor_symbol}\caption{XNOR}
+  \includegraphics[width=142.7pt]{l03_xnor_symbol}\caption{XNOR}
 \end{subfigure}
 \caption{Symbols and truth tables of XOR and XNOR.}\label{fig:xor}
 \end{figure}
@@ -339,19 +339,19 @@ The XOR of several variables is 1 when an \emph{odd} number of its inputs are 1;
 \begin{figure}[htbp]
 \centering
 \begin{subfigure}[b]{183.5pt}\centering
-  \includegraphics[width=181.5pt]{lect_3_kmap_odd}\caption{K-map of the odd function $A\xor B\xor C$}
+  \includegraphics[width=181.5pt]{l03_kmap_odd}\caption{K-map of the odd function $A\xor B\xor C$}
 \end{subfigure}
 \hfill
 \begin{subfigure}[b]{173.5pt}\centering
-  \includegraphics[width=171.5pt]{lect_3_logic_odd}\caption{logic diagram of the odd function}
+  \includegraphics[width=171.5pt]{l03_logic_odd}\caption{logic diagram of the odd function}
 \end{subfigure}
 \\[6pt]
 \begin{subfigure}[b]{183.5pt}\centering
-  \includegraphics[width=181.5pt]{lect_3_kmap_even}\caption{K-map of the even function $(A\xor B\xor C)'$}
+  \includegraphics[width=181.5pt]{l03_kmap_even}\caption{K-map of the even function $(A\xor B\xor C)'$}
 \end{subfigure}
 \hfill
 \begin{subfigure}[b]{173.5pt}\centering
-  \includegraphics[width=171.5pt]{lect_3_logic_even}\caption{logic diagram of the even function}
+  \includegraphics[width=171.5pt]{l03_logic_even}\caption{logic diagram of the even function}
 \end{subfigure}
 \caption{Odd and even functions of three variables: K-maps and logic diagrams.}\label{fig:oddeven}
 \end{figure}
@@ -359,7 +359,7 @@ The XOR of several variables is 1 when an \emph{odd} number of its inputs are 1;
 \section{Application: Parity Generation and Checking}\label{sec:parity}
 XOR gates are ideal for detecting errors in data transmission. A \term{parity bit} is an extra bit appended to a message so that the total number of 1s is always even (\term{even parity}) or always odd (\term{odd parity}). \Cref{fig:parity-system} shows the system: a parity generator at the transmitter, the channel, and a parity checker at the receiver.
 
-\figw{\linewidth}{lect_3_parity_system}{A parity system: the generator appends a parity bit; the checker at the receiver signals an error.}{fig:parity-system}
+\figw{\linewidth}{l03_parity_system}{A parity system: the generator appends a parity bit; the checker at the receiver signals an error.}{fig:parity-system}
 
 \paragraph{Even-parity generator.} For a 3-bit message $x,y,z$ the parity bit $P$ must make the number of 1s in $(x,y,z,P)$ even. This is true if and only if $P$ is the odd function of the message: $P=x\xor y\xor z$.
 
@@ -368,11 +368,11 @@ XOR gates are ideal for detecting errors in data transmission. A \term{parity bi
 \begin{figure}[htbp]
 \centering
 \begin{subfigure}[b]{261.7pt}\centering
-  \includegraphics[width=259.7pt]{lect_3_logic_parity_generator}\caption{generator $P=x\xor y\xor z$}
+  \includegraphics[width=259.7pt]{l03_logic_parity_generator}\caption{generator $P=x\xor y\xor z$}
 \end{subfigure}
 \\[6pt]
 \begin{subfigure}[b]{320.8pt}\centering
-  \includegraphics[width=318.8pt]{lect_3_logic_parity_checker}\caption{checker $C=x\xor y\xor z\xor P$}
+  \includegraphics[width=318.8pt]{l03_logic_parity_checker}\caption{checker $C=x\xor y\xor z\xor P$}
 \end{subfigure}
 \caption{Even-parity generator and checker for a 3-bit message.}\label{fig:parity}
 \end{figure}

@@ -15,17 +15,17 @@ After studying this chapter you will be able to:
 \section{Registers}\label{sec:registers}
 A \term{register} is a group of flip-flops, each of which stores one bit. An $n$-bit register consists of $n$ flip-flops sharing one clock and stores one $n$-bit word. The simplest register (\cref{fig:reg4}) is a row of D flip-flops: at each clock edge the four inputs are copied to the outputs. Registers may also contain gates that control \emph{how} and \emph{when} new information is accepted.
 
-\figw{403.1pt}{lect_7_4bit_register_diagram}{A 4-bit register built from D flip-flops.}{fig:reg4}
+\figw{403.1pt}{l07_4bit_register_diagram}{A 4-bit register built from D flip-flops.}{fig:reg4}
 
 \subsection{Register with parallel load}
 Transferring new information into a register is called \term{loading}; if all bits are transferred at the same moment it is a \term{parallel load}. A register that loads on every clock pulse cannot hold its data. A \emph{load} control input solves this (\cref{fig:regload}): a 2-to-1 multiplexer at each flip-flop input selects either the external data $I_i$ (when $\mathit{Load}=1$) or the flip-flop's own output (when $\mathit{Load}=0$), so that the register keeps its value through the feedback path. Equivalently, the clock may be \emph{gated}, but this is poor practice in synchronous design because it can introduce clock skew and glitches; a multiplexer (or a flip-flop with a clock-enable input) is preferred.
 
-\figw{342pt}{lect_7_4bit_register_parallel_load}{A 4-bit register with parallel load. When $\mathit{Load}=0$ the flip-flops recirculate their own outputs.}{fig:regload}
+\figw{342pt}{l07_4bit_register_parallel_load}{A 4-bit register with parallel load. When $\mathit{Load}=0$ the flip-flops recirculate their own outputs.}{fig:regload}
 
 \section{Shift Registers}\label{sec:shift}
 A \term{shift register} can move its stored bits to the left or right. The simplest one is a chain of D flip-flops in which the output of each is connected to the input of the next and all flip-flops share a clock (\cref{fig:shift}). At each clock pulse every bit moves one position along the chain, and a new bit enters at the \emph{serial input}. Because all flip-flops change simultaneously, each captures the \emph{old} output of its neighbour, which is why the data moves exactly one position and not through the whole chain.
 
-\figw{401.6pt}{lect_7_4bit_shift_register}{A 4-bit shift register: serial input at the left, serial output at the right.}{fig:shift}
+\figw{401.6pt}{l07_4bit_shift_register}{A 4-bit shift register: serial input at the left, serial output at the right.}{fig:shift}
 
 \subsection{Serial transfer}
 In a \term{serial transfer}, information is moved from a register $A$ to a register $B$ one bit at a time: the serial output of $A$ is connected to the serial input of $B$, and both registers are clocked together (\cref{fig:sertrans}). After $n$ clock pulses the $n$-bit word has been transferred. If the serial output of $A$ is also fed back to its own serial input, $A$ is \emph{rotated} and keeps its data. \Cref{tab:sertrans} traces the transfer of $A=\bin{1011}$, and \cref{fig:sertrans-timing} is the timing diagram; a serial transfer needs far fewer wires than a parallel transfer, but takes $n$ clock periods instead of one.
@@ -33,11 +33,11 @@ In a \term{serial transfer}, information is moved from a register $A$ to a regis
 \begin{figure}[htbp]
 \centering
 \begin{subfigure}[b]{234.3pt}\centering
-  \includegraphics[width=232.3pt]{lect_7_serial_transfer}\caption{circuit}\label{fig:sertrans}
+  \includegraphics[width=232.3pt]{l07_serial_transfer}\caption{circuit}\label{fig:sertrans}
 \end{subfigure}
 \\[6pt]
 \begin{subfigure}[b]{282.8pt}\centering
-  \includegraphics[width=280.8pt]{lect_7_serial_transfer_timing}\caption{timing diagram}\label{fig:sertrans-timing}
+  \includegraphics[width=280.8pt]{l07_serial_transfer_timing}\caption{timing diagram}\label{fig:sertrans-timing}
 \end{subfigure}
 \caption{Serial transfer from register $A$ to register $B$.}
 \end{figure}
@@ -60,7 +60,7 @@ $T_4$ & 1 & 1011 & 1011\\ \bottomrule
 \subsection{Serial adder}
 A \term{serial adder} adds two binary numbers one bit at a time, using one full adder instead of $n$ (\cref{fig:seradd}). Two shift registers hold the operands $A$ (augend) and $B$ (addend); at each clock pulse the least significant bits of both registers and a stored carry are added by the full adder; the sum bit is shifted into the most significant end of $A$ (so that the sum replaces the augend); $B$ is rotated to preserve its value; and the carry-out is stored in a D flip-flop for the next bit position. The flip-flop is cleared to 0 initially. \Cref{tab:seradd} traces $A=\bin{1001}$ (9) plus $B=\bin{0011}$ (3): after four pulses $A=\bin{1100}=12$. The adder is slow ($n$ clock periods) but needs very little hardware.
 
-\figw{273.1pt}{lect_7_serial_adder}{A serial adder: one full adder and a carry flip-flop.}{fig:seradd}
+\figw{273.1pt}{l07_serial_adder}{A serial adder: one full adder and a carry flip-flop.}{fig:seradd}
 
 \begin{table}[htbp]
 \centering
@@ -97,9 +97,9 @@ $s_1$&$s_0$&Operation&$A_3^+$&$A_2^+$&$A_1^+$&$A_0^+$\\ \midrule
 \end{tabular}
 \end{table}
 
-\figw{362pt}{lect_7_universal_shift_register_block}{Block diagram of a 4-bit universal shift register.}{fig:usr}
+\figw{362pt}{l07_universal_shift_register_block}{Block diagram of a 4-bit universal shift register.}{fig:usr}
 
-\figw{381pt}{lect_7_universal_shift_register}{The universal shift register implemented with multiplexers.}{fig:usr-impl}
+\figw{381pt}{l07_universal_shift_register}{The universal shift register implemented with multiplexers.}{fig:usr-impl}
 
 \vhdlfile{listings/ch07_universal_shift_register.vhd}{Behavioural VHDL of a 4-bit universal shift register with asynchronous clear.}{lst:usr}
 
@@ -114,12 +114,12 @@ A \term{counter} is a register that goes through a predetermined sequence of sta
   \item in a \term{synchronous} counter, a common clock drives all flip-flops simultaneously.
 \end{itemize}
 
-\figw{247.9pt}{lect_7_counter_block}{General $n$-bit counter.}{fig:counter-block}
+\figw{247.9pt}{l07_counter_block}{General $n$-bit counter.}{fig:counter-block}
 
 \subsection{Ripple counters}
 In a \term{ripple counter} the clock is applied only to the first flip-flop, and the output of each flip-flop provides the clock of the next (\cref{fig:ripple-counter}). Each stage is a T flip-flop with $T=1$ (a JK flip-flop with $J=K=1$), so each stage divides the frequency of its clock by 2, and the outputs form a binary count. The counter is very simple, but it is slower than a synchronous counter because the changes propagate, or ``ripple'', along the chain.
 
-\figw{398.6pt}{lect_7_4bit_ripple_counter}{A 4-bit binary ripple counter built from T flip-flops with $T=1$.}{fig:ripple-counter}
+\figw{398.6pt}{l07_4bit_ripple_counter}{A 4-bit binary ripple counter built from T flip-flops with $T=1$.}{fig:ripple-counter}
 
 \paragraph{Characteristics.} The flip-flops change one after another, not together (\cref{fig:ripple-timing}).
 \begin{itemize}
@@ -129,7 +129,7 @@ In a \term{ripple counter} the clock is applied only to the first flip-flop, and
 \end{itemize}
 For example, a 4-bit ripple counter with $t_{pd}=10$~ns per stage settles in at most 40~ns, so the clock must be slower than 25~MHz.
 
-\figw{243.5pt}{lect_7_4bit_ripple_counter_timing}{Timing diagram of a ripple counter: each flip-flop changes a delay after the previous one.}{fig:ripple-timing}
+\figw{243.5pt}{l07_4bit_ripple_counter_timing}{Timing diagram of a ripple counter: each flip-flop changes a delay after the previous one.}{fig:ripple-timing}
 
 \subsection{BCD ripple counter}
 A \term{BCD counter} counts from 0 to 9 ($\bin{0000}$ to $\bin{1001}$) and returns to 0 (\cref{fig:bcd-state}). BCD counters are essential in instruments and clocks that display decimal digits. A BCD ripple counter is obtained from the binary ripple counter by modifying two stages so that the state $1001$ is followed by $0000$ and states 10--15 are skipped (\cref{fig:bcd-ripple}).
@@ -141,11 +141,11 @@ A \term{BCD counter} counts from 0 to 9 ($\bin{0000}$ to $\bin{1001}$) and retur
 \begin{figure}[htbp]
 \centering
 \begin{subfigure}[b]{253.3pt}\centering
-  \includegraphics[width=251.3pt]{lect_7_bcd_state_diagram}\caption{state diagram}\label{fig:bcd-state}
+  \includegraphics[width=251.3pt]{l07_bcd_state_diagram}\caption{state diagram}\label{fig:bcd-state}
 \end{subfigure}
 \\[6pt]
 \begin{subfigure}[b]{412.0pt}\centering
-  \includegraphics[width=410.0pt]{lect_7_bcd_ripple_counter}\caption{BCD ripple counter}\label{fig:bcd-ripple}
+  \includegraphics[width=410.0pt]{l07_bcd_ripple_counter}\caption{BCD ripple counter}\label{fig:bcd-ripple}
 \end{subfigure}
 \caption{The BCD counter.}
 \end{figure}
@@ -157,7 +157,7 @@ In a \term{synchronous counter} all flip-flops are clocked together, and combina
 \]
 \Cref{fig:sync} shows the 4-bit counter: the toggle condition of each stage is formed by a chain of AND gates. The delay of a synchronous counter is therefore the flip-flop delay plus the delay of one AND chain, independent of the number of bits if wider AND gates or a lookahead structure are used.
 
-\figw{352pt}{lect_7_4bit_synchronous_counter}{A 4-bit synchronous binary counter with T flip-flops.}{fig:sync}
+\figw{352pt}{l07_4bit_synchronous_counter}{A 4-bit synchronous binary counter with T flip-flops.}{fig:sync}
 
 \subsection{Up/down counter}
 An \term{up/down counter} counts up when $\mathit{Up}=1$ and down when $\mathit{Down}=1$ (\cref{fig:updown-state}). In the down direction a bit toggles when all lower-order bits are 0, so
@@ -166,9 +166,9 @@ An \term{up/down counter} counts up when $\mathit{Up}=1$ and down when $\mathit{
 \]
 \Cref{fig:updown} shows the circuit.
 
-\figw{340pt}{lect_7_4bit_up_down_counter_state_diagram}{State diagram of the 4-bit up/down counter.}{fig:updown-state}
+\figw{340pt}{l07_4bit_up_down_counter_state_diagram}{State diagram of the 4-bit up/down counter.}{fig:updown-state}
 
-\figw{400pt}{lect_7_4bit_up_down_counter}{A 4-bit synchronous up/down counter.}{fig:updown}
+\figw{400pt}{l07_4bit_up_down_counter}{A 4-bit synchronous up/down counter.}{fig:updown}
 
 \subsection{Counter with parallel load}
 Counters in digital systems often need to be preset to a given value as well as counted. \Cref{tab:cnt-load} gives the function table of a counter with \emph{clear}, \emph{load} and \emph{count} controls (\cref{fig:cnt-load}), with a priority order: clear first, then load, then count. \Cref{lst:cnt-load} is the VHDL; the type \code{unsigned} of the package \code{numeric_std} allows the expression \code{count_val + 1}.
@@ -187,7 +187,7 @@ Clear & CLK & Load & Count & Function\\ \midrule
 \end{tabular}
 \end{table}
 
-\figw{410.0pt}{lect_7_counter_parallel_load}{A 4-bit counter with parallel load.}{fig:cnt-load}
+\figw{410.0pt}{l07_counter_parallel_load}{A 4-bit counter with parallel load.}{fig:cnt-load}
 
 \vhdlfile{listings/ch07_counter_parallel_load.vhd}{VHDL of a 4-bit counter with asynchronous clear, parallel load and count enable.}{lst:cnt-load}
 
@@ -202,16 +202,16 @@ The synchronous method is cleaner. For BCD the detection of 9 needs only $Q_3Q_0
 \begin{figure}[htbp]
 \centering
 \begin{subfigure}[b]{203.7pt}\centering
-  \includegraphics[width=201.7pt]{lect_7_bcd_counter_sync_load}\caption{synchronous load (detect 9)}
+  \includegraphics[width=201.7pt]{l07_bcd_counter_sync_load}\caption{synchronous load (detect 9)}
 \end{subfigure}
 \\[6pt]
 \begin{subfigure}[b]{207.4pt}\centering
-  \includegraphics[width=205.4pt]{lect_7_bcd_counter_async_clear}\caption{asynchronous clear (detect 10)}
+  \includegraphics[width=205.4pt]{l07_bcd_counter_async_clear}\caption{asynchronous clear (detect 10)}
 \end{subfigure}
 \caption{Two ways of making a BCD counter from a binary counter,.}\label{fig:bcd-load}
 \end{figure}
 
-\figw{225.2pt}{lect_7_modulo_n_counter}{Block diagram of a modulo-$N$ counter.}{fig:modn}
+\figw{225.2pt}{l07_modulo_n_counter}{Block diagram of a modulo-$N$ counter.}{fig:modn}
 
 \subsection{Self-correcting counters}
 A counter with \emph{unused} states can enter one of them by noise or at power-up. If there is no path out of the unused states, the counter is stuck. A \term{self-correcting} design makes sure that every unused state eventually leads to a valid state. In the modulo-6 counter of \cref{fig:selfcorr} the unused states 110 and 111 both lead to 000 (\cref{tab:selfcorr}). Note that don't-cares used during minimisation must be checked afterwards: the next states of the unused states are whatever the simplified equations produce.
@@ -228,7 +228,7 @@ $Q_2$&$Q_1$&$Q_0$&$Q_2^+$&$Q_1^+$&$Q_0^+$\\ \midrule
 \end{tabular}
 \end{table}
 
-\figw{172.8pt}{lect_7_self_correcting_counter}{State diagram of the self-correcting modulo-6 counter.}{fig:selfcorr}
+\figw{172.8pt}{l07_self_correcting_counter}{State diagram of the self-correcting modulo-6 counter.}{fig:selfcorr}
 
 \subsection{Ring counters}
 A \term{ring counter} is a circular shift register in which a single 1 circulates (\cref{fig:ring}): it is initialised to $1000$ and the 1 moves one place at every pulse, producing the sequence of \cref{tab:ring}. An $n$-bit ring counter has $n$ states, and the output of each flip-flop is high for one clock period out of $n$, so the outputs are $n$ non-overlapping timing signals (\cref{fig:timing}) with no decoder needed. Each output has a frequency $f_{clk}/n$. A \term{Johnson} (twisted-ring) counter feeds back the \emph{complement} of the last output instead, which doubles the number of states to $2n$ at the cost of a decoder.
@@ -246,11 +246,11 @@ $t_0$&1&0&0&0\\$t_1$&0&1&0&0\\$t_2$&0&0&1&0\\$t_3$&0&0&0&1\\$t_4$&1&0&0&0\\ \bot
 \begin{figure}[htbp]
 \centering
 \begin{subfigure}[b]{191.1pt}\centering
-  \includegraphics[width=189.1pt]{lect_7_ring_counter}\caption{4-bit ring counter}\label{fig:ring}
+  \includegraphics[width=189.1pt]{l07_ring_counter}\caption{4-bit ring counter}\label{fig:ring}
 \end{subfigure}
 \\[6pt]
 \begin{subfigure}[b]{293.0pt}\centering
-  \includegraphics[width=291.0pt]{lect_7_timing_signals}\caption{timing signals}\label{fig:timing}
+  \includegraphics[width=291.0pt]{l07_timing_signals}\caption{timing signals}\label{fig:timing}
 \end{subfigure}
 \caption{Ring counter and the timing signals it generates.}
 \end{figure}
@@ -266,11 +266,11 @@ For 16 signals the ring counter needs 16 flip-flops, whereas the counter and dec
 \begin{figure}[htbp]
 \centering
 \begin{subfigure}[b]{228.4pt}\centering
-  \includegraphics[width=226.4pt]{lect_7_ring_counter_generator}\caption{ring counter}
+  \includegraphics[width=226.4pt]{l07_ring_counter_generator}\caption{ring counter}
 \end{subfigure}
 \\[6pt]
 \begin{subfigure}[b]{278.1pt}\centering
-  \includegraphics[width=276.1pt]{lect_7_counter_decoder_block}\caption{counter and decoder}
+  \includegraphics[width=276.1pt]{l07_counter_decoder_block}\caption{counter and decoder}
 \end{subfigure}
 \caption{Two timing-signal generators.}\label{fig:timing-gen}
 \end{figure}

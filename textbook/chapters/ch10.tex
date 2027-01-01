@@ -71,7 +71,7 @@ The control signals, produced by the control unit, are \textit{IRload}, \textit{
 
 \begin{sidewaysfigure}[p]
 \centering
-\includegraphics[width=\linewidth, height=415pt, keepaspectratio]{lect_10_ec1_datapath}
+\includegraphics[width=\linewidth, height=415pt, keepaspectratio]{l10_ec1_datapath}
 \caption{Datapath of the EC-1 microprocessor. Multiplexer inputs are numbered $1$ (left) and $0$ (right); a slash on a bus gives its width in bits. The clock and the reset are common to all registers, and the control signals (left) come from the control unit.}
 \label{fig:ec1-dp}
 \end{sidewaysfigure}
@@ -118,7 +118,7 @@ The EC-1 uses a \emph{synchronous} ROM: it samples the address at the clock edge
 \begin{figure}[htbp]
 \centering
 \begin{subfigure}[b]{396.7pt}\centering
-  \includegraphics[width=394.7pt]{lect_10_ec1_fsm_no_wait}\caption{without wait state}\label{fig:ec1-fsm-nowait}
+  \includegraphics[width=394.7pt]{l10_ec1_fsm_no_wait}\caption{without wait state}\label{fig:ec1-fsm-nowait}
 \end{subfigure}
 \caption{State diagram of the EC-1 control unit.}
 \end{figure}
@@ -127,7 +127,7 @@ The EC-1 uses a \emph{synchronous} ROM: it samples the address at the clock edge
 \centering
 \ContinuedFloat
 \begin{subfigure}[b]{396.7pt}\centering
-  \includegraphics[width=394.7pt]{lect_10_ec1_fsm}\caption{with wait state}\label{fig:ec1-fsm}
+  \includegraphics[width=394.7pt]{l10_ec1_fsm}\caption{with wait state}\label{fig:ec1-fsm}
 \end{subfigure}
 \caption[]{State diagram of the EC-1 control unit.}
 \end{figure}
@@ -171,9 +171,9 @@ A testbench (similar to \cref{lst:tb}) generates a clock of period 10~ns, holds 
 \begin{figure}[htbp]
 \centering
 {\small (a)~start: counting 10, 9, \dots}\\[3pt]
-\wavestrip{lect_10_ec-1_count_10_9}{1}{175}
-\wavestrip{lect_10_ec-1_count_10_9}{2}{175}
-\wavestrip{lect_10_ec-1_count_10_9}{3}{175}
+\wavestrip{l10_ec_1_count_10_9}{1}{175}
+\wavestrip{l10_ec_1_count_10_9}{2}{175}
+\wavestrip{l10_ec_1_count_10_9}{3}{175}
 \caption{Simulation of the EC-1 running the countdown program (author's screenshots).}
 \label{fig:ec1-sim}
 \end{figure}
@@ -181,30 +181,30 @@ A testbench (similar to \cref{lst:tb}) generates a clock of period 10~ns, holds 
 \begin{figure}[htbp]
 \centering
 \ContinuedFloat
-\wavestrip{lect_10_ec-1_count_10_9}{4}{175}
-\wavestrip{lect_10_ec-1_count_10_9}{5}{175}
+\wavestrip{l10_ec_1_count_10_9}{4}{175}
+\wavestrip{l10_ec_1_count_10_9}{5}{175}
 \vspace{4pt}{\small (b)~end: \dots, 2, 1 and halt}\\[3pt]
-\wavestrip{lect_10_ec-1_count_2_1}{1}{167}
+\wavestrip{l10_ec_1_count_2_1}{1}{167}
 \caption[]{Simulation of the EC-1 running the countdown program (author's screenshots).}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \ContinuedFloat
-\wavestrip{lect_10_ec-1_count_2_1}{2}{167}
-\wavestrip{lect_10_ec-1_count_2_1}{3}{167}
-\wavestrip{lect_10_ec-1_count_2_1}{4}{167}
+\wavestrip{l10_ec_1_count_2_1}{2}{167}
+\wavestrip{l10_ec_1_count_2_1}{3}{167}
+\wavestrip{l10_ec_1_count_2_1}{4}{167}
 \caption[]{Simulation of the EC-1 running the countdown program (author's screenshots).}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \ContinuedFloat
-\wavestrip{lect_10_ec-1_count_2_1}{5}{167}
+\wavestrip{l10_ec_1_count_2_1}{5}{167}
 \caption[]{Simulation of the EC-1 running the countdown program (author's screenshots).}
 \end{figure}
 
-\figw{\linewidth}{lect_10_rtl_viewer_ec-1}{RTL viewer (Quartus) of the top level of the EC-1: the control unit and the datapath (author's screenshot).}{fig:ec1-rtl}
+\figw{\linewidth}{l10_rtl_viewer_ec_1}{RTL viewer (Quartus) of the top level of the EC-1: the control unit and the datapath (author's screenshot).}{fig:ec1-rtl}
 
 \section{The EC-2 Microprocessor}\label{sec:ec2}
 \subsection{Overview}
@@ -216,7 +216,7 @@ EC-2 improves on EC-1 in two ways: more instructions and a \emph{read/write} mem
   \item an adder/subtractor ALU.
 \end{itemize}
 
-\figw{191.1pt}{lect_10_von_neumann}{The von Neumann architecture: a single memory holds instructions and data, connected to the processor by a common bus.}{fig:vn-ec2}
+\figw{191.1pt}{l10_von_neumann}{The von Neumann architecture: a single memory holds instructions and data, connected to the processor by a common bus.}{fig:vn-ec2}
 
 \subsection{Instruction set}
 \Cref{tab:ec2-is} lists the instructions. The three most significant bits are the opcode and the five least significant bits the memory address \texttt{aaaaa}. Memory operands make this a \emph{memory-reference} machine. \texttt{JZ} jumps if $A=0$ and \texttt{JPOS} if $A\ge0$ (a non-negative two's-complement value).
@@ -253,7 +253,7 @@ The control signals are \textit{IRload}, \textit{PCload}, \textit{MemInst}, \tex
 
 \begin{sidewaysfigure}[p]
 \centering
-\includegraphics[width=\linewidth, height=425pt, keepaspectratio]{lect_10_ec2_datapath}
+\includegraphics[width=\linewidth, height=425pt, keepaspectratio]{l10_ec2_datapath}
 \caption{Datapath of the EC-2 microprocessor. The memory-address multiplexer \textit{MemInst} selects the PC (0) in the fetch state and the address field of the IR (1) when a memory operand is accessed; the accumulator multiplexer is selected by $Asel_{1..0}$ ($00$ RAM, $01$ ALU, $10$ input port, $11$ constant $0$). $(A=0)$ and $(A\ge0)$ are the status signals for \texttt{JZ} and \texttt{JPOS}.}
 \label{fig:ec2-dp}
 \end{sidewaysfigure}
@@ -285,7 +285,7 @@ Halt & 1001 & 0 & 0 & 0 & 0 & -- & 0 & 0 & 0 & 1\\ \bottomrule
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[max width=0.9\linewidth, max height=9cm]{lect_10_ec2_fsm}
+\includegraphics[max width=0.9\linewidth, max height=9cm]{l10_ec2_fsm}
 \caption{State diagram of the EC-2 control unit.}
 \label{fig:ec2-fsm}
 \end{figure}
@@ -306,7 +306,7 @@ As a check of $D_2$: Add ($010\to0100$), Sub ($011\to0101$), In ($100\to0110$) a
 \subsection{Memory wait states and timing}
 EC-2 is a \emph{multi-cycle} processor: every instruction takes several clock cycles, and some states act as wait states for the memory (\cref{fig:ec2-wait}). The whole \textbf{fetch} cycle is a wait for the instruction to be read. The execution states of the memory-reading instructions (\texttt{LOAD}, \texttt{ADD}, \texttt{SUB}) drive the address bus and wait for the RAM data, which is captured in $A$ at the end of the cycle (asynchronous read). A \texttt{STORE} sets up the address and data and asserts \textit{MemWr}, and the RAM writes on the clock edge (synchronous write). Waiting for one cycle guarantees that the signals are stable through the chain address multiplexer $\to$ RAM $\to$ data out.
 
-\figw{250.3pt}{lect_10_ec2_wait_state}{Multi-cycle memory access in the EC-2.}{fig:ec2-wait}
+\figw{250.3pt}{l10_ec2_wait_state}{Multi-cycle memory access in the EC-2.}{fig:ec2-wait}
 
 \subsection{Programming example: GCD}
 The program of \cref{tab:ec2-gcd} implements Euclid's algorithm of \cref{ex:gcd}: \texttt{while (X != Y) \{ if (X > Y) X -= Y; else Y -= X; \}}. The variables occupy memory locations 30 ($X$) and 31 ($Y$), which are initialised to 15 and 25. Because EC-2 has only \texttt{JZ} and \texttt{JPOS}, the compare is done by subtraction: $A=X-Y$ is zero if they are equal (jump to the end) and positive if $X>Y$; a \texttt{JPOS} after a result that is known to be positive acts as an unconditional jump.
@@ -336,10 +336,10 @@ The program of \cref{tab:ec2-gcd} implements Euclid's algorithm of \cref{ex:gcd}
 \begin{figure}[htbp]
 \centering
 {\small (a)}\\[2pt]
-\wavestrip{lect_10_ec2_sim_1}{1}{130}
-\wavestrip{lect_10_ec2_sim_1}{2}{130}
-\wavestrip{lect_10_ec2_sim_1}{3}{130}
-\wavestrip{lect_10_ec2_sim_1}{4}{130}
+\wavestrip{l10_ec2_sim_1}{1}{130}
+\wavestrip{l10_ec2_sim_1}{2}{130}
+\wavestrip{l10_ec2_sim_1}{3}{130}
+\wavestrip{l10_ec2_sim_1}{4}{130}
 \caption{Simulation of the EC-2 computing the GCD of 25 and 15: (a)--(d)~successive parts of the run: $Y$ becomes 10, then $X$ becomes 5, then $Y$ becomes 5, and finally $A=X-Y=0$, \texttt{JZ} is taken and the processor halts. Author's screenshots.}
 \label{fig:ec2-sim}
 \end{figure}
@@ -347,47 +347,47 @@ The program of \cref{tab:ec2-gcd} implements Euclid's algorithm of \cref{ex:gcd}
 \begin{figure}[htbp]
 \centering
 \ContinuedFloat
-\wavestrip{lect_10_ec2_sim_1}{5}{130}
+\wavestrip{l10_ec2_sim_1}{5}{130}
 {\small (b)}\\[2pt]
-\wavestrip{lect_10_ec2_sim_2}{1}{130}
-\wavestrip{lect_10_ec2_sim_2}{2}{130}
-\wavestrip{lect_10_ec2_sim_2}{3}{130}
+\wavestrip{l10_ec2_sim_2}{1}{130}
+\wavestrip{l10_ec2_sim_2}{2}{130}
+\wavestrip{l10_ec2_sim_2}{3}{130}
 \caption[]{Simulation of the EC-2 computing the GCD of 25 and 15}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \ContinuedFloat
-\wavestrip{lect_10_ec2_sim_2}{4}{130}
-\wavestrip{lect_10_ec2_sim_2}{5}{130}
+\wavestrip{l10_ec2_sim_2}{4}{130}
+\wavestrip{l10_ec2_sim_2}{5}{130}
 {\small (c)}\\[2pt]
-\wavestrip{lect_10_ec2_sim_3}{1}{130}
-\wavestrip{lect_10_ec2_sim_3}{2}{130}
+\wavestrip{l10_ec2_sim_3}{1}{130}
+\wavestrip{l10_ec2_sim_3}{2}{130}
 \caption[]{Simulation of the EC-2 computing the GCD of 25 and 15}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \ContinuedFloat
-\wavestrip{lect_10_ec2_sim_3}{3}{130}
-\wavestrip{lect_10_ec2_sim_3}{4}{130}
-\wavestrip{lect_10_ec2_sim_3}{5}{130}
+\wavestrip{l10_ec2_sim_3}{3}{130}
+\wavestrip{l10_ec2_sim_3}{4}{130}
+\wavestrip{l10_ec2_sim_3}{5}{130}
 {\small (d)}\\[2pt]
-\wavestrip{lect_10_ec2_sim_4}{1}{130}
+\wavestrip{l10_ec2_sim_4}{1}{130}
 \caption[]{Simulation of the EC-2 computing the GCD of 25 and 15}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \ContinuedFloat
-\wavestrip{lect_10_ec2_sim_4}{2}{130}
-\wavestrip{lect_10_ec2_sim_4}{3}{130}
-\wavestrip{lect_10_ec2_sim_4}{4}{130}
-\wavestrip{lect_10_ec2_sim_4}{5}{130}
+\wavestrip{l10_ec2_sim_4}{2}{130}
+\wavestrip{l10_ec2_sim_4}{3}{130}
+\wavestrip{l10_ec2_sim_4}{4}{130}
+\wavestrip{l10_ec2_sim_4}{5}{130}
 \caption[]{Simulation of the EC-2 computing the GCD of 25 and 15}
 \end{figure}
 
-\figw{\linewidth}{lect_10_rtl_viewer_ec2}{RTL viewer (Quartus) of the EC-2 top level (author's screenshot).}{fig:ec2-rtl}
+\figw{\linewidth}{l10_rtl_viewer_ec2}{RTL viewer (Quartus) of the EC-2 top level (author's screenshot).}{fig:ec2-rtl}
 
 \subsection{Program loading and self-modifying code}
 In \cref{lst:ec2-ram} (Appendix) the program is hard-coded into the RAM initial contents. A real system loads programs from storage into RAM using a \term{bootloader}, a small program that is already in memory. EC-2 has no \emph{indirect addressing} (no way to address memory through a pointer), so the loader cannot write to \texttt{RAM[i]} with a variable $i$. The solution exploits the von Neumann property that \emph{code is data}: the program \textbf{modifies its own} \texttt{STORE} instruction to change its destination (\cref{tab:boot}):

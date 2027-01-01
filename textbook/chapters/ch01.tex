@@ -28,7 +28,7 @@ circuits are described, simplified, built and verified, and how the same ideas, 
 \section{Analog and Digital Signals}\label{sec:analog-digital}
 A \term{signal} is a quantity that varies and carries information, for example a voltage that changes with time. An \term{analog signal} is continuous in both time and amplitude: between any two instants there are infinitely many instants, and at each instant the voltage may take any value in a continuous range. A \term{digital signal} is discrete: it is defined at specific instants and takes one of a finite number of values. \Cref{fig:analog-digital} contrasts the two.
 
-\figw{410.0pt}{lect_1_analog_vs_digital}{An analog signal has continuous values; a digital signal has discrete, step-like values that are defined only at the sampling instants.}{fig:analog-digital}
+\figw{410.0pt}{l01_analog_vs_digital}{An analog signal has continuous values; a digital signal has discrete, step-like values that are defined only at the sampling instants.}{fig:analog-digital}
 
 Why do engineers prefer digital representations? There are three main reasons.
 \begin{enumerate}
@@ -40,7 +40,7 @@ Why do engineers prefer digital representations? There are three main reasons.
 \section{Binary Representation of Information}
 The simplest digital signal has just two values, usually called \term{0} and \term{1}. Such a signal can be produced by any device that has two stable states: a switch that is open or closed, a lamp that is off or on, a voltage that is low or high. One such value is a \term{bit} (binary digit). \Cref{fig:switch-binary} shows the correspondence between a switch and a bit.
 
-\figw{302.1pt}{lect_1_switch_binary}{A switch as a one-bit memory element: open = 0, closed = 1.}{fig:switch-binary}
+\figw{302.1pt}{l01_switch_binary}{A switch as a one-bit memory element: open = 0, closed = 1.}{fig:switch-binary}
 
 \subsection{Positional notation}
 A single bit can represent only two things, but a group of bits can represent many more. In a \term{positional number system} with base (radix) $r$, a number is a string of digits $d_{n-1}\dots d_1 d_0$ whose value is
@@ -54,7 +54,7 @@ In the \term{binary} system $r=2$ and each $d_i\in\{0,1\}$. For instance, the bi
   = 64 + 8 + 4 + 2 + 1 = 79.
 \]
 
-\figw{298.9pt}{lect_1_binary_rep}{Binary representation of the decimal number 79. Each bit position has a weight that is a power of two.}{fig:binary-rep}
+\figw{298.9pt}{l01_binary_rep}{Binary representation of the decimal number 79. Each bit position has a weight that is a power of two.}{fig:binary-rep}
 
 \begin{definition}{Number of codes}{bits}
 An $n$-bit string can take $2^n$ different values. To represent $N$ distinct items by a binary code we need
@@ -111,7 +111,7 @@ The level number is then written in binary. An $n$-bit ADC with full-scale range
   \label{eq:adc-step}
 \end{equation}
 
-\figw{255.6pt}{lect_1_adc}{Sampling and quantisation. The dots are the samples taken every $T_s$; the stair-step is the quantised signal; the red marks are the quantisation errors.}{fig:adc}
+\figw{255.6pt}{l01_adc}{Sampling and quantisation. The dots are the samples taken every $T_s$; the stair-step is the quantised signal; the red marks are the quantisation errors.}{fig:adc}
 
 \begin{example}{Resolution of an ADC}{adc}
 A sensor produces a voltage between 0 and 5~V. It is digitised by a 10-bit ADC.
@@ -292,7 +292,7 @@ A modern digital circuit is designed in two phases, shown in \cref{fig:flow}.
 
 \paragraph{Implementation phase.} \termx{Synthesis}{synthesis} translates the HDL description into a netlist of gates and flip-flops. \emph{Post-synthesis simulation} checks the result; \emph{place and route} maps the netlist onto the cells of the chosen FPGA or ASIC; \emph{timing simulation} then includes the real delays, and finally the circuit is verified in hardware.
 
-\figw{309.9pt}{lect_1_design_implementation_flow}{A development flow for a digital circuit. The design phase (left) produces a verified behavioural description; the implementation phase (right) turns it into hardware.}{fig:flow}
+\figw{309.9pt}{l01_design_implementation_flow}{A development flow for a digital circuit. The design phase (left) produces a verified behavioural description; the implementation phase (right) turns it into hardware.}{fig:flow}
 
 The rest of this book follows the design phase. We start at the lowest level, the logic gates, and learn how to describe and simplify circuits on paper (Chapters~2--3). We then build the arithmetic and combinational blocks that every processor contains (Chapters~4--5), add memory in the form of flip-flops (Chapters~6--7), organise it with finite state machines (Chapter~8), and finally combine all of these into dedicated and general-purpose microprocessors (Chapters~9--10). Throughout, designs are written in VHDL, which is introduced gradually and summarised in \cref{app:vhdl}.
 

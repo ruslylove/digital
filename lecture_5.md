@@ -70,7 +70,7 @@ layout: two-cols-header
 ::right::
 
 <div class="text-center">
-<img src="/lect_5_combinational_logic_circuit.svg" class="rounded-lg bg-white p-4 w-full" alt="Combinational Logic Circuit Diagram">
+<img src="/figures/lec05/l05_combinational_logic_circuit.svg" class="rounded-lg bg-white p-4 w-full" alt="Combinational Logic Circuit Diagram">
 <div class="text-center text-sm opacity-50 mt-2">Figure 5-1: Combinational Logic Circuit Diagram.</div>
 </div>
 
@@ -109,7 +109,7 @@ Let's analyze the circuit below to find the functions for $F₁$ and $F₂$.
 
 
 
-<img src="/lect_5_analysis_example_circuit.svg" class="rounded-lg bg-white w-92" alt="Circuit for Analysis Example">
+<img src="/figures/lec05/l05_analysis_example_circuit.svg" class="rounded-lg bg-white w-92" alt="Circuit for Analysis Example">
 <div class="text-center text-sm opacity-50 mt-2">Figure 5-2: Circuit for Analysis Example.</div>
 
 </div>
@@ -207,7 +207,7 @@ Design is the process of creating a circuit that meets a given set of specificat
 1.  **Problem:** Design a circuit that converts a 4-bit binary number to a 4-bit Gray code, where consecutive values differ in only **one** bit.
 2.  **Inputs/Outputs:** 4 input lines (binary) and 4 output lines (Gray code).
 3.  **Symbols:** Inputs $B_3, B_2, B_1, B_0$; Outputs $G_3, G_2, G_1, G_0$.
-<img src="/lect_5_bin_to_gray_block.svg" class="rounded-lg bg-white p-2 w-52 mx-auto" alt="Binary to Gray Code Block Diagram">
+<img src="/figures/lec05/l05_bin_to_gray_block.svg" class="rounded-lg bg-white p-2 w-52 mx-auto" alt="Binary to Gray Code Block Diagram">
 <div class="text-center text-sm opacity-50 mt-2">Figure 5-3: Binary to Gray Code Block Diagram.</div>
 
 4.  **Truth Table:** All 16 input combinations are valid, so there are no "don't care" conditions.
@@ -249,11 +249,11 @@ $$
 
 <div class="grid grid-cols-2 gap-4">
 <div>
-<img src="/lect_5_bin_to_gray_kmaps_g3g2.svg" class="rounded-lg bg-white p-2" alt="K-Maps for G3 and G2">
+<img src="/figures/lec05/l05_bin_to_gray_kmaps_g3g2.svg" class="rounded-lg bg-white p-2" alt="K-Maps for G3 and G2">
 <div class="text-center text-sm opacity-50 mt-2">Figure 5-4: K-Maps for G₃ and G₂.</div>
 </div>
 <div>
-<img src="/lect_5_bin_to_gray_kmaps_g1g0.svg" class="rounded-lg bg-white p-2" alt="K-Maps for G1 and G0">
+<img src="/figures/lec05/l05_bin_to_gray_kmaps_g1g0.svg" class="rounded-lg bg-white p-2" alt="K-Maps for G1 and G0">
 <div class="text-center text-sm opacity-50 mt-2">Figure 5-5: K-Maps for G₁ and G₀.</div>
 </div>
 </div>
@@ -274,7 +274,7 @@ $$
 <div class="grid grid-cols-2 gap-4">
 
 <div>
-<img src="/lect_5_bin_to_gray_circuit.svg" class="rounded-lg bg-white p-5 w-full" alt="Logic Diagram for Binary to Gray Code Converter">
+<img src="/figures/lec05/l05_bin_to_gray_circuit.svg" class="rounded-lg bg-white p-5 w-full" alt="Logic Diagram for Binary to Gray Code Converter">
 <div class="text-center text-sm opacity-50 mt-2">Figure 5-6: Logic Diagram for Binary to Gray Code Converter.</div>
 </div>
 
@@ -374,7 +374,7 @@ $$
 
 ---
 
-<img src="/lect_5_bcd_adder.svg" class="rounded-lg bg-white p-4 w-100 mx-auto" alt="BCD Adder Block Diagram">
+<img src="/figures/lec05/l05_bcd_adder.svg" class="rounded-lg bg-white p-4 w-100 mx-auto" alt="BCD Adder Block Diagram">
 <div class="text-center text-sm opacity-50 mt-2">Figure 5-7: BCD Adder Block Diagram.</div>
 
 ---
@@ -434,7 +434,7 @@ A **decoder** is a combinational circuit that converts binary information from *
 
 </div>
 
-<img src="/lect_5_decoder_3to8_block.svg" class="rounded-lg bg-white p-3 w-53 mx-auto" alt="Block Diagram of 3-to-8 Decoder">
+<img src="/figures/lec05/l05_decoder_3to8_block.svg" class="rounded-lg bg-white p-3 w-53 mx-auto" alt="Block Diagram of 3-to-8 Decoder">
 <div class="text-center text-sm opacity-50 mt-2">Figure 5-8: Block Diagram of 3-to-8 Decoder.</div>
 
 :: right ::
@@ -468,7 +468,7 @@ $$
 
 ## Logic Diagram of the 3-to-8 Decoder
 
-<img src="/lect_5_decoder_3to8_circuit.svg" class="rounded-lg bg-white mx-auto h-105" alt="Logic Diagram of 3-to-8 Decoder">
+<img src="/figures/lec05/l05_decoder_3to8_circuit.svg" class="rounded-lg bg-white mx-auto h-105" alt="Logic Diagram of 3-to-8 Decoder">
 <div class="text-center text-sm opacity-50">Figure 5-9: Logic Diagram of 3-to-8 Decoder.</div>
 
 ---
@@ -533,7 +533,7 @@ $$
 </div>
 
 <div>
-<img src="/lect_5_decoder_3to8_enable_circuit.svg" class="rounded-lg bg-white p-4 w-85 mx-auto" alt="3-to-8 Decoder with Enable Input Logic Diagram">
+<img src="/figures/lec05/l05_decoder_3to8_enable_circuit.svg" class="rounded-lg bg-white p-4 w-85 mx-auto" alt="3-to-8 Decoder with Enable Input Logic Diagram">
 <div class="text-center text-sm opacity-50 mt-2">Figure 5-10: 3-to-8 Decoder with Enable Input.</div>
 </div>
 
@@ -543,7 +543,7 @@ $$
 
 This allows us to cascade decoders to build larger ones. For example, two 3-to-8 decoders with an enable input can be used to create a 4-to-16 decoder.
 
-<img src="/lect_5_decoder_4to16_block.svg" class="rounded-lg bg-white p-4 w-65 mx-auto" alt="4-to-16 Decoder using two 3-to-8 Decoders">
+<img src="/figures/lec05/l05_decoder_4to16_block.svg" class="rounded-lg bg-white p-4 w-65 mx-auto" alt="4-to-16 Decoder using two 3-to-8 Decoders">
 <div class="text-center text-sm opacity-50 mt-2">Figure 5-11: 4-to-16 Decoder using two 3-to-8 Decoders.</div>
 
 
@@ -583,7 +583,7 @@ $$
 
 </div>
 <div>
-<img src="/lect_5_decoder_full_adder.svg" class="rounded-lg bg-white p-2 w-full" alt="Full Adder using a 3-to-8 Decoder and two OR gates">
+<img src="/figures/lec05/l05_decoder_full_adder.svg" class="rounded-lg bg-white p-2 w-full" alt="Full Adder using a 3-to-8 Decoder and two OR gates">
 <div class="text-center text-sm opacity-50 mt-2">Figure 5-12: Full Adder using a 3-to-8 Decoder.</div>
 </div>
 </div>
@@ -622,7 +622,7 @@ Converts a BCD digit $B_3B_2B_1B_0$ into the signals $a$–$g$ that light the se
 
 <div class="grid grid-cols-3 gap-6 mt-2">
 <div>
-<img src="/lect_2_7_segment_labeled.svg" class="bg-white w-40 mx-auto" alt="7-Segment Display with segments labeled a to g">
+<img src="/figures/lec02/l02_7_segment_labeled.svg" class="bg-white w-40 mx-auto" alt="7-Segment Display with segments labeled a to g">
 <div class="text-center text-sm opacity-50 mt-2">Figure 5-13: 7-Segment Display.</div>
 </div>
 <div class="col-span-2">
@@ -657,7 +657,7 @@ $$
 
 Each segment is a separate output with its own K-map. Two of them are shown below.
 
-<img src="/lect_5_bcd_7seg_kmaps.svg" class="rounded-lg bg-white p-1 w-130 mx-auto" alt="K-Maps for segments a and e">
+<img src="/figures/lec05/l05_bcd_7seg_kmaps.svg" class="rounded-lg bg-white p-1 w-130 mx-auto" alt="K-Maps for segments a and e">
 <div class="text-center text-sm opacity-50">Figure 5-14: K-Maps for Segments a and e.</div>
 
 <div class="grid grid-cols-2 gap-8 text-sm mt-2">
@@ -682,7 +682,7 @@ Each segment is a separate output with its own K-map. Two of them are shown belo
 
 ### Logic Circuit of the BCD to 7-Segment Decoder
 
-<img src="/lect_5_bcd_7seg_circuit.svg" class="bg-white mx-auto h-100" alt="Two-level AND-OR logic circuit of the BCD to 7-segment decoder">
+<img src="/figures/lec05/l05_bcd_7seg_circuit.svg" class="bg-white mx-auto h-100" alt="Two-level AND-OR logic circuit of the BCD to 7-segment decoder">
 <div class="text-center text-sm opacity-50">Figure 5-15: Two-Level AND-OR Circuit. Shared product terms use one AND gate.</div>
 
 ---
@@ -749,7 +749,7 @@ $$
 </div>
 <div class="col-span-3">
 
-<img src="/lect_5_demux_1to4.svg" class="rounded-lg bg-white h-70 mx-auto" alt="1-to-4 Demultiplexer Logic Diagram">
+<img src="/figures/lec05/l05_demux_1to4.svg" class="rounded-lg bg-white h-70 mx-auto" alt="1-to-4 Demultiplexer Logic Diagram">
 <div class="text-center text-sm opacity-50">Figure 5-16: 1-to-4 Demultiplexer Logic Diagram.</div>
 
 </div>
@@ -793,7 +793,7 @@ $$
 
 :: right ::
 
-<img src="/lect_5_encoder_8to3_circuit.svg" class="rounded-lg bg-white p-4 mx-auto w-100" alt="Octal-to-Binary Encoder (8-to-3) Logic Diagram">
+<img src="/figures/lec05/l05_encoder_8to3_circuit.svg" class="rounded-lg bg-white p-4 mx-auto w-100" alt="Octal-to-Binary Encoder (8-to-3) Logic Diagram">
 <div class="text-center text-sm opacity-50 mt-2">Figure 5-17: Octal-to-Binary Encoder (8-to-3).</div>
 
 ---
@@ -831,7 +831,7 @@ $$
 
 :: right ::
 
-<img src="/lect_5_priority_encoder_circuit.svg" class="rounded-lg bg-white p-4 mx-auto w-92" alt="4-to-2 Priority Encoder Logic Diagram">
+<img src="/figures/lec05/l05_priority_encoder_circuit.svg" class="rounded-lg bg-white p-4 mx-auto w-92" alt="4-to-2 Priority Encoder Logic Diagram">
 <div class="text-center text-sm opacity-50 mt-2">Figure 5-18: 4-to-2 Priority Encoder.</div>
 
 
@@ -870,7 +870,7 @@ $$
 
 <div>
 
-<img src="/lect_5_mux_4to1_logic.svg" class="rounded-lg bg-white w-80 mx-auto" alt="4-to-1 MUX Logic Diagram">
+<img src="/figures/lec05/l05_mux_4to1_logic.svg" class="rounded-lg bg-white w-80 mx-auto" alt="4-to-1 MUX Logic Diagram">
 <div class="text-center text-sm opacity-50 mt-2">Figure 5-19: 4-to-1 MUX Logic Diagram.</div>
 
 
@@ -994,7 +994,7 @@ $$
 </div>
 <div>
 
-<img src="/lect_5_mux_8to1_func.svg" class="h-72 mx-auto" alt="8-to-1 MUX Function Implementation">
+<img src="/figures/lec05/l05_mux_8to1_func.svg" class="h-72 mx-auto" alt="8-to-1 MUX Function Implementation">
 <div class="text-center text-sm opacity-50">Figure 5-20: Boolean Function Implementation with 8-to-1 MUX.</div>
 
 </div>
@@ -1041,7 +1041,7 @@ layout: two-cols-header
 
 :: right ::
 
-<img src="/lect_5_mux_tree_3var.svg" class="w-75 mx-auto" alt="Shannon Expansion MUX Tree"/>
+<img src="/figures/lec05/l05_mux_tree_3var.svg" class="w-75 mx-auto" alt="Shannon Expansion MUX Tree"/>
 <div class="text-center text-sm opacity-50 mt-2">Figure 5-21: 3-Variable MUX Tree.</div>
 
 ---
@@ -1050,7 +1050,7 @@ layout: two-cols-header
 
 Four signals **take turns** on **one shared data line**. The demultiplexer at the receiving end delivers each bit to the correct destination.
 
-<img src="/lect_5_demux_tdm.svg" class="rounded-lg bg-white p-2 w-105 mx-auto" alt="Time-Division Multiplexing using a MUX and a DEMUX">
+<img src="/figures/lec05/l05_demux_tdm.svg" class="rounded-lg bg-white p-2 w-105 mx-auto" alt="Time-Division Multiplexing using a MUX and a DEMUX">
 <div class="text-center text-sm opacity-50">Figure 5-22: Sharing one data line with a MUX and a DEMUX.</div>
 
 <div class="grid grid-cols-2 gap-8 mt-2 text-sm">
@@ -1120,7 +1120,7 @@ A **three-state gate** (or tri-state buffer) exhibits three possible output stat
 2.  Logic **1** (HIGH)
 3.  **High-Impedance (Hi-Z)**
 
-<img src="/lect_5_tri_state_buffer.svg" class="rounded-lg bg-white p-4 w-80 mt-8 mx-auto" alt="Three-State Buffer">
+<img src="/figures/lec05/l05_tri_state_buffer.svg" class="rounded-lg bg-white p-4 w-80 mt-8 mx-auto" alt="Three-State Buffer">
 <div class="text-center text-sm opacity-50 mt-2">Figure 5-23: Three-State Buffer.</div>
 
 :: right ::
@@ -1188,7 +1188,7 @@ $$
 ---
 
 ### Logic Diagram of 4-bit Magnitude Comparator
-<img src="/lect_5_magnitude_comparator.svg" class="rounded-lg bg-white p-4 w-150 mx-auto" alt="4-bit Magnitude Comparator Logic Diagram">
+<img src="/figures/lec05/l05_magnitude_comparator.svg" class="rounded-lg bg-white p-4 w-150 mx-auto" alt="4-bit Magnitude Comparator Logic Diagram">
 <div class="text-center text-sm opacity-50 mt-2">Figure 5-24: 4-bit Magnitude Comparator.</div>
 
 ---
@@ -1275,7 +1275,7 @@ end structural;
 
 A building has **4 zones**, each with a smoke detector $Z_i$ and a 4-bit temperature sensor $T_i$. The siren in a zone sounds when its detector is active **and** its temperature is above the limit $L$. Zone 3 has the highest priority.
 
-<img src="/lect_5_fire_alarm_panel.svg" class="rounded-lg bg-white p-2 w-180 mx-auto" alt="Fire Alarm Panel Block Diagram">
+<img src="/figures/lec05/l05_fire_alarm_panel.svg" class="rounded-lg bg-white p-2 w-180 mx-auto" alt="Fire Alarm Panel Block Diagram">
 <div class="text-center text-sm opacity-50">Figure 5-25: Fire Alarm Panel Block Diagram.</div>
 
 ---

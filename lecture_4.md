@@ -89,7 +89,7 @@ There are three primary schemes for this, each with different ways of handling n
 
 <div class="col-span-5">
 
-<img src="/lect_4_8bit_msb_lsb.svg" class="w110 mx-auto mt-4 mb-8 bg-white rounded-lg p-4" alt="8-bit MSB LSB Illustration"/>
+<img src="/figures/lec04/l04_8bit_msb_lsb.svg" class="w110 mx-auto mt-4 mb-8 bg-white rounded-lg p-4" alt="8-bit MSB LSB Illustration"/>
 <p class="text-center text-sm">Figure 4-1: 8-bit Signed Number uses MSB as sign bit.</p>
 
 </div>
@@ -345,7 +345,7 @@ For 4-bit numbers, there are 3 significant bits and the sign bit.
 
 ## Overflow: Compare the Last Two Carries
 
-<img src="/lect_4_overflow_carries.svg" class="mx-auto h-90" alt="Overflow happens when the carry into and out of the sign bit differ" />
+<img src="/figures/lec04/l04_overflow_carries.svg" class="mx-auto h-90" alt="Overflow happens when the carry into and out of the sign bit differ" />
 
 <p class="text-sm text-center">Figure 4-2. Overflow occurs when the last two carries differ.</p>
 
@@ -383,7 +383,7 @@ From the truth table, we can derive the logic equations:
 #### Logic Circuit
 This is implemented with one XOR gate and one AND gate.
 
-<img src="/lect_2_half_adder.svg" class="h-40 mt-4 bg-white rounded-lg p-4" alt="Half Adder Circuit"/>
+<img src="/figures/lec02/l02_half_adder.svg" class="h-40 mt-4 bg-white rounded-lg p-4" alt="Half Adder Circuit"/>
 <p class="text-sm text-center">Figure 4-3. Half Adder Circuit.</p>
 
 ---
@@ -393,14 +393,14 @@ This is implemented with one XOR gate and one AND gate.
 <div class="grid grid-cols-3 gap-4">
 
 <div class="col-span-2">
-<img src="/lect_4_quartus_schematic_HA.png" class="w-full p-2 mx-auto bg-white rounded-lg" alt="Half Adder Schematic"/>
+<img src="/photos/lec04/l04_quartus_schematic_ha.png" class="w-full p-2 mx-auto bg-white rounded-lg" alt="Half Adder Schematic"/>
 <p class="text-sm text-center">Figure 4-4. Half Adder Schematic (Block Diagram/Schematic File).</p>
-<img src="/lect_4_simulation_waveform_HA.png" class="w-full p-2 mx-auto bg-white rounded-lg" alt="Half Adder Simulation"/>
+<img src="/photos/lec04/l04_simulation_waveform_ha.png" class="w-full p-2 mx-auto bg-white rounded-lg" alt="Half Adder Simulation"/>
 <p class="text-sm text-center">Figure 4-5. Half Adder Simulation (University Program VWF).</p>
 </div>
 
 <div>
-<img src="/lect_4_rtl_viewer_schematic_HA.png" class="w-full p-2 mx-auto bg-white rounded-lg mt-25" alt="Half Adder Schematic"/>
+<img src="/photos/lec04/l04_rtl_viewer_schematic_ha.png" class="w-full p-2 mx-auto bg-white rounded-lg mt-25" alt="Half Adder Schematic"/>
 <p class="text-sm text-center">Figure 4-6. Half Adder Schematic (RTL Viewer).</p>
 </div>
 
@@ -442,7 +442,7 @@ $$
 
 A full-adder can be constructed from **two half-adders** and an **OR gate**.
 
-<img src="/lect_4_circuit_full_adder_from_ha.svg" class="p-1 w-full mx-auto mt-4 bg-white rounded-lg" alt="Full adder built from two half adders and an OR gate"/>
+<img src="/figures/lec04/l04_circuit_full_adder_from_ha.svg" class="p-1 w-full mx-auto mt-4 bg-white rounded-lg" alt="Full adder built from two half adders and an OR gate"/>
 <p class="text-sm text-center">Figure 4-7. Full Adder from Two Half Adders.</p>
 
 </div>
@@ -451,9 +451,9 @@ A full-adder can be constructed from **two half-adders** and an **OR gate**.
 
 ### Quartus(r) Schematic
 
-<img src="/lect_4_schematic_FA_from_HA.png" class="w-200 p-2 mx-auto bg-white rounded-lg" alt="Full Adder Schematic"/>
+<img src="/photos/lec04/l04_schematic_fa_from_ha.png" class="w-200 p-2 mx-auto bg-white rounded-lg" alt="Full Adder Schematic"/>
 <p class="text-sm text-center">Figure 4-8. Full Adder from Half Adders Schematic (using Half Adder Symbol File).</p>
-<img src="/lect_4_simulation_schematic_FA_from_HA.png" class="w-200 p-2 mx-auto bg-white rounded-lg" alt="Full Adder Simulation"/>
+<img src="/photos/lec04/l04_simulation_schematic_fa_from_ha.png" class="w-200 p-2 mx-auto bg-white rounded-lg" alt="Full Adder Simulation"/>
 <p class="text-sm text-center">Figure 4-9. Full Adder Simulation (University Program VWF).</p>
 
 
@@ -557,7 +557,7 @@ END ARCHITECTURE structural;
 ### RTL Viewer in Quartus(r)
 
 
-<img src="/lect_4_rtl_viewer_FA.png" class="p-2 w-200 mx-auto"/>
+<img src="/photos/lec04/l04_rtl_viewer_fa.png" class="p-2 w-200 mx-auto"/>
 <p class="text-sm text-center">Figure 4-10. RTL Viewer: Full Adder.</p>
 
 
@@ -582,7 +582,7 @@ To add multi-bit numbers, we can cascade full-adders. The carry-out ($C_{out}$) 
 
 </div>
 
-<img src="/lect_4_circuit_ripple_adder.svg" class="w-160 mx-auto bg-white rounded-lg" alt="4-bit Ripple-Carry Adder"/>
+<img src="/figures/lec04/l04_circuit_ripple_adder.svg" class="w-160 mx-auto bg-white rounded-lg" alt="4-bit Ripple-Carry Adder"/>
 <p class="text-sm text-center !m-0">Figure 4-11. 4-bit Ripple-Carry Adder.</p>
 
 
@@ -778,13 +778,13 @@ END;
 ### RTL Viewer in Quartus(r)
 
 
-<img src="/lect_4_rtl_viewer_RA.png" class="p-1 w-160 mx-auto"/>
+<img src="/photos/lec04/l04_rtl_viewer_ra.png" class="p-1 w-160 mx-auto"/>
 <p class="text-sm text-center">Figure 4-12. RTL Viewer: Ripple Adder.</p>
 
 
 ### Simulation results in ModelSim(r)
 
-<img src="/lect_4_sim_result_RA.png" class="p-1 w-160 mx-auto"/>
+<img src="/photos/lec04/l04_sim_result_ra.png" class="p-1 w-160 mx-auto"/>
 <p class="text-sm text-center">Figure 4-13. Simulation Result: Ripple Adder.</p>
 
 
@@ -807,7 +807,7 @@ $A - B = A + (-B) = A + B' + 1$
 
 ::right::
 
-<img src="/lect_4_circuit_adder_subtractor.svg" class="w-full mx-auto bg-white rounded-lg p-4" alt="Adder/Subtractor Circuit"/>
+<img src="/figures/lec04/l04_circuit_adder_subtractor.svg" class="w-full mx-auto bg-white rounded-lg p-4" alt="Adder/Subtractor Circuit"/>
 <p class="text-sm text-center">Figure 4-14. Adder/Subtractor Circuit.</p>
 
 ---
@@ -973,13 +973,13 @@ END;
 ### RTL Viewer in Quartus(r)
 
 
-<img src="/lect_4_rtl_viewer_AS.png" class="p-1 w-190 mx-auto"/>
+<img src="/photos/lec04/l04_rtl_viewer_as.png" class="p-1 w-190 mx-auto"/>
 <p class="text-sm text-center">Figure 4-15. RTL Viewer: Adder/Subtractor.</p>
 
 
 ### Simulation results in ModelSim(r)
 
-<img src="/lect_4_sim_result_AS.png" class="p-1 w-full mx-auto"/>
+<img src="/photos/lec04/l04_sim_result_as.png" class="p-1 w-full mx-auto"/>
 <p class="text-sm text-center">Figure 4-16. Simulation Result: Adder/Subtractor.</p>
 ---
 
@@ -995,7 +995,7 @@ The critical path (worst-case delay) in a ripple-carry adder occurs when a carry
 
 </div>
 
-<img src="/lect_4_ripple_carry_delay.svg" class="w-180 mx-auto bg-white rounded-lg" alt="Gate-level critical path of a 4-bit ripple-carry adder"/>
+<img src="/figures/lec04/l04_ripple_carry_delay.svg" class="w-180 mx-auto bg-white rounded-lg" alt="Gate-level critical path of a 4-bit ripple-carry adder"/>
 <p class="text-sm text-center !m-0">Figure 4-17. Ripple Carry Delay Illustration.</p>
 
 
@@ -1010,7 +1010,7 @@ The critical path (worst-case delay) in a ripple-carry adder occurs when a carry
 
 </div>
 
-<img src="/lect_4_circuit_cla_4bit.svg" class="w-140 mx-auto bg-white rounded-lg" alt="4-bit carry lookahead adder with PG and sum gates"/>
+<img src="/figures/lec04/l04_circuit_cla_4bit.svg" class="w-140 mx-auto bg-white rounded-lg" alt="4-bit carry lookahead adder with PG and sum gates"/>
 <p class="text-sm text-center !m-0">Figure 4-18. Carry Lookahead Adder Block Diagram.</p>
 
 
@@ -1227,7 +1227,7 @@ END ARCHITECTURE structural;
 ### RTL Viewer in Quartus(r)
 
 
-<img src="/lect_4_rtl_viewer_cla_4bit.png" class="p-4 w-full mx-auto"/>
+<img src="/photos/lec04/l04_rtl_viewer_cla_4bit.png" class="p-4 w-full mx-auto"/>
 <p class="text-sm text-center">Figure 4-19. RTL Viewer: 4-bit CLA.</p>
 
 
@@ -1243,7 +1243,7 @@ END ARCHITECTURE structural;
 
 </div>
 
-<img src="/lect_4_16-bit_cla.svg" class="w-185 mx-auto mt-2 bg-white rounded-lg" alt="16-bit adder built from four CLA blocks and a second-level lookahead unit"/>
+<img src="/figures/lec04/l04_16_bit_cla.svg" class="w-185 mx-auto mt-2 bg-white rounded-lg" alt="16-bit adder built from four CLA blocks and a second-level lookahead unit"/>
 <p class="text-sm text-center !m-0">Figure 4-20. 16-bit Cascaded Carry Lookahead Adder.</p>
 
 
@@ -1701,13 +1701,13 @@ END ARCHITECTURE behavioral;
 ### RTL Viewer in Quartus(r)
 
 
-<img src="/lect_4_rtl_viewer_cla_16bit.png" class="p-1 w-120 mx-auto"/>
+<img src="/photos/lec04/l04_rtl_viewer_cla_16bit.png" class="p-1 w-120 mx-auto"/>
 <p class="text-sm text-center">Figure 4-21. RTL Viewer: 16-bit CLA.</p>
 
 
 ### Simulation results in ModelSim(r)
 
-<img src="/lect_4_sim_result_cla_16bit.png" class="p-1 w-140 mx-auto"/>
+<img src="/photos/lec04/l04_sim_result_cla_16bit.png" class="p-1 w-140 mx-auto"/>
 <p class="text-sm text-center">Figure 4-22. Simulation Result: 16-bit CLA.</p>
 
 
@@ -1759,7 +1759,7 @@ A combinational multiplier can be built using an array of AND gates to form the 
 *   16 AND gates to form partial products.
 *   12 adders (3 HA and 9 FA) to sum them; carries are shown in red.
 
-<img src="/lect_4_multiplier_4x4.svg" class="w-148 mx-auto bg-white rounded-lg" alt="4x4 array multiplier with 16 AND gates and 12 adders"/>
+<img src="/figures/lec04/l04_multiplier_4x4.svg" class="w-148 mx-auto bg-white rounded-lg" alt="4x4 array multiplier with 16 AND gates and 12 adders"/>
 <p class="text-sm text-center !m-0">Figure 4-23. 4x4 Array Multiplier.</p>
 
 
@@ -1982,13 +1982,13 @@ END ARCHITECTURE behavior;
 ### RTL Viewer in Quartus(r)
 
 
-<img src="/lect_4_rtl_viewer_mul_4x4.png" class="p-2 w-160 mx-auto"/>
+<img src="/photos/lec04/l04_rtl_viewer_mul_4x4.png" class="p-2 w-160 mx-auto"/>
 <p class="text-sm text-center">Figure 4-24. RTL Viewer: 4x4 Multiplier.</p>
 
 
 ### Simulation results in ModelSim(r)
 
-<img src="/lect_4_sim_result_mul_4x4.png" class="p-2 w-190 mx-auto"/>
+<img src="/photos/lec04/l04_sim_result_mul_4x4.png" class="p-2 w-190 mx-auto"/>
 <p class="text-sm text-center">Figure 4-25. Simulation Result: 4x4 Multiplier.</p>
 
 
@@ -2015,7 +2015,7 @@ An *n*-bit ALU repeats the same logic for each bit, with the carry passed from b
 </div>
 <div class="col-span-3">
 
-<img src="/lect_4_alu_simple.svg" class="h-70 mx-auto" alt="Block diagram of a simple 4-bit ALU">
+<img src="/figures/lec04/l04_alu_simple.svg" class="h-70 mx-auto" alt="Block diagram of a simple 4-bit ALU">
 <p class="text-sm text-center">Figure 4-26. A simple 4-bit ALU.</p>
 
 </div>
@@ -2159,7 +2159,7 @@ A classic example of an ALU chip is the **74381** 4-bit ALU.
 
 :: right ::
 
-<img src="/lect_5_alu_74381_block.svg" class="w-100 mx-auto p-4" alt="74381 ALU Symbol"/>
+<img src="/figures/lec05/l05_alu_74381_block.svg" class="w-100 mx-auto p-4" alt="74381 ALU Symbol"/>
 <div class="text-center text-sm opacity-50 mt-2">Figure 4-27: 74381 ALU Block Diagram.</div>
 
 ---
@@ -2272,7 +2272,7 @@ The standard calls for a normalized mantissa, where the most significant bit is 
 </div>
 </div>
 
-<img src="/lect_4_floating_point_32bit.svg" class="w-130 mx-auto bg-white rounded-lg p-2" alt="IEEE 754 32-bit Floating Point Format"/>
+<img src="/figures/lec04/l04_floating_point_32bit.svg" class="w-130 mx-auto bg-white rounded-lg p-2" alt="IEEE 754 32-bit Floating Point Format"/>
 <p class="text-sm text-center">Figure 4-28. IEEE 754 32-bit Floating Point Format.</p>
 
 ---
@@ -2291,7 +2291,7 @@ The standard calls for a normalized mantissa, where the most significant bit is 
 
 </div>
 <div>
-<img src="/lect_4_bcd_clock.svg" class="w-full mx-auto mt-4 p-5 mb-4 bg-white rounded-lg" alt="BCD to Digital Clock Interface"/>
+<img src="/figures/lec04/l04_bcd_clock.svg" class="w-full mx-auto mt-4 p-5 mb-4 bg-white rounded-lg" alt="BCD to Digital Clock Interface"/>
 <p class="text-sm text-center">Figure 4-29. BCD to Digital Clock Interface.</p>
 
 </div>

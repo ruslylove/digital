@@ -15,7 +15,7 @@ After studying this chapter you will be able to:
 \section{Logic Circuits}
 A \term{logic circuit} performs operations on digital signals. In a \term{binary logic circuit} each signal takes one of only two values, 0 or 1, which in an electronic circuit correspond to two voltage ranges (``low'' and ``high''). The most general form of a logic circuit is the \term{switching network} of \cref{fig:switching-network}: a block that accepts a set of discrete inputs $x_1,\dots,x_n$ and produces a set of discrete outputs $f_1,\dots,f_m$ that depend on those inputs.
 
-\figw{179.2pt}{lect_2_switching_network}{A switching network: discrete inputs are transformed into discrete outputs.}{fig:switching-network}
+\figw{179.2pt}{l02_switching_network}{A switching network: discrete inputs are transformed into discrete outputs.}{fig:switching-network}
 
 If the outputs depend only on the \emph{present} values of the inputs the network is \term{combinational}; if they also depend on past inputs, the network is \emph{sequential} and must contain memory. This chapter and the next four deal with combinational networks; sequential circuits begin in \cref{ch:latches}.
 
@@ -102,7 +102,7 @@ $x$ & $y$ & $xy$ & $(xy)'$ & $x'$ & $y'$ & $x'+y'$\\
 \end{center}
 The bold columns agree in every row, so the two sides are equal. The same result can be seen in the Venn diagrams of \cref{fig:venn}, where the shaded areas representing the two sides of the identities coincide.
 
-\figw{272.2pt}{lect_2_venn}{Venn-diagram illustration of De Morgan's laws: the region shaded for the left-hand side equals that of the right-hand side.}{fig:venn}
+\figw{272.2pt}{l02_venn}{Venn-diagram illustration of De Morgan's laws: the region shaded for the left-hand side equals that of the right-hand side.}{fig:venn}
 
 \section{From Switches to Logic Functions}\label{sec:switches-logic}
 The simplest binary element is a switch, and combinations of switches realise the basic functions.
@@ -114,15 +114,15 @@ The simplest binary element is a switch, and combinations of switches realise th
 \begin{figure}[htbp]
 \centering
 \begin{subfigure}[b]{201.3pt}\centering
-  \includegraphics[width=199.3pt]{lect_2_switching_circuit_and}\caption{AND}\label{fig:sw-and}
+  \includegraphics[width=199.3pt]{l02_switching_circuit_and}\caption{AND}\label{fig:sw-and}
 \end{subfigure}
 \hfill
 \begin{subfigure}[b]{201.3pt}\centering
-  \includegraphics[width=199.3pt]{lect_2_switching_circuit_or}\caption{OR}\label{fig:sw-or}
+  \includegraphics[width=199.3pt]{l02_switching_circuit_or}\caption{OR}\label{fig:sw-or}
 \end{subfigure}
 \\[6pt]
 \begin{subfigure}[b]{158.8pt}\centering
-  \includegraphics[width=156.8pt]{lect_2_switching_circuit_not}\caption{NOT}\label{fig:sw-not}
+  \includegraphics[width=156.8pt]{l02_switching_circuit_not}\caption{NOT}\label{fig:sw-not}
 \end{subfigure}
 \caption{Switching circuits for the three basic functions.}\label{fig:sw}
 \end{figure}
@@ -159,20 +159,20 @@ Each basic operation is implemented by an electronic circuit called a \term{logi
 \begin{figure}[htbp]
 \centering
 \begin{subfigure}[b]{138.7pt}\centering
-  \includegraphics[width=136.7pt]{lect_2_and_symbol}\caption{AND}
+  \includegraphics[width=136.7pt]{l02_and_symbol}\caption{AND}
 \end{subfigure}
 \hfill
 \begin{subfigure}[b]{142.4pt}\centering
-  \includegraphics[width=140.4pt]{lect_2_or_symbol}\caption{OR}
+  \includegraphics[width=140.4pt]{l02_or_symbol}\caption{OR}
 \end{subfigure}
 \hfill
 \begin{subfigure}[b]{99.1pt}\centering
-  \includegraphics[width=97.1pt]{lect_2_not_symbol}\caption{NOT (inverter)}
+  \includegraphics[width=97.1pt]{l02_not_symbol}\caption{NOT (inverter)}
 \end{subfigure}
 \caption{Graphical symbols of the basic gates.}\label{fig:gate-symbols}
 \end{figure}
 
-\figw{168.6pt}{lect_2_logic_network}{A logic network for $f=(x_1+x_2)\cdot x_3$: an OR gate feeding an AND gate.}{fig:logic-network}
+\figw{168.6pt}{l02_logic_network}{A logic network for $f=(x_1+x_2)\cdot x_3$: an OR gate feeding an AND gate.}{fig:logic-network}
 
 \begin{lstlisting}[caption={VHDL description of $f=(x_1+x_2)\cdot x_3$.},label={lst:logic-function}]
 library IEEE;
@@ -262,11 +262,11 @@ The canonical form needs three 2-input AND gates, two inverters and a 3-input OR
 \begin{figure}[htbp]
 \centering
 \begin{subfigure}[b]{215.4pt}\centering
-  \includegraphics[width=213.4pt]{lect_2_sop_circuit}\caption{canonical form}
+  \includegraphics[width=213.4pt]{l02_sop_circuit}\caption{canonical form}
 \end{subfigure}
 \hfill
 \begin{subfigure}[b]{147.2pt}\centering
-  \includegraphics[width=145.2pt]{lect_2_simplified_circuit}\caption{simplified form $x_1'+x_2$}
+  \includegraphics[width=145.2pt]{l02_simplified_circuit}\caption{simplified form $x_1'+x_2$}
 \end{subfigure}
 \caption{Two circuits for the same function of \cref{ex:simplify}.}\label{fig:orig-simpl}
 \end{figure}
@@ -377,11 +377,11 @@ $s$&$x_1$&$x_2$&$f$\\ \midrule
 \begin{figure}[htbp]
 \centering
 \begin{subfigure}[b]{223.9pt}\centering
-  \includegraphics[width=221.9pt]{lect_2_mux_2to1}\caption{circuit for $f=s'x_1+sx_2$}
+  \includegraphics[width=221.9pt]{l02_mux_2to1}\caption{circuit for $f=s'x_1+sx_2$}
 \end{subfigure}
 \hfill
 \begin{subfigure}[b]{75.3pt}\centering
-  \includegraphics[width=73.3pt]{lect_2_mux_2_to_1_symbol}\caption{graphical symbol}
+  \includegraphics[width=73.3pt]{l02_mux_2_to_1_symbol}\caption{graphical symbol}
 \end{subfigure}
 \caption{A 2-to-1 multiplexer. The multiplexer is one of the most useful blocks in digital design and is studied further in \cref{ch:blocks}.}\label{fig:mux}
 \end{figure}
@@ -400,11 +400,11 @@ This needs one inverter for $D$, one for $B$, one AND, one OR and one more AND (
 \begin{figure}[htbp]
 \centering
 \begin{subfigure}[b]{302pt}\centering
-  \includegraphics[width=300pt]{lect_2_car_alarm_sketch}\caption{the system}
+  \includegraphics[width=300pt]{l02_car_alarm_sketch}\caption{the system}
 \end{subfigure}
 \\[6pt]
 \begin{subfigure}[b]{239.3pt}\centering
-  \includegraphics[width=237.3pt]{lect_2_car_alarm}\caption{circuit for $A=K(D'+SB')$}
+  \includegraphics[width=237.3pt]{l02_car_alarm}\caption{circuit for $A=K(D'+SB')$}
 \end{subfigure}
 \caption{The car safety alarm of \cref{ex:car-alarm}.}\label{fig:car-alarm}
 \end{figure}
@@ -447,11 +447,11 @@ The circuit is an XOR gate and an AND gate (\cref{fig:ha}). The half adder is th
 \begin{figure}[htbp]
 \centering
 \begin{subfigure}[b]{179.5pt}\centering
-  \includegraphics[width=177.5pt]{lect_2_half_adder}\caption{gate-level circuit}
+  \includegraphics[width=177.5pt]{l02_half_adder}\caption{gate-level circuit}
 \end{subfigure}
 \hfill
 \begin{subfigure}[b]{183.3pt}\centering
-  \includegraphics[width=181.3pt]{lect_2_half_adder_block}\caption{block diagram}
+  \includegraphics[width=181.3pt]{l02_half_adder_block}\caption{block diagram}
 \end{subfigure}
 \caption{Half adder.}\label{fig:ha}
 \end{figure}
@@ -481,7 +481,7 @@ A \term{testbench} is a VHDL entity used to simulate and check another entity, t
   \item \textbf{Verify.} Compare the waveform with the truth table, either by inspection or automatically with \code{assert} statements that report an error if an output is wrong.
 \end{enumerate}
 
-\figw{265.8pt}{lect_2_test_bench}{The relationship between a testbench and the unit under test (UUT).}{fig:tb}
+\figw{265.8pt}{l02_test_bench}{The relationship between a testbench and the unit under test (UUT).}{fig:tb}
 
 \begin{lstlisting}[caption={A testbench for the three-way light that applies all eight input combinations.},label={lst:tb}]
 library ieee;
@@ -516,7 +516,7 @@ end architecture behavior;
 
 \begin{figure}[htbp]
 \centering
-\wavesplit{lect_2_three_way_light_sim}{4}
+\wavesplit{l02_three_way_light_sim}{4}
 \caption{Simulation of the three-way light in Intel Questa (author's screenshot).}\label{fig:sim-threeway}
 \end{figure}
 

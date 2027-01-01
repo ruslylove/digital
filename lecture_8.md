@@ -53,7 +53,7 @@ An FSM consists of three main parts:
 
 </div>
 
-<img src="/lect_8_fsm_general_block_diagram.svg" class="rounded-lg bg-white p-4 w-180 mx-auto mt-4" alt="FSM General Block Diagram">
+<img src="/figures/lec08/l08_fsm_general_block_diagram.svg" class="rounded-lg bg-white p-4 w-180 mx-auto mt-4" alt="FSM General Block Diagram">
 <div class="text-center text-sm opacity-50 mt-2">Figure 8-1: General Block Diagram of an FSM</div>
 
 ---
@@ -72,7 +72,7 @@ Output depends **only on the current state**.
 *   Outputs change synchronously with state transitions.
 *   **Pros:** Simpler output logic, safer glitch-free outputs.
 
-<img src="/moore_block.svg" class="rounded-lg bg-white p-2 mt-2 w-full" alt="Moore Machine Diagram">
+<img src="/figures/lec06/l06_moore_block.svg" class="rounded-lg bg-white p-2 mt-2 w-full" alt="Moore Machine Diagram">
 <div class="text-center text-sm opacity-50 mt-2">Figure 8-2: Moore Machine Diagram</div>
 
 </div>
@@ -85,7 +85,7 @@ Output depends on **current state AND current inputs**.
 *   Outputs can change immediately when inputs change.
 *   **Pros:** Fewer states often needed, faster response.
 
-<img src="/mealy_block.svg" class="rounded-lg bg-white p-2 mt-2 w-full" alt="Mealy Machine Diagram">
+<img src="/figures/lec06/l06_mealy_block.svg" class="rounded-lg bg-white p-2 mt-2 w-full" alt="Mealy Machine Diagram">
 <div class="text-center text-sm opacity-50 mt-2">Figure 8-3: Mealy Machine Diagram</div>
 
 </div>
@@ -114,7 +114,7 @@ layout: two-cols-header
 
 :: right ::
 
-<img src="/lect_8_analysis_example_fsm.svg" class="rounded-lg bg-white p-4 w-full mx-auto" alt="Sequential Circuit for Analysis">
+<img src="/figures/lec08/l08_analysis_example_fsm.svg" class="rounded-lg bg-white p-4 w-full mx-auto" alt="Sequential Circuit for Analysis">
 <div class="text-center text-sm opacity-50 mt-2">Figure 8-4: Example Circuit</div>
 
 **Equations:**
@@ -150,7 +150,7 @@ $$
 
 **State Diagram:**
 
-<img src="/lect_8_analysis_example_state_diagram.svg" class="rounded-lg bg-white p-4 w-90 mx-auto" alt="Analysis Example State Diagram">
+<img src="/figures/lec08/l08_analysis_example_state_diagram.svg" class="rounded-lg bg-white p-4 w-90 mx-auto" alt="Analysis Example State Diagram">
 
 
 
@@ -212,7 +212,7 @@ $$
 </div>
 
 <!-- State Diagram Placeholder -->
-<img src="/lect_8_jk_analysis_state_diagram.svg" class="rounded-lg bg-white p-4 h-60 mx-auto mt-4" alt="JK Analysis State Diagram">
+<img src="/figures/lec08/l08_jk_analysis_state_diagram.svg" class="rounded-lg bg-white p-4 h-60 mx-auto mt-4" alt="JK Analysis State Diagram">
 
 ---
 
@@ -244,7 +244,7 @@ hide: true
 ### 1. State Diagram
 Let's assume a design requirement leads to this diagram:
 
-<img src="/lect_8_fsm_example_1.svg" class="rounded-lg bg-white p-4 w-50 mx-auto" alt="State Diagram Example">
+<img src="/figures/lec08/l08_fsm_example_1.svg" class="rounded-lg bg-white p-4 w-50 mx-auto" alt="State Diagram Example">
 
 ### 2. State Table
 
@@ -273,7 +273,7 @@ $$
 
 ### 4. Logic Diagram
 
-<img src="/lect_8_fsm_example_1_circuit.svg" class="rounded-lg bg-white p-4 w-50 mx-auto" alt="Design Example Logic Circuit">
+<img src="/figures/lec08/l08_fsm_example_1_circuit.svg" class="rounded-lg bg-white p-4 w-50 mx-auto" alt="Design Example Logic Circuit">
 
 </div>
 
@@ -323,7 +323,7 @@ $$
 
 We use K-maps to solve for $J$ and $K$ inputs:
 
-<img src="/lect_8_up_down_counter_kmaps.svg" class="rounded-lg bg-white w-100 mx-auto" alt="K-Maps for Up/Down Counter">
+<img src="/figures/lec08/l08_up_down_counter_kmaps.svg" class="rounded-lg bg-white w-100 mx-auto" alt="K-Maps for Up/Down Counter">
 
 </div>
 
@@ -351,7 +351,7 @@ Based on the derived equations:
 </div>
 <div class="col-span-2">
 
-<img src="/lect_8_up_down_counter_circuit.svg" class="rounded-lg bg-white p-4 w-full mx-auto mt-4" alt="2-Bit Up/Down Counter Logic Diagram">
+<img src="/figures/lec08/l08_up_down_counter_circuit.svg" class="rounded-lg bg-white p-4 w-full mx-auto mt-4" alt="2-Bit Up/Down Counter Logic Diagram">
 <div class="text-center text-sm opacity-50 mt-2">Figure 8-5: Logic Diagram of 2-Bit Up/Down Counter</div>
 
 </div>
@@ -378,7 +378,7 @@ layout: two-cols-header
 
 ### State Diagram
 
-<img src="/lect_8_car_security_fsm.svg" class="rounded-lg bg-white p-4 w-70 mx-auto" alt="Car Security System State Diagram">
+<img src="/figures/lec08/l08_car_security_fsm.svg" class="rounded-lg bg-white p-4 w-70 mx-auto" alt="Car Security System State Diagram">
 
 
 
@@ -410,7 +410,7 @@ layout: two-cols-header
 
 We derive the Next State equation from Karnaugh maps:
 
-<img src="/lect_8_car_security_kmaps.svg" class="rounded-lg bg-white p2 w-60 mx-auto" alt="Car Security K-Maps">
+<img src="/figures/lec08/l08_car_security_kmaps.svg" class="rounded-lg bg-white p2 w-60 mx-auto" alt="Car Security K-Maps">
 
 **Equation:**
 *   $Q_{next} = M \cdot (Q + D + V)$
@@ -420,7 +420,7 @@ We derive the Next State equation from Karnaugh maps:
 
 ### Logic Diagram
 
-<img src="/lect_8_car_security_circuit.svg" class="rounded-lg bg-white p-4 w-120 mx-auto" alt="Car Security Logic Circuit">
+<img src="/figures/lec08/l08_car_security_circuit.svg" class="rounded-lg bg-white p-4 w-120 mx-auto" alt="Car Security Logic Circuit">
 <div class="text-center text-sm opacity-50 mt-2">Figure 8-6: Car Security Logic Diagram</div>
 
 ---
@@ -497,7 +497,7 @@ end Behavioral;
 *   **States:** 000, 001, 010, 011, 100, 101.
 *   **Transitions:** $0 \to 1 \to 2 \to 3 \to 4 \to 5 \to 0$.
 
-<img src="/lect_8_modulo_6_counter.svg" class="rounded-lg bg-white p-4 w-full mx-auto mt-4" alt="Modulo-6 Up-Counter State Diagram">
+<img src="/figures/lec08/l08_modulo_6_counter.svg" class="rounded-lg bg-white p-4 w-full mx-auto mt-4" alt="Modulo-6 Up-Counter State Diagram">
 
 </div>
 <div class="text-sm">
@@ -538,7 +538,7 @@ layout: two-cols-header
 :: left ::
 
 We assume **D Flip-Flops**.
-<img src="/lect_8_modulo_6_kmaps.svg" class="rounded-lg bg-white p-4 w-100 mx-auto" alt="Modulo-6 K-Maps">
+<img src="/figures/lec08/l08_modulo_6_kmaps.svg" class="rounded-lg bg-white p-4 w-100 mx-auto" alt="Modulo-6 K-Maps">
 
 :: right ::
 
@@ -552,7 +552,7 @@ We assume **D Flip-Flops**.
 
 ### 3. Logic Diagram
 
-<img src="/lect_8_modulo_6_circuit.svg" class="rounded-lg bg-white p-4 w-110 mx-auto" alt="Modulo-6 Logic Circuit">
+<img src="/figures/lec08/l08_modulo_6_circuit.svg" class="rounded-lg bg-white p-4 w-110 mx-auto" alt="Modulo-6 Logic Circuit">
 <div class="text-center text-sm opacity-50 mt-2">Figure 8-7: Modulo-6 Counter Logic Diagram</div>
 
 ---
@@ -685,7 +685,7 @@ The `numeric_std` library defines the types `unsigned` and `signed` which enable
 
 <div class="bg-white rounded-lg p-4">
 
-<img src="/lect_8_vhdl_type_conversion.svg" class="w-full mx-auto" alt="VHDL Type Conversion Diagram">
+<img src="/figures/lec08/l08_vhdl_type_conversion.svg" class="w-full mx-auto" alt="VHDL Type Conversion Diagram">
 
 </div>
 <div class="text-center text-sm opacity-50 mt-2">Figure 8-8: VHDL Type Conversion Diagram</div>
@@ -708,7 +708,7 @@ The `numeric_std` library defines the types `unsigned` and `signed` which enable
 ### State Diagram
 
 
-<img src="/lect_8_one_shot_fsm.svg" class="rounded-lg bg-white p-4 w-100 mx-auto" alt="One-Shot Circuit State Diagram">
+<img src="/figures/lec08/l08_one_shot_fsm.svg" class="rounded-lg bg-white p-4 w-100 mx-auto" alt="One-Shot Circuit State Diagram">
 
 
 
@@ -742,7 +742,7 @@ $$
 
 From the Next State table, we derive the K-maps for $D_1, D_0$ and Output $S$. Note that the unused state $11$ resets to $00$.
 
-<img src="/lect_8_one_shot_kmaps.svg" class="rounded-lg bg-white p-2 w-full mx-auto" alt="One-Shot K-Maps">
+<img src="/figures/lec08/l08_one_shot_kmaps.svg" class="rounded-lg bg-white p-2 w-full mx-auto" alt="One-Shot K-Maps">
 
 **Equations:**
 *   $D_1 = Q_1' Q_0 + Q_1 Q_0' B$
@@ -753,14 +753,14 @@ From the Next State table, we derive the K-maps for $D_1, D_0$ and Output $S$. N
 
 ### Logic Diagram
 
-<img src="/lect_8_one_shot_circuit.svg" class="rounded-lg bg-white p-4 w-120 mx-auto" alt="One-Shot Logic Circuit">
+<img src="/figures/lec08/l08_one_shot_circuit.svg" class="rounded-lg bg-white p-4 w-120 mx-auto" alt="One-Shot Logic Circuit">
 <div class="text-center text-sm opacity-50 mt-2">Figure 8-9: One-Shot Circuit Logic Diagram</div>
 
 ---
 
 ### Timing Diagram
 
-<img src="/lect_8_one_shot_timing.svg" class="rounded-lg bg-white p-4 h-100 mx-auto" alt="One-Shot Timing Diagram">
+<img src="/figures/lec08/l08_one_shot_timing.svg" class="rounded-lg bg-white p-4 h-100 mx-auto" alt="One-Shot Timing Diagram">
 <div class="text-center text-sm opacity-50 mt-2">Figure 8-10: One-Shot Timing Response (Long Press B)</div>
 
 ---
@@ -817,7 +817,7 @@ begin
 </div>
 <div>
 
-<img src="/lect_8_one_shot_moore_fsm.svg" class="rounded-lg bg-white p-4 w-90 mx-auto" alt="Moore One-Shot FSM">
+<img src="/figures/lec08/l08_one_shot_moore_fsm.svg" class="rounded-lg bg-white p-4 w-90 mx-auto" alt="Moore One-Shot FSM">
 <div class="text-center text-sm opacity-50 mt-2">Figure 8-11: Moore One-Shot FSM</div>
 
 </div>
@@ -876,7 +876,7 @@ end Behavioral;
 
 ### Timing Comparison (Mealy vs Moore)
 
-<img src="/lect_8_one_shot_comparison.svg" class="rounded-lg bg-white p-4 h-100 mx-auto" alt="One-Shot Timing Comparison">
+<img src="/figures/lec08/l08_one_shot_comparison.svg" class="rounded-lg bg-white p-4 h-100 mx-auto" alt="One-Shot Timing Comparison">
 <div class="text-center text-sm opacity-50 mt-2">Figure 8-12: Mealy (Async) vs Moore (Sync) Pulse Generation</div>
 
 
@@ -920,7 +920,7 @@ In this example, we will synthesize an FSM that illustrates what a simple contro
 <div>
 
 <!-- Placeholder for Figure 6.18(a) -->
-<img src="/lect_8_simple_cpu_fsm_example.svg" class="rounded-lg bg-white p-4 w-full mx-auto" alt="Simple CPU FSM">
+<img src="/figures/lec08/l08_simple_cpu_fsm_example.svg" class="rounded-lg bg-white p-4 w-full mx-auto" alt="Simple CPU FSM">
 <div class="text-center text-sm opacity-50 mt-2">Figure 8-13: Control Unit State Diagram</div>
 
 </div>
@@ -950,7 +950,7 @@ In this example, we will synthesize an FSM that illustrates what a simple contro
 <div>
 
 <!-- Elevator Setup Illustration -->
-<img src="/lect_8_elevator_setup.svg" class="rounded-lg bg-white p-4 w-full mx-auto mb-4" alt="Elevator System Setup">
+<img src="/figures/lec08/l08_elevator_setup.svg" class="rounded-lg bg-white p-4 w-full mx-auto mb-4" alt="Elevator System Setup">
 <div class="text-center text-sm opacity-50 mt-2 mb-8">Figure 8-14: Elevator System Setup</div>
 
 
@@ -971,7 +971,7 @@ layout: two-cols
 :: right ::
 
 <!-- Placeholder for Figure 6.19(a) (FSM Diagram) -->
-<img src="/lect_8_elevator_fsm.svg" class="rounded-lg bg-white p-4 w-full mx-auto" alt="Elevator FSM">
+<img src="/figures/lec08/l08_elevator_fsm.svg" class="rounded-lg bg-white p-4 w-full mx-auto" alt="Elevator FSM">
 <div class="text-center text-sm opacity-50 mt-2">Figure 8-15: Elevator Controller State Diagram</div>
 
 ---
@@ -1009,7 +1009,7 @@ $$
 :: right ::
 
 **Next State K-Maps**
-<img src="/lect_8_elevator_moore_kmaps.svg" class="rounded-lg bg-white p-2 w-full mx-auto" alt="Moore Elevator K-Maps">
+<img src="/figures/lec08/l08_elevator_moore_kmaps.svg" class="rounded-lg bg-white p-2 w-full mx-auto" alt="Moore Elevator K-Maps">
 
 **Equations:**
 *   $D_1 = Q_1'Q_0' f_2 + Q_1 Q_0 + Q_1 Q_0' f_1'$
@@ -1103,7 +1103,7 @@ layout: two-cols-header
 
 ### Mealy State Diagram
 
-<img src="/lect_8_elevator_mealy_fsm.svg" class="rounded-lg bg-white p-4 w-full mx-auto" alt="Mealy Elevator State Diagram">
+<img src="/figures/lec08/l08_elevator_mealy_fsm.svg" class="rounded-lg bg-white p-4 w-full mx-auto" alt="Mealy Elevator State Diagram">
 <div class="text-center text-sm opacity-50 mt-2">Figure 8-16: Mealy Elevator State Diagram</div>
 
 
@@ -1139,7 +1139,7 @@ $$
 :: right ::
 
 **Next State K-Maps**
-<img src="/lect_8_elevator_mealy_kmaps.svg" class="rounded-lg bg-white p-2 w-full mx-auto" alt="Mealy Elevator K-Maps">
+<img src="/figures/lec08/l08_elevator_mealy_kmaps.svg" class="rounded-lg bg-white p-2 w-full mx-auto" alt="Mealy Elevator K-Maps">
 
 ---
 
@@ -1206,7 +1206,7 @@ layout: two-cols-header
 *   **Moore:** Output changes *synchronously* with the state (and thus the clock).
 *   **Mealy:** Output can change *asynchronously* with inputs (faster response, but potential glitches).
 
-<img src="/lect_8_elevator_timing.svg" class="rounded-lg bg-white p-4 h-70 mx-auto" alt="Elevator Timing Diagram">
+<img src="/figures/lec08/l08_elevator_timing.svg" class="rounded-lg bg-white p-4 h-70 mx-auto" alt="Elevator Timing Diagram">
 <div class="text-center text-sm opacity-50 mt-2">Figure 8-17: Elevator Full Loop Response (Up and Down)</div>
 
 
@@ -1396,7 +1396,7 @@ $$
 
 **Question:** From the K-Map below for $D_0$, derive the simplified boolean equation.
 
-<img src="/lect_8_exercise_8_8_kmap.svg" class="rounded-lg bg-white p-2 w-40 mx-auto" alt="K-Map for Exercise 8-8">
+<img src="/figures/lec08/l08_exercise_8_8_kmap.svg" class="rounded-lg bg-white p-2 w-40 mx-auto" alt="K-Map for Exercise 8-8">
 
 
 

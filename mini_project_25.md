@@ -51,7 +51,7 @@ The goal is to design a digital circuit that monitors the **SPI (Serial Peripher
 
 </div>
 
-<img src="/spi_system_block.svg" class="rounded-lg bg-white p-2 w-90 mx-auto" alt="SPI Packet Detector System Block">
+<img src="/figures/mini_project/mp25_spi_system_block.svg" class="rounded-lg bg-white p-2 w-90 mx-auto" alt="SPI Packet Detector System Block">
 
 <br>
 
@@ -109,7 +109,7 @@ The design is divided into three distinct modules ("Boxes").
 
 ---
 
-<img src="/spi_block_diagram.svg" class="rounded-lg bg-white p-4 w-full mx-auto" alt="SPI Packet Detector Block Diagram">
+<img src="/figures/mini_project/mp25_spi_block_diagram.svg" class="rounded-lg bg-white p-4 w-full mx-auto" alt="SPI Packet Detector Block Diagram">
 <div class="text-center text-sm opacity-50 mt-2">Figure 2: System Block Diagram (High Level)</div>
 
 
@@ -153,15 +153,15 @@ The design begins with a Mealy/Moore State Machine diagram.
 
 ---
 
-  <img src="/spi_block_diagram_edge.svg" class="rounded-lg bg-white p-4 w-full" alt="SPI Block Diagram with Edge Detector">
+  <img src="/figures/mini_project/mp25_spi_block_diagram_edge.svg" class="rounded-lg bg-white p-4 w-full" alt="SPI Block Diagram with Edge Detector">
   <div class="text-center text-sm opacity-50 mt-2">Figure 3: System Block Diagram (Break down SCLK)</div>
 
-  <img src="/edge_detector_fsm.svg" class="rounded-lg bg-white p-4 w-90 mx-auto" alt="Edge Detector FSM">
+  <img src="/figures/mini_project/mp25_edge_detector_fsm.svg" class="rounded-lg bg-white p-4 w-90 mx-auto" alt="Edge Detector FSM">
   <div class="text-center text-sm opacity-50 mt-2">Figure 4: Edge Detector State Machine</div>
 
 ---
 
-<img src="/spi_sequence_fsm.svg" class="rounded-lg bg-white p-4 w-180 mx-auto" alt="State Diagram Example: 101011">
+<img src="/figures/mini_project/mp25_spi_sequence_fsm.svg" class="rounded-lg bg-white p-4 w-180 mx-auto" alt="State Diagram Example: 101011">
 <div class="text-center text-sm opacity-50 mt-2">Figure 1: Example State Diagram for Sequence 101011</div>
 
 
@@ -172,7 +172,7 @@ The design begins with a Mealy/Moore State Machine diagram.
 
 > The output triggers only when the system is in the "Match" state and modulated by a slower clock.
 
-  <img src="/output_modulator.svg" class="rounded-lg bg-white p-4 w-full" alt="Output Modulator Circuit">
+  <img src="/figures/mini_project/mp25_output_modulator.svg" class="rounded-lg bg-white p-4 w-full" alt="Output Modulator Circuit">
   <div class="text-center text-sm opacity-50 mt-2">Figure 5: Output Modulator Logic Circuit</div>
 ---
 
@@ -230,12 +230,12 @@ $$ Q_0 = (\overline{Q_4} \cdot \overline{Q_2} \cdot Q_0 \cdot SCLK \cdot MOSI) +
 Verification of the design using Quartus RTL Viewer and Waveform Simulation.
 
 ### Top Level RTL
-<img src="/spi_top_level.png" class="rounded-lg w-full mx-auto p-4" alt="Top Level RTL">
+<img src="/photos/mini_project/mp25_spi_top_level.png" class="rounded-lg w-full mx-auto p-4" alt="Top Level RTL">
 
 ---
 
 ### Edge Detector
-<img src="/spi_edge.png" class="rounded-lg w-full mx-auto p-4" alt="Edge Detector RTL">
+<img src="/photos/mini_project/mp25_spi_edge.png" class="rounded-lg w-full mx-auto p-4" alt="Edge Detector RTL">
 
 
 ---
@@ -243,12 +243,12 @@ Verification of the design using Quartus RTL Viewer and Waveform Simulation.
 ## RTL: FSM & Output Modulator
 
 ### Main FSM
-<img src="/spi_main_fsm.png" class="rounded-lg w-150 mx-auto p-4" alt="Main FSM RTL">
+<img src="/photos/mini_project/mp25_spi_main_fsm.png" class="rounded-lg w-150 mx-auto p-4" alt="Main FSM RTL">
 
 ---
 
 ### Output Modulator
-<img src="/spi_output.png" class="rounded-lg w-full mx-auto p-4" alt="Output Modulator RTL">
+<img src="/photos/mini_project/mp25_spi_output.png" class="rounded-lg w-full mx-auto p-4" alt="Output Modulator RTL">
 
 
 ---
@@ -257,12 +257,12 @@ Verification of the design using Quartus RTL Viewer and Waveform Simulation.
 
 Complete successful detection sequence simulation.
 
-<img src="/spi_sim_1.png" class="rounded-lg w-full mx-auto p-4" alt="Simulation Waveform">
+<img src="/photos/mini_project/mp25_spi_sim_1.png" class="rounded-lg w-full mx-auto p-4" alt="Simulation Waveform">
 
 * Correct sequence
 * 6<sup>th</sup> bit error (your requirement is 4<sup>th</sup> bit)
 
-<img src="/spi_sim_2.png" class="rounded-lg w-full mx-auto p-4" alt="Simulation Waveform">
+<img src="/photos/mini_project/mp25_spi_sim_2.png" class="rounded-lg w-full mx-auto p-4" alt="Simulation Waveform">
 
 * Continuous sequence (begin with 000...)
 * Overlapping sequence

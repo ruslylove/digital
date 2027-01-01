@@ -15,12 +15,12 @@ After studying this chapter you will be able to:
 \section{The Von Neumann Model}\label{sec:vonneumann}
 Almost every computer follows the model described by John von Neumann in 1945~\cite{vonneumann1945}. It has five components (\cref{fig:vn}): \textbf{input} supplies data, \textbf{output} presents results, \textbf{memory} stores programs and data, and the \textbf{microprocessor} (the ``brain'') processes the data. The microprocessor has a \textbf{datapath}, which carries out the data processing (arithmetic and logic), and a \textbf{control unit}, which determines the sequence of operations.
 
-\figw{301.8pt}{lect_9_von_neumann_model}{The von Neumann model of a computer.}{fig:vn}
+\figw{301.8pt}{l09_von_neumann_model}{The von Neumann model of a computer.}{fig:vn}
 
 \section{From Transistors to Microprocessors}
 Digital systems are so complex that they can only be designed by managing complexity through \emph{layers of abstraction} (\cref{fig:hier}). Transistors combine into logic gates; gates form combinational and sequential circuits; circuits form functional components such as adders and multiplexers (Chapters~4 and~5) and registers and counters (Chapter~7); and components are integrated into a datapath and a control unit, which together form the microprocessor. Each layer hides the details of the layer below it, so a designer can work at the level of components without thinking of transistors. This chapter works at the top two layers.
 
-\figw{243.9pt}{lect_9_digital_hierarchy}{Layers of abstraction: from transistors to microprocessors.}{fig:hier}
+\figw{243.9pt}{l09_digital_hierarchy}{Layers of abstraction: from transistors to microprocessors.}{fig:hier}
 
 \section{Dedicated Microprocessors}
 A \term{dedicated microprocessor} (special-purpose processor) is designed to perform one specific task. The ``program'' is not stored in memory but is \emph{hardwired} in the structure of the processor, which makes it optimised for the task in speed, power and size. Its function cannot be changed after manufacture (if implemented as an ASIC; an FPGA implementation can be reconfigured). Examples are the image-processing chip in a digital camera, the controller in a microwave oven and a GCD engine inside a cryptographic circuit. In contrast, a \emph{general-purpose} processor executes arbitrary programs stored in memory and is the subject of \cref{ch:gp}.
@@ -32,12 +32,12 @@ A microprocessor is partitioned into two cooperating parts (\cref{fig:dpcu}).
   \item The \term{control unit} determines the \emph{sequence} of datapath operations. In each clock cycle it generates \term{control signals}, which tell the datapath what to do (load this register, select that input), and it receives \term{status signals} from the datapath (the result is zero, $A>B$) which it uses to make decisions. The control unit is an FSM, as studied in \cref{ch:fsm}.
 \end{itemize}
 
-\figw{261.1pt}{lect_9_datapath_control}{A dedicated microprocessor: the control unit sends control signals to the datapath and receives status signals from it.}{fig:dpcu}
+\figw{261.1pt}{l09_datapath_control}{A dedicated microprocessor: the control unit sends control signals to the datapath and receives status signals from it.}{fig:dpcu}
 
 \section{Register Transfer Level}\label{sec:rtl}
 The \term{register-transfer level} (RTL) is the level of abstraction at which a synchronous digital system is described by (1)~the flow of data between registers and (2)~the logical or arithmetic operations performed on the data on the way (\cref{fig:rtl}). At RTL we consider information moving ``in bulk'' from register to register at each clock tick, ignoring the gates and flip-flops that implement it. This is the level of abstraction of VHDL and Verilog, and of the notation $R_1\leftarrow R_2+R_3$ used in this chapter, meaning ``at the next active clock edge, load $R_1$ with the sum of the contents of $R_2$ and $R_3$''.
 
-\figw{298.3pt}{lect_9_rtl_model}{The RTL model: registers, combinational logic between them, and a common clock.}{fig:rtl}
+\figw{298.3pt}{l09_rtl_model}{The RTL model: registers, combinational logic between them, and a common clock.}{fig:rtl}
 
 \section{Datapath Design}\label{sec:datapath}
 To design a datapath for a single problem, assemble the registers and functional units needed to perform the required operations, then connect them so that every transfer in the algorithm has a path.
@@ -53,11 +53,11 @@ The output of register $A$ is fed back to one input of an adder; the other input
 \begin{figure}[htbp]
 \centering
 \begin{subfigure}[b]{313.3pt}\centering
-  \includegraphics[width=311.3pt]{lect_9_datapath_A_B_plus_C}\caption{$A=B+C$}\label{fig:dp-abc}
+  \includegraphics[width=311.3pt]{l09_datapath_a_b_plus_c}\caption{$A=B+C$}\label{fig:dp-abc}
 \end{subfigure}
 \\[6pt]
 \begin{subfigure}[b]{198.6pt}\centering
-  \includegraphics[width=196.6pt]{lect_9_datapath_A_plus_3}\caption{$A=A+3$}\label{fig:dp-a3}
+  \includegraphics[width=196.6pt]{l09_datapath_a_plus_3}\caption{$A=A+3$}\label{fig:dp-a3}
 \end{subfigure}
 \caption{Two dedicated datapaths.}
 \end{figure}
@@ -65,11 +65,11 @@ The output of register $A$ is fed back to one input of an adder; the other input
 \subsection{Sharing a functional unit with multiplexers}
 Suppose the processor must perform \emph{both} $A=A+3$ and $A=B+C$. Two adders would work, but a single adder preceded by multiplexers is cheaper. A multiplexer in front of each adder input selects the operand: the first chooses between $B$ ($0$) and $A$ ($1$), the second between $C$ ($0$) and the constant $3$ ($1$) (\cref{fig:dp-shared}). Because the two operations need either $(B,C)$ or $(A,3)$, one control signal $\mathit{Mux}$ can drive both multiplexers. The control unit selects the operation by the \emph{control word}, i.e.\ the values of all control signals needed in a clock cycle (\cref{tab:cw1}).
 
-\figw{392.6pt}{lect_9_datapath_one_adder}{A shared-adder datapath that performs $A=A+3$ and $A=B+C$. Both multiplexers are driven by the same control signal $Mux$ (input $1$ selects $A$ and the constant $3$, input $0$ selects $B$ and $C$); the bus width is marked with a slash, and the clock is common to all registers.}{fig:dp-shared}
+\figw{392.6pt}{l09_datapath_one_adder}{A shared-adder datapath that performs $A=A+3$ and $A=B+C$. Both multiplexers are driven by the same control signal $Mux$ (input $1$ selects $A$ and the constant $3$, input $0$ selects $B$ and $C$); the bus width is marked with a slash, and the clock is common to all registers.}{fig:dp-shared}
 
 The two multiplexers can also be placed \emph{in front of the destination register} instead: the adder outputs $B+C$ and $A+3$ feed a single 2-to-1 multiplexer $Amux$ that selects what is loaded into $A$ (\cref{fig:dp-combine}). This version needs two adders but only one multiplexer, and the same $ALoad$ and $Amux$ signals again define the two operations.
 
-\figw{265.0pt}{lect_9_datapath_combine}{Alternative datapath for $A=B+C$ and $A=A+3$: one multiplexer $Amux$ in front of register $A$.}{fig:dp-combine}
+\figw{265.0pt}{l09_datapath_combine}{Alternative datapath for $A=B+C$ and $A=A+3$: one multiplexer $Amux$ in front of register $A$.}{fig:dp-combine}
 
 \begin{table}[htbp]
 \centering
@@ -84,7 +84,7 @@ $A=A+3$ & 1 & 1\\ $A=B+C$ & 1 & 0\\ \bottomrule
 \subsection{Status signals and conditional operations}
 To implement a conditional such as \textbf{IF} $(A=0)$ the datapath must produce a \emph{status signal} for the control unit. An equality comparator can compare a register with a constant (\cref{fig:dp-if}a). For $A=0$ in an 8-bit register there is a cheaper solution: a single 8-input NOR gate, whose output is 1 only if every bit of $A$ is 0 (\cref{fig:dp-if}b). Similarly, a magnitude comparator (\cref{sec:comparator}) produces $A>B$.
 
-\figw{332.0pt}{lect_9_datapath_if}{Generating the status signal $(A=0)$: (a)~comparator with the constant $0$; (b)~8-input NOR gate.}{fig:dp-if}
+\figw{332.0pt}{l09_datapath_if}{Generating the status signal $(A=0)$: (a)~comparator with the constant $0$; (b)~8-input NOR gate.}{fig:dp-if}
 
 \subsection{An if-then-else datapath}
 Consider the algorithm
@@ -93,7 +93,7 @@ INPUT A;\quad IF (A = 5) THEN B = 8 ELSE B = 13; \quad OUTPUT B
 \end{center}
 The datapath of \cref{fig:ite-dp} has register $A$ (the input), register $B$ (the result), a multiplexer selecting the constant 8 or 13, an AND gate that generates the status signal $(A=5)$ by decoding the bit pattern $0101$ (the inputs for $A_3$ and $A_1$ are inverted), and an output buffer controlled by $Out$. The control signals are $ALoad$, $BLoad$, $Muxsel$ ($1$ selects 8, $0$ selects 13) and $Out$. The algorithm is converted into a sequence of control words (\cref{tab:cw-ite}); the control unit decides between control words 2 and 3 using the status signal $(A=5)$.
 
-\figw{282.1pt}{lect_9_datapath_if_then_else}{Datapath for the if-then-else algorithm.}{fig:ite-dp}
+\figw{282.1pt}{l09_datapath_if_then_else}{Datapath for the if-then-else algorithm.}{fig:ite-dp}
 
 \begin{table}[htbp]
 \centering
@@ -113,7 +113,7 @@ Sum = 0\\ i = 1\\ DO \{\\ \quad Sum = Sum + i\\ \quad i = i + 1\\ \} WHILE (i !=
 \end{center}
 The datapath needs two registers, $Sum$ and $i$, an adder, and a gate that signals when $i\neq11$. We build it (\cref{fig:sum-dp}) with \emph{one} adder, whose first input is always $i$ and whose second input is chosen by $\mathit{addMux}$: $Sum$ (0) or the constant 1 (1). The adder output $R$ goes to both registers through input multiplexers: $\mathit{sumMux}$ chooses between $R$ (0) and the constant 0 (1), and $\mathit{iMux}$ between $R$ (0) and the constant 1 (1). With these selections each instruction of the algorithm is one control word (\cref{tab:cw-sum}): $Sum=0$ is $sumLoad=1$, $sumMux=1$; $i=1$ is $iLoad=1$, $iMux=1$; $Sum=Sum+i$ is $sumLoad=1$, $sumMux=0$, $addMux=0$; $i=i+1$ is $iLoad=1$, $iMux=0$, $addMux=1$; and the output is $OE=1$. The loop is made by the control unit (\cref{sec:cu-design}).
 
-\figw{370.5pt}{lect_9_datapath_sum_1_to_10}{A datapath for summing the numbers from 1 to 10 with one adder and three multiplexers. The status signal $(i\neq11)$ is a NAND gate whose inputs for the zero bits of $11=00001011_2$ are inverted; the output $Sum$ is enabled by $OE$.}{fig:sum-dp}
+\figw{370.5pt}{l09_datapath_sum_1_to_10}{A datapath for summing the numbers from 1 to 10 with one adder and three multiplexers. The status signal $(i\neq11)$ is a NAND gate whose inputs for the zero bits of $11=00001011_2$ are inverted; the output $Sum$ is enabled by $OE$.}{fig:sum-dp}
 
 \begin{table}[htbp]
 \centering
@@ -162,15 +162,15 @@ The control logic is \cref{fig:cnt-logic}; connected to the datapath it forms th
 \begin{figure}[htbp]
 \centering
 \begin{subfigure}[b]{174.9pt}\centering
-  \includegraphics[width=172.9pt]{lect_9_counter_fsm}\caption{control FSM}\label{fig:cnt-fsm}
+  \includegraphics[width=172.9pt]{l09_counter_fsm}\caption{control FSM}\label{fig:cnt-fsm}
 \end{subfigure}
 \hfill
 \begin{subfigure}[b]{202.6pt}\centering
-  \includegraphics[width=200.6pt]{lect_9_counter_datapath}\caption{datapath}\label{fig:cnt-dp}
+  \includegraphics[width=200.6pt]{l09_counter_datapath}\caption{datapath}\label{fig:cnt-dp}
 \end{subfigure}
 \\[6pt]
 \begin{subfigure}[b]{300.0pt}\centering
-  \includegraphics[width=298.0pt]{lect_9_counter_logic}\caption{control logic}\label{fig:cnt-logic}
+  \includegraphics[width=298.0pt]{l09_counter_logic}\caption{control logic}\label{fig:cnt-logic}
 \end{subfigure}
 \caption{The counter processor of \cref{ex:cu1}.}
 \end{figure}
@@ -179,7 +179,7 @@ The control logic is \cref{fig:cnt-logic}; connected to the datapath it forms th
 \centering
 \ContinuedFloat
 \begin{subfigure}[b]{409.4pt}\centering
-  \includegraphics[width=407.4pt]{lect_9_counter_combined}\caption{complete processor}\label{fig:cnt-comb}
+  \includegraphics[width=407.4pt]{l09_counter_combined}\caption{complete processor}\label{fig:cnt-comb}
 \end{subfigure}
 \caption[]{The counter processor of \cref{ex:cu1}.}
 \end{figure}
@@ -216,26 +216,26 @@ Muxsel is 1 in $S_{equal}$ (select 8) and 0 in $S_{notequal}$ (select 13); in $S
 \begin{figure}[htbp]
 \centering
 \begin{subfigure}[b]{259.9pt}\centering
-  \includegraphics[width=257.9pt]{lect_9_if_then_else_fsm_no_extra}\caption{without wait state}\label{fig:ite-fsm-noextra}
+  \includegraphics[width=257.9pt]{l09_if_then_else_fsm_no_extra}\caption{without wait state}\label{fig:ite-fsm-noextra}
 \end{subfigure}
 \\[6pt]
 \begin{subfigure}[b]{271.2pt}\centering
-  \includegraphics[width=269.2pt]{lect_9_if_then_else_fsm}\caption{with wait state}\label{fig:ite-fsm}
+  \includegraphics[width=269.2pt]{l09_if_then_else_fsm}\caption{with wait state}\label{fig:ite-fsm}
 \end{subfigure}
 \caption{Control-unit state diagrams for the if-then-else algorithm.}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\wavesplit{lect_9_if_then_else_no_wait}{2}\vspace{3pt}{\small (a)~without wait state: the wrong branch is taken}\\[6pt]
-\wavesplit{lect_9_if_then_else_wait_state}{3}\vspace{3pt}{\small (b)~with wait state: the correct branch is taken}
+\wavesplit{l09_if_then_else_no_wait}{2}\vspace{3pt}{\small (a)~without wait state: the wrong branch is taken}\\[6pt]
+\wavesplit{l09_if_then_else_wait_state}{3}\vspace{3pt}{\small (b)~with wait state: the correct branch is taken}
 \caption{Simulation waveforms of the if-then-else processor (author's screenshots).}
 \label{fig:ite-nowait}\label{fig:ite-wait}
 \end{figure}
 
 \vhdlfile{listings/ch09_if_then_else_control.vhd}{Structural VHDL of the if-then-else control unit (state register of D flip-flops and the synthesised equations). The component \code{d_ff_r} is the flip-flop with asynchronous reset of \cref{lst:seqdet-struct}.}{lst:ite-cu}
 
-\figw{410.0pt}{lect_9_if_then_else_combined}{The if-then-else control unit connected to its datapath.}{fig:ite-comb}
+\figw{410.0pt}{l09_if_then_else_combined}{The if-then-else control unit connected to its datapath.}{fig:ite-comb}
 
 \subsection{Example 3: the GCD processor}
 \begin{example}{Greatest common divisor}{gcd}
@@ -255,7 +255,7 @@ For $X=25$, $Y=15$: $X>Y$, so $X=10$; $X<Y$, so $Y=5$; $X>Y$, so $X=5$; now $X=Y
 \begin{figure}[htbp]
 \centering
 \begin{subfigure}[b]{412.0pt}\centering
-  \includegraphics[width=399.0pt]{lect_9_gcd_datapath}\caption{datapath}\label{fig:gcd-dp}
+  \includegraphics[width=399.0pt]{l09_gcd_datapath}\caption{datapath}\label{fig:gcd-dp}
 \end{subfigure}
 \caption{The GCD processor.}
 \end{figure}
@@ -264,7 +264,7 @@ For $X=25$, $Y=15$: $X>Y$, so $X=10$; $X<Y$, so $Y=5$; $X>Y$, so $X=5$; now $X=Y
 \centering
 \ContinuedFloat
 \begin{subfigure}[b]{219.0pt}\centering
-  \includegraphics[width=217.0pt]{lect_9_gcd_fsm}\caption{control FSM}\label{fig:gcd-fsm}
+  \includegraphics[width=217.0pt]{l09_gcd_fsm}\caption{control FSM}\label{fig:gcd-fsm}
 \end{subfigure}
 \caption[]{The GCD processor.}
 \end{figure}
@@ -273,7 +273,7 @@ For $X=25$, $Y=15$: $X>Y$, so $X=10$; $X<Y$, so $Y=5$; $X>Y$, so $X=5$; now $X=Y
 
 \begin{figure}[htbp]
 \centering
-\wavesplit{lect_9_gcd_sim}{5}
+\wavesplit{l09_gcd_sim}{5}
 \caption{Simulation of the GCD processor (author's screenshot).}
 \label{fig:gcd-sim}
 \end{figure}
@@ -290,8 +290,8 @@ There are two ways to describe a dedicated processor in an HDL.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.9\linewidth]{lect_9_gcd_fsmd}\\[6pt]
-\foreach \wsi in {1,...,4}{\includegraphics[width=\linewidth,height=95pt,keepaspectratio]{lect_9_gcd_fsmd_sim_p\wsi}\par\vspace{1.5pt}}
+\includegraphics[width=0.9\linewidth]{l09_gcd_fsmd}\\[6pt]
+\foreach \wsi in {1,...,4}{\includegraphics[width=\linewidth,height=95pt,keepaspectratio]{l09_gcd_fsmd_sim_p\wsi}\par\vspace{1.5pt}}
 \caption{The FSMD GCD: logic diagram from the Quartus RTL viewer (top) and simulation (bottom). Author's screenshots.}
 \label{fig:gcd-fsmd-rtl}
 \end{figure}

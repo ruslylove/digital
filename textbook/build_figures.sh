@@ -2,7 +2,7 @@
 # Compile every standalone TikZ/circuitikz figure in ../tex to a PDF in ./figures
 # (the sources in ../tex are never modified; all intermediates go to ./build_aux).
 # Usage: ./build_figures.sh            # build everything that is out of date
-#        ./build_figures.sh lect_3_*   # build selected basenames
+#        ./build_figures.sh l03_*   # build selected basenames
 set -u
 cd "$(dirname "$0")"
 python3 patch_figures.py
@@ -21,7 +21,7 @@ build_one() {
   f="$1"; b=$(basename "$f" .tex)
   if [ -f "figures/$b.pdf" ] && [ "figures/$b.pdf" -nt "$f" ]; then return 0; fi
   mkdir -p "build_aux/$b"
-  if TEXINPUTS="figsrc:../tex:" pdflatex -interaction=nonstopmode -halt-on-error \
+  if TEXINPUTS="figsrc:../tex//:" pdflatex -interaction=nonstopmode -halt-on-error \
        -output-directory="build_aux/$b" "$f" >"build_aux/$b/log.txt" 2>&1; then
     cp "build_aux/$b/$b.pdf" "figures/$b.pdf"
   else
